@@ -1,91 +1,91 @@
-# Patsnap Query Rules
+# 智慧芽检索式规则
 
 > 字段和语法用于构建检索式；实际调用以工具schema为准，未执行的语法需标明待验证。参见[工具使用要点](tool-usage.md)。
 
-Use this reference when converting a technical theme into a Patsnap search formula. If the user provides Patsnap's exact field names or examples, follow those over this generic guidance.
+本文用于将技术主题转换成智慧芽检索式。若用户提供了智慧芽的确切字段名或示例，以其为准。
 
-These rules are based on Patsnap Search Helper and the Patsnap Help Center. These syntax references do not prove that a formula has been executed. Check current tool schemas and record the outcome of any validation.
+这些规则依据智慧芽检索助手和帮助中心整理。语法参考不代表检索式已实际运行。请核对当前工具的参数定义，并记录验证结果。
 
-## Core Syntax
+## 核心语法
 
-### Boolean and Grouping
+### 布尔逻辑与分组
 
-- Use `AND`, `OR`, and `NOT` in uppercase for readability.
-- Default Patsnap field-search logic is `NOT > AND > OR` unless the user changes search settings to interpret by input order.
-- Always use parentheses to preserve intent, especially around synonym groups and exclusions.
-- Use quotation marks for exact phrases. Without quotation marks, Patsnap treats words in a phrase like separate terms joined by `AND`.
-- When no logical operator is written between two keywords, Patsnap performs `AND`.
-- Position operators have higher priority than logical operators.
+- 使用大写的 `AND`、`OR` 和 `NOT`，方便阅读。
+- 智慧芽字段检索默认优先级为 `NOT > AND > OR`，除非用户在检索设置中改用输入顺序。
+- 始终用括号明确组合意图，尤其是同义词组和排除条件。
+- 用引号限定精确短语。不加引号时，智慧芽会将短语拆成独立词，以 `AND` 相连。
+- 两个关键词之间没有显式逻辑算符时，智慧芽默认使用 `AND`。
+- 位置算符的优先级高于逻辑算符。
 
 ```text
 (keyword1 AND keyword2) OR ("exact phrase" AND keyword3)
 ```
 
-### Logical Operators
+### 逻辑算符
 
-| Operator | Use | Example |
+| 算符 | 用法 | 示例 |
 | --- | --- | --- |
-| `AND` | Both sides must exist; order does not matter. Also used implicitly between terms with no operator. | `太阳能 AND 电池`; `TTL:纳米 AND AN:清华大学` |
-| `OR` | At least one side must exist. Use for synonyms, alternatives, and equivalent search conditions. | `发动机 OR 引擎`; `TTL:非晶硅电池 OR IPC:H01L31/075` |
-| `NOT` | Exclude records matching the following condition from the preceding result set. | `电视 NOT 等离子`; `AN:华为科技 NOT ABST:手机` |
-| `GAND` | Limit search to matched members in an event group or paired field group. | `EPDS:DE GAND EPDS_SLS:1` |
+| `AND` | 两侧条件都必须满足，顺序不限；两词之间省略算符时也按此处理。 | `太阳能 AND 电池`；`TTL:纳米 AND AN:清华大学` |
+| `OR` | 至少满足一侧条件，用于同义词、替代写法和等价条件。 | `发动机 OR 引擎`；`TTL:非晶硅电池 OR IPC:H01L31/075` |
+| `NOT` | 从前一结果集中排除匹配后一条件的记录。 | `电视 NOT 等离子`；`AN:华为科技 NOT ABST:手机` |
+| `GAND` | 限定条件必须匹配同一事件组或成对字段组中的成员。 | `EPDS:DE GAND EPDS_SLS:1` |
 
-Use `GAND` only for supported grouped-event fields, including award name/level/session, EP designated state/legal status groups, citation relationship groups, enterprise custom fields, and company workspace fields. For normal keyword logic, use `AND`.
+`GAND` 只用于支持的分组事件字段，包括奖项名称、级别和届次，欧洲专利指定国与法律状态，引证关系，企业自定义字段和企业工作空间字段。普通关键词逻辑使用 `AND`。
 
-### Fielded Search
+### 字段检索
 
-Field syntax is:
+字段检索语法：
 
 ```text
 FIELD:(term1 OR term2)
 FIELD:single_term
 ```
 
-Common high-value fields and examples:
+常用字段及示例：
 
-| Field | Meaning | Example |
+| 字段 | 含义 | 示例 |
 | --- | --- | --- |
-| `TAC` | Title, abstract, claims | `TAC:("solid electrolyte" OR sulfide)` |
-| `TACD` | Title, abstract, claims, description | `TACD:(battery $W5 separator)` |
-| `TTL` | Title | `TTL:(electr*)` |
-| `CLMS` | Claims | `CLMS:("prosthetic hip" OR "hip replacement")` |
-| `AN` | Original assignee/applicant | `AN:(Nintendo)` |
-| `ALL_AN` | All assignee fields; useful for exclusions | `NOT ALL_AN:(Nokia)` |
-| `AUTHORITY` | Patent authority/jurisdiction | `AUTHORITY:(US OR EP OR CN)` |
-| `IPC` | IPC classification | `IPC:(H01M)` |
-| `CPC` | CPC classification | `CPC:(H01M)` |
-| `PBD_Y` | Publication year | `PBD_Y:[2010 to *]` |
+| `TAC` | 标题、摘要、权利要求 | `TAC:("solid electrolyte" OR sulfide)` |
+| `TACD` | 标题、摘要、权利要求、说明书 | `TACD:(battery $W5 separator)` |
+| `TTL` | 标题 | `TTL:(electr*)` |
+| `CLMS` | 权利要求 | `CLMS:("prosthetic hip" OR "hip replacement")` |
+| `AN` | 原始权利人或申请人 | `AN:(Nintendo)` |
+| `ALL_AN` | 所有申请人及权利人字段，适用于排除条件 | `NOT ALL_AN:(Nokia)` |
+| `AUTHORITY` | 专利受理局或司法辖区 | `AUTHORITY:(US OR EP OR CN)` |
+| `IPC` | IPC 分类 | `IPC:(H01M)` |
+| `CPC` | CPC 分类 | `CPC:(H01M)` |
+| `PBD_Y` | 公开年份 | `PBD_Y:[2010 to *]` |
 
-Patsnap contains many additional fields in Search Helper. If a field is not confirmed by the current MCP declaration or supplied reference, mark it unverified; do not invent unsupported field names.
+智慧芽检索助手还包含其他字段。当前 MCP 声明或用户提供的材料未确认的字段，应标为待核验，不得编造字段名。
 
-For the full field abbreviation list parsed from the user's document, read `searchable-fields.md` before producing an executable formula.
+输出可执行检索式前，查看从用户资料整理出的完整字段缩写列表 `searchable-fields.md`。
 
-### Classification Field Scope
+### 分类字段范围
 
-Be explicit about classification field scope. In Patsnap, `IPC:C22B3/00` is not equivalent to `IPC_LOW:C22B3/00`.
+明确分类字段的覆盖范围。在智慧芽中，`IPC:C22B3/00` 不等同于 `IPC_LOW:C22B3/00`。
 
-| Need | Use | Meaning |
+| 检索需求 | 字段选择 | 含义 |
 | --- | --- | --- |
-| Retrieve only records assigned to the exact IPC/CPC code as expressed by the field | `IPC:(C22B3/00)` or `CPC:(C22B3/00)` | Exact/current classification-code match; do not assume all lower subgroups are included |
-| Retrieve records under a main group and all lower subgroups | `IPC_LOW:(C22B3/00)` or `CPC_LOW:(C22B3/00)` | Lower-level/descendant classification retrieval |
-| Retrieve a broad technology branch from a known parent group | Prefer `_LOW` fields | Prevent missing records classified only in subgroups |
-| Use classification as a precision filter for a specific subgroup | Use exact `IPC/CPC` or the exact lower subgroup | Avoid over-broad main-group recall |
+| 只检索实际被标引为指定 IPC/CPC 分类号的记录 | `IPC:(C22B3/00)` 或 `CPC:(C22B3/00)` | 精确匹配当前分类号；不能假设涵盖所有下级小组 |
+| 检索一个大组及其下所有小组 | `IPC_LOW:(C22B3/00)` 或 `CPC_LOW:(C22B3/00)` | 包含下级分类 |
+| 从已知父组检索较宽的技术分支 | 优先用 `_LOW` 字段 | 避免漏掉只标引在下级小组中的记录 |
+| 将特定小组作为查准条件 | 使用精确 `IPC/CPC` 或指定下级小组 | 避免父组召回范围过宽 |
 
-Rule: if the intent is "C22B3/00大组下的所有小组", use `IPC_LOW:C22B3/00`, not `IPC:C22B3/00`. Apply the same logic to `CPC_LOW`.
+要检索 C22B3/00 大组下的所有小组，应使用 `IPC_LOW:C22B3/00`，而不是 `IPC:C22B3/00`。`CPC_LOW` 同理。
 
-### Classification-Based Noise Blocks
+### 按分类构建去噪块
 
-When result review shows a stable cross-domain noise cluster, use classification fields as part of the noise block. Prefer classification plus keyword/context exclusions over applicant-only exclusions, because applicants may work across domains and applicant names do not explain the technical cause.
+如果结果审阅发现稳定的跨领域噪声，可将分类字段纳入去噪块。优先组合分类与关键词或语境条件，不宜仅按申请人排除：同一申请人可能跨领域经营，名称也无法说明技术噪声的成因。
 
-Examples:
+示例：
 
-| Noise cluster | Typical fields | Use |
+| 噪声类别 | 常见字段 | 何时排除 |
 | --- | --- | --- |
-| Pesticide/agrochemical noise | `IPC_LOW:A01N`, `IPC_LOW:A01P`, `CPC_LOW:A01N`, `CPC_LOW:A01P` | Exclude when the technical topic is not agriculture, pesticides, biocides, fungicides, herbicides, insecticides, nematicides, or crop protection |
-| Medical/pharmaceutical noise | `IPC_LOW:A61K`, `IPC_LOW:A61P`, `CPC_LOW:A61K`, `CPC_LOW:A61P` | Exclude when the topic is not therapeutic, pharmaceutical, diagnostic, or medical |
-| Food/agriculture noise | `IPC_LOW:A23`, `IPC_LOW:A01` | Exclude when food/agriculture is outside the boundary |
+| 农药或农用化学噪声 | `IPC_LOW:A01N`、`IPC_LOW:A01P`、`CPC_LOW:A01N`、`CPC_LOW:A01P` | 主题不涉及农业、农药、生物杀灭剂、杀真菌剂、除草剂、杀虫剂、杀线虫剂或作物保护时 |
+| 医疗或制药噪声 | `IPC_LOW:A61K`、`IPC_LOW:A61P`、`CPC_LOW:A61K`、`CPC_LOW:A61P` | 主题不涉及治疗、药物、诊断或医疗时 |
+| 食品或农业噪声 | `IPC_LOW:A23`、`IPC_LOW:A01` | 食品、农业不属于检索范围时 |
 
-For a non-agriculture topic where pesticide records are confirmed false positives, create a named block:
+对于非农业主题，若已确认农药文献是误检，可建立以下命名去噪块：
 
 ```text
 AGRI_NOISE =
@@ -93,31 +93,31 @@ AGRI_NOISE =
 OR TACD:(农药 OR 杀虫剂 OR 杀菌剂 OR 杀真菌剂 OR 杀线虫剂 OR 除草剂 OR 作物保护 OR 植物保护 OR 农用化学 OR 农业制剂 OR 植物病原性真菌 OR fungicide OR pesticide OR insecticide OR herbicide OR nematicide OR crop protection OR agrochemical OR plant pathogen)
 ```
 
-Do not add a broad classification noise block blindly. Add it when sample review shows that the cluster is stable noise and not a legitimate adjacent application.
+不要盲目添加宽泛的分类去噪块。只有抽样审阅确认其为稳定噪声，而非相关的相邻应用时，才添加。
 
-### Wildcards
+### 通配符
 
-Use wildcards mainly when stemming is off and after checking ambiguity:
+主要在关闭词干扩展时使用通配符，使用前先检查歧义：
 
-| Wildcard | Meaning | Example |
+| 通配符 | 含义 | 示例 |
 | --- | --- | --- |
-| `*` | Zero or more characters; can appear at beginning, middle, or end | `electr*` |
-| `?` | Exactly one character | `organi?er` |
-| `#` | Zero or one character | `colo#r` |
+| `*` | 零个或多个字符，可出现在词首、词中或词尾 | `electr*` |
+| `?` | 恰好一个字符 | `organi?er` |
+| `#` | 零个或一个字符 | `colo#r` |
 
-Wildcard constraints from Search Helper:
+检索助手列出的限制：
 
-- Do not use wildcards inside quotation marks.
-- In one keyword, `*` may be used at most twice and cannot be combined with other wildcards.
-- When `*` is used in the middle of a word, it can represent unlimited characters and the prefix must keep at least 2 characters.
-- When `*` is used at both beginning and end, the middle term must keep at least 3 characters.
-- `?` can be repeated, but repeated question marks must be contiguous.
-- In one keyword, `#` may be used at most once and cannot be combined with other wildcards.
-- In stemming-on mode, wildcard truncation does not apply to that keyword.
-- In proximity queries, wildcards can be used only inside the keyword; truncation does not apply to the wildcarded keyword.
-- In stemming mode or in suffix wildcard usage, title/abstract/claims/description-related fields support English only.
+- 引号内不能使用通配符。
+- 一个关键词中 `*` 最多用两次，且不能与其他通配符组合。
+- `*` 位于词中时可匹配不限数量的字符，但前缀至少保留两个字符。
+- `*` 同时出现在首尾时，中间至少保留三个字符。
+- `?` 可以重复，但多个问号必须相邻。
+- 一个关键词中 `#` 最多用一次，且不能与其他通配符组合。
+- 开启词干扩展时，该关键词的通配截断不生效。
+- 在邻近检索中，通配符只能放在关键词内部，且该关键词不进行截断。
+- 使用词干扩展或词尾通配时，标题、摘要、权利要求和说明书相关字段仅支持英文。
 
-Examples:
+示例：
 
 ```text
 *otor
@@ -129,47 +129,47 @@ US7654???
 m#tor
 ```
 
-### Position Connectors
+### 位置连接符
 
-Use proximity when `AND` is too loose but exact phrases are too narrow:
+当 `AND` 太宽而精确短语太窄时，用邻近检索：
 
-| Connector | Meaning | Example |
+| 连接符 | 含义 | 示例 |
 | --- | --- | --- |
-| `$Wn` | Terms within n words, any order | `protein $W3 analysis` |
-| `$PREn` | First term before second term within n words | `data $PRE4 line` |
-| `$WS` | Terms within 99 words, any order | `display $WS HDMI` |
-| `$SEN` | Terms in the same sentence | `cathode $SEN coating` |
-| `$PARA` | Terms in the same paragraph | `separator $PARA electrolyte` |
+| `$Wn` | 两词在 n 个词的距离内，顺序不限 | `protein $W3 analysis` |
+| `$PREn` | 第一个词在第二个词之前，距离不超过 n 个词 | `data $PRE4 line` |
+| `$WS` | 两词在 99 个词的距离内，顺序不限 | `display $WS HDMI` |
+| `$SEN` | 两词在同一句 | `cathode $SEN coating` |
+| `$PARA` | 两词在同一段 | `separator $PARA electrolyte` |
 
-Prefer `$Wn`, `$SEN`, or `$PARA` over plain `AND` when the relationship between terms matters.
+当术语间的关系很重要时，优先用 `$Wn`、`$SEN` 或 `$PARA`，而非直接用 `AND`。
 
-`n` supports `0 <= n <= 99`.
+`n` 的取值范围为 `0 <= n <= 99`。
 
-### Proximity Modeling Patterns
+### 邻近关系建模
 
-Use these patterns to avoid flat `AND`/`OR` formulas that are either too noisy or too brittle.
+以下方法可避免平铺的 `AND` 或 `OR` 公式过于宽泛或僵化。
 
-| Pattern | When to use | Preferred expression |
+| 关系类型 | 适用情况 | 推荐表达 |
 | --- | --- | --- |
-| Fixed phrase with minor inserted words | Chinese/English compound scenario terms such as 锂电池回收, 废旧动力电池回收, cathode material recycling | `(对象 $W5-9 动作)` |
-| Ordered technical relation | A must appear before B, such as precursor -> product, process -> output, or modifier -> object | `(A $PREn B)` |
-| Element/material system | Several materials/elements must co-occur as one system, such as Ni-Co-Mn | `((A $Wn B) $Wn C)` plus order variants |
-| Object-action relation | High-frequency object terms need to be tied to operations, such as metal + separation/recovery | `(对象 $Wn 动作)` |
-| Effect/application relation | A function or effect applies to a product/application | `(对象 $SEN 功效)` or `(对象 $Wn 功效)` |
-| Method-equipment relation | A process is carried out in/on an apparatus | `(方法 $SEN 设备)` or `(方法 $Wn 设备)` |
-| Description-only background | Relationship may span longer text but should remain related | `$PARA`, or a broader field with later denoising |
+| 中间允许插入少量词的固定短语 | 中英文复合场景词，如锂电池回收、废旧动力电池回收、cathode material recycling | `(对象 $W5-9 动作)` |
+| 有先后次序的技术关系 | A 必须先于 B，如前驱体到产物、工艺到产出、修饰词到对象 | `(A $PREn B)` |
+| 元素或材料体系 | 多种元素或材料需作为同一体系共现，例如 Ni-Co-Mn | `((A $Wn B) $Wn C)`，并补充顺序变体 |
+| 对象与动作 | 通用对象词需与操作绑定，如金属与分离或回收 | `(对象 $Wn 动作)` |
+| 功效与应用 | 某种功能或效果作用于特定产品或应用 | `(对象 $SEN 功效)` 或 `(对象 $Wn 功效)` |
+| 方法与设备 | 在设备中或设备上实施工艺 | `(方法 $SEN 设备)` 或 `(方法 $Wn 设备)` |
+| 只在说明书出现的背景信息 | 关系可能跨较长文字，但仍须相关 | `$PARA`，或使用较宽字段并在之后去噪 |
 
-Recommended starting windows:
+建议起始距离：
 
-- `$W0-$W2`: tight phrase variants, equivalent to near-exact terms.
-- `$W3-$W5`: common compound technical expressions and element systems.
-- `$W5-$W9`: application scenarios with inserted qualifiers, such as 废旧锂离子动力电池正极材料回收.
-- `$SEN`: when multiple keywords must be in the same sentence but order/distance is uncertain.
-- `$PARA`: only when the concept is often explained across a paragraph; expect more noise and validate precision.
+- `$W0-$W2`：紧密短语变体，接近精确短语。
+- `$W3-$W5`：常见复合技术表达和元素体系。
+- `$W5-$W9`：中间有修饰语的应用场景，如废旧锂离子动力电池正极材料回收。
+- `$SEN`：多个词须在同句，但顺序或间距不确定。
+- `$PARA`：仅在概念常跨整段解释时使用；预计会增加噪声，须校验查准率。
 
-Always tune the window after reading retrieved patent wording. If noise is high, narrow the window or move one concept to `TAC`; if recall misses known samples, widen slightly or move the secondary concept to `TACD`.
+结合命中文献的实际用词调整距离。噪声过高时，缩短距离或把某个概念移至 `TAC`；已知样本漏检时，略微放宽距离或将次要概念移至 `TACD`。
 
-Examples:
+示例：
 
 ```text
 ((锂电池 OR 锂离子电池 OR 动力电池 OR 正极材料) $W7 (回收 OR 再生 OR 资源化 OR 湿法 OR 浸出))
@@ -183,18 +183,18 @@ Examples:
 ((固态 OR 固体 OR 聚合物) $PRE3 电池)
 ```
 
-### Feedback-Derived Translation Variants
+### 从漏检反馈扩展译名变体
 
-When missed relevant samples are mostly non-English patents or machine translations, inspect how the concept is translated in title, abstract, claims, and AI-generated fields. Add a dedicated recall branch for systematic translation variants, not a global broadening of the main formula.
+如果漏检样本主要是非英文专利或机器翻译文本，应检查标题、摘要、权利要求及 AI 生成字段如何翻译核心概念。对反复出现的译名变体新增专门的召回分支，不要全面放宽主式。
 
-Rules:
+规则：
 
-- Keep broad translated words inside a strongly constrained branch. For example, `提取` may be a translation of extraction, but it is too broad unless combined with battery recovery, metal system, and extraction/extractant context.
-- Include machine-translation variants for known terms when they recur across missed samples, such as `黑色物质`, `黑色聚集体`, or `黑块` for black mass.
-- Include domain process abbreviations such as `SSX` only with application and object constraints.
-- If a missed sample does not contain the core technical concept and only belongs to a neighboring boundary, record it as a boundary sample rather than forcing the core formula to cover it.
+- 将宽泛译词限制在有明确约束的分支。例如 `提取` 可能对应 extraction，但要配合电池回收、金属体系和萃取或萃取剂语境。
+- 多份漏检记录出现同一机译变体时可以加入，例如 black mass 的 `黑色物质`、`黑色聚集体`、`黑块`。
+- 使用 `SSX` 等工艺缩写时必须同时限定应用和对象。
+- 如果遗漏样本只处于相邻边界、不含核心概念，应记为边界样本，不强行纳入核心检索式。
 
-Example branch:
+分支示例：
 
 ```text
 S_LANGUAGE_RECALL =
@@ -218,107 +218,107 @@ AND
 )
 ```
 
-Validate this branch separately. It is usually a recall branch, not a high-precision branch.
+单独验证该分支。它通常用于扩召，不用于高精度筛选。
 
-### Chemical-Class Expansion
+### 化学类别扩展
 
-For chemical-class topics, do not stop at the class name. Expand the class through concrete members, salts, derivatives, process states, trade names, and structural classification anchors, then keep noisy lower members inside constrained branches.
+对化学类别主题，不要只用类别名称。结合具体成员、盐类、衍生物、工艺状态、商品名和结构分类号扩展；易带来噪声的下位词放在有约束的分支中。
 
-Rules:
+规则：
 
-- Include representative lower members and homologues when they are technically plausible. For example, a carboxylic-acid topic may need `甲酸`, `乙酸`, `丙酸`, `丁酸`, `脂肪酸`, `formic acid`, `acetic acid`, `propionic acid`, and `butyric acid`.
-- Include class morphology variants in Chinese, such as `羧酸型`, `羧酸系`, `羧酸萃取`, and `羧酸类萃取剂`, when user feedback or missed samples show direct class terms are insufficient.
-- Include process-state terms that appear in the field, such as `皂化/saponification`, `共萃取/co-extraction`, and `协同萃取/synergistic extraction`, when they describe how the chemical class is used.
-- Include structural classification anchors only with application/process/object constraints. For carboxylic-acid extractant topics, `C07C` can support carboxylic structures, `C07F9/00` can support organophosphorus comparison or synergistic systems, and `B01D11/04` can support liquid-liquid extraction equipment, but none of them should stand alone as a positive formula.
-- Treat very broad lower members as recall aids, not proof of relevance. For example, `甲酸` and `乙酸` are carboxylic acids but often indicate leaching or pH adjustment, so require extraction context, application context, and target-object context.
+- 在技术上合理时，纳入代表性下位成员和同系物。例如羧酸主题可能需要 `甲酸`、`乙酸`、`丙酸`、`丁酸`、`脂肪酸`、`formic acid`、`acetic acid`、`propionic acid` 和 `butyric acid`。
+- 用户反馈或漏检样本表明类别名称不足时，补充中文形态变体，如 `羧酸型`、`羧酸系`、`羧酸萃取`、`羧酸类萃取剂`。
+- 当工艺状态反映该类别的使用方式时，纳入领域常用词，如 `皂化/saponification`、`共萃取/co-extraction`、`协同萃取/synergistic extraction`。
+- 结构分类须与应用、工艺或对象条件组合。例如羧酸萃取剂主题中，`C07C` 可补充羧酸结构，`C07F9/00` 可补充有机磷比较或协同体系，`B01D11/04` 可补充液液萃取设备；三者均不应独立作为正向检索式。
+- 宽泛的下位词是扩召线索，不是相关性证据。例如 `甲酸`、`乙酸` 虽属于羧酸，但常用于浸出或调节 pH，须同时限定萃取、应用和目标对象语境。
 
-### Frequency Operator
+### 词频算符
 
-Use `$FREQn` to require that a keyword appears at least n times in a specified field:
+用 `$FREQn` 要求关键词在指定字段至少出现 n 次：
 
 ```text
 汽车 $FREQ2
 TTL:("car" $FREQ2) AND ABST:("engine")
 ```
 
-Rules:
+规则：
 
-- Supported fields include title, abstract, claims, description, and their combined fields.
-- Machine-translated fields are not supported.
-- `n` has a maximum value of 50.
-- If stemming is on, Patsnap counts expanded stemming variants together.
-- Frequency works only for a single keyword or phrase.
-- Frequency search is available only in the publication database.
+- 支持标题、摘要、权利要求、说明书及其组合字段。
+- 不支持机器翻译字段。
+- `n` 最大为 50。
+- 开启词干扩展时，智慧芽合计扩展词的出现次数。
+- 词频查询一次只适用于一个关键词或短语。
+- 词频检索仅适用于公开专利数据库。
 
-### Ranges, Exact Phrases, Separators, and Stemming
+### 范围、精确短语、分隔符和词干扩展
 
-Use square brackets for ranges:
+用方括号表示范围：
 
 ```text
 PBD:[20010101 TO 20101231]
 IPC:[H01L31/0203 TO H01L31/042]
 ```
 
-Use quotation marks when word order must be fixed:
+需要固定词序时使用引号：
 
 ```text
 "electric vehicle"
 ```
 
-Use `_` as an optional separator inside a keyword to match space, hyphen, underscore, and no-separator variants. Treat `_` as a single searchable character when used in the following cases: inside quotation marks, multiple `_` in one keyword, `_` combined with another wildcard, or `_` at the beginning/end of a term.
+在关键词中用 `_` 作为可选分隔符，可匹配空格、连字符、下划线及无分隔符的写法。在引号内、同一关键词有多个 `_`、与其他通配符连用，或 `_` 位于词首或词尾时，按一个可检索字符处理。
 
 ```text
 T_shirt
 ```
 
-This can match `T shirt`, `T-shirt`, and `Tshirt`.
+此式可匹配 `T shirt`、`T-shirt` 和 `Tshirt`。
 
-Stemming behavior:
+词干扩展规则：
 
-- When stemming is on, Patsnap searches the original word and expanded singular/plural/tense variants. For example, `come` may expand to `come`, `comes`, `came`, `coming`.
-- When stemming is off, only the original keyword is searched.
-- Stemming only affects English keywords.
-- Stemming does not work in applicant, inventor, and other name fields.
+- 开启后，智慧芽检索原词和单复数及不同时态的变体。例如 `come` 可扩展到 `come`、`comes`、`came`、`coming`。
+- 关闭后，只检索原始关键词。
+- 词干扩展只影响英文关键词。
+- 词干扩展不适用于申请人、发明人等名称字段。
 
-### Corporate Tree Search
+### 企业关系树检索
 
-Use `TREE@` to search a name and all lower-level companies in the Patsnap corporate tree. The company name after `TREE@` must be the full name of a company node in the Patsnap corporate tree.
+使用 `TREE@` 检索指定企业及其在智慧芽企业关系树中的所有下级企业。`TREE@` 后必须是树中某个企业节点的完整名称。
 
 ```text
 ANCS:(TREE@"拜耳股份公司")
 ```
 
-`TREE@` is supported under `ANS`, `ANCS`, and `ALL_AN`.
+`ANS`、`ANCS` 和 `ALL_AN` 字段支持 `TREE@`。
 
-### Special Characters
+### 特殊字符
 
-Patsnap supports special-character searching for characters including:
+智慧芽可检索的特殊字符包括：
 
 ```text
 -, /, °C, °F, %, ±, °, ™, ©, mg/L, @
 ```
 
-Example:
+示例：
 
 ```text
 ABST:(85°C)
 ```
 
-## Field Strategy
+## 字段策略
 
-Build queries by information reliability:
+按信息用途和可靠性构建检索式：
 
-| Layer | Use | Typical fields to map in Patsnap |
+| 层级 | 用途 | 在智慧芽中匹配的典型字段 |
 | --- | --- | --- |
-| Core text | Main technology concept | title, abstract, claims, title/abstract/claims combined |
-| Bibliographic | Scope and filtering | publication/application date, publication country, patent type, legal status |
-| Classification | Recall expansion and quality checks | IPC, CPC, Locarno or domain-specific classification |
-| Entity | Seed mining or optional focus | applicant, current assignee, inventor, agency, applicant group |
-| Relationship | Expansion and validation | cited patents, citing patents, simple family, INPADOC family, priority |
+| 核心文本 | 核心技术概念 | 标题、摘要、权利要求及组合字段 |
+| 著录信息 | 范围和筛选 | 公开或申请日、公开国、专利类型、法律状态 |
+| 分类 | 扩召与质量校验 | IPC、CPC、洛迦诺分类或领域分类 |
+| 实体 | 种子挖掘或选择性聚焦 | 申请人、当前权利人、发明人、代理机构、申请人集团 |
+| 关系 | 扩展与验证 | 引用专利、被引专利、简单同族、INPADOC 同族、优先权 |
 
-Prefer `TAC` for balanced technology-topic searching because title, abstract, and claims are high-signal fields. Use `TACD` only when recall is insufficient or when technical terms are likely to appear in description but not claims. Use `CLMS` or independent-claims fields when the user needs high precision around protected technical features.
+平衡型主题检索优先用 `TAC`，因为标题、摘要和权利要求信号较强。召回不足，或术语可能出现在说明书而非权利要求中时，再用 `TACD`。若需精确定位受保护的特征，用 `CLMS` 或独立权利要求字段。
 
-Do not invent exact Patsnap field codes when they are unknown. Use readable placeholders such as:
+不得编造未知的智慧芽字段代码。用可读的占位符，例如：
 
 ```text
 TAC=(...technology terms...)
@@ -326,11 +326,11 @@ AND IPC=(...classification codes...)
 NOT TAC=(...noise terms...)
 ```
 
-Then add a note: "Replace field placeholders with the user's Patsnap field syntax before execution."
+加注：“执行前，请用用户实际使用的智慧芽字段语法替换字段占位符。”
 
-## Concept Blocks
+## 概念块
 
-Write each formula as named blocks before merging:
+在合并前，为检索式各组成块命名：
 
 ```text
 A_OBJECT = (...materials/components/entities...)
@@ -343,16 +343,16 @@ FINAL = (A_OBJECT AND (B_ACTION OR C_APPLICATION)) OR D_CLASS
 FINAL_PRECISION = FINAL NOT E_EXCLUDE
 ```
 
-Keep Chinese and English terms in the same concept block when both are relevant. Include abbreviations only after checking ambiguity.
+中英文用词都相关时应放在同一概念块内。补充缩写前，先核对歧义。
 
-### Explicit-Term And Functional-Inference Layers
+### 显式术语与功能推断两层
 
-When a concept can be expressed either explicitly or implicitly through domain context, split it into two layers:
+如果概念既有显式表述，也可能只能结合领域语境推断，则分为两层：
 
-- **Explicit layer**: the record directly names the role, such as `carboxylic acid extractant`, `羧酸萃取剂`, or `solid electrolyte`.
-- **Functional-inference layer**: the record names the material/object but not the role, and the role is inferred from nearby process, function, or application context, such as `carboxylic acid` appearing with `solvent extraction`, `organic phase`, `stripping`, or metal separation.
+- **显式层**：记录直接说明作用，例如 `carboxylic acid extractant`、`羧酸萃取剂` 或 `solid electrolyte`。
+- **功能推断层**：记录指出材料或对象但未说明作用，需从邻近的工艺、功能或应用语境推断。例如 `carboxylic acid` 与 `solvent extraction`、`organic phase`、`stripping` 或金属分离同时出现。
 
-Use this pattern when explicit role terms are likely too narrow for domain experts:
+如果只使用显式作用词可能漏掉专业表述，采用以下写法：
 
 ```text
 A_EXPLICIT =
@@ -366,68 +366,68 @@ A_FUNCTIONAL =
 OR TAC:((羧酸 OR "carboxylic acid" OR "naphthenic acid" OR "versatic acid") $SEN (萃取 OR extractant OR extraction))
 ```
 
-Rules:
+规则：
 
-- Put explicit terms in high-signal fields for precision.
-- For functional-inference terms, put the core material/object in high-signal fields such as `TAC` whenever it is the core search point; place process/function/application context in `TACD` if it is broader context.
-- Add same-sentence proximity expressions such as `TAC:(羧酸 $SEN 萃取)` when the material-function relationship itself should be explicit.
-- Mark functional-inference records for later labeling because the material may be a reagent, pH regulator, synergist, impurity, or true extractant.
-- Do not let generic material terms stand alone.
+- 将显式术语放在高信号字段，保证精度。
+- 对功能推断术语，若材料或对象是核心检索点，将其放在 `TAC` 等高信号字段；较宽泛的工艺、功能或应用语境可放在 `TACD`。
+- 如果材料与功能的关系本身需明确，加入 `TAC:(羧酸 $SEN 萃取)` 等同句邻近式。
+- 为功能推断记录打标以便复核：材料可能是试剂、pH 调节剂、协同剂、杂质或实际萃取剂。
+- 不让通用材料词单独出现。
 
-## Expansion Sources
+## 扩词来源
 
-Use these sources to expand terms:
+可用以下来源扩展术语：
 
-- seed patent titles, abstracts, first claims, and independent claims;
-- Patsnap keyword analytics, similar patents, citation network, and family members;
-- IPC/CPC definitions and neighboring subgroups;
-- papers, standards, product manuals, regulatory terms, and industry names;
-- Chinese-English terminology, spelling variants, hyphenation variants, and plural/singular forms;
-- chemical CAS/name/trade-name mapping when the topic involves materials or compounds.
+- 种子专利标题、摘要、第一项权利要求和独立权利要求；
+- 智慧芽关键词统计、相似专利、引证网络和同族成员；
+- IPC/CPC 定义及相邻小组；
+- 论文、标准、产品手册、监管术语和行业名称；
+- 中英术语、拼写变体、连字符变体和单复数；
+- 涉及材料或化合物时的 CAS 号、化学名和商品名映射。
 
-## Operator Guidance
+## 算符使用建议
 
-- Use parentheses aggressively; every `OR` cluster should have a clear boundary.
-- Use `$Wn`, `$PREn`, `$WS`, `$SEN`, and `$PARA` to improve precision, especially for two common words that only matter near each other.
-- For short abbreviations or high-frequency material/entity terms, avoid bare `OR` expansion when possible. Pair them with action, function, application, or object terms using proximity operators, such as `((nickel OR cobalt) $W5 (extract* OR separat* OR recover*))`.
-- When several elements/materials must co-occur as one technical system, bind them with proximity operators and enumerate order variants if necessary, such as `((镍 $W5 钴) $W5 锰)` and `((nickel $W5 cobalt) $W5 manganese)`. Use the distance window as a precision/recall knob.
-- For compound application-scenario phrases, pair the object and action with proximity instead of relying only on fixed phrases. Start with `$W5-$W9` when unsure, then tune from retrieved patent wording, such as `(锂电池 $W5 回收)` or `((lithium OR battery) $W7 recycl*)`.
-- Before finalizing a formula, audit every flat `A AND B` block and decide whether it should be converted to a proximity expression, kept as independent concepts, or split into separate retrieval routes.
-- Use truncation/wildcards only after checking ambiguity. Avoid broad stems that create uncontrollable noise.
-- Avoid overusing `NOT`; prefer precise positive constraints first. Use exclusions only for stable, reviewed false positives.
-- Keep date/legal/status filters outside the core technology block so the technology formula remains reusable.
-- Use the same MCP natural-language query builder when appropriate and actual search/fetch records for terminology and classification evidence; do not invoke undeclared keyword/classification helpers.
-- When using IPC/CPC parent groups for recall, use `IPC_LOW`/`CPC_LOW`; do not use exact `IPC`/`CPC` when the intent is to include descendant subgroups.
-- For topic retrieval, prefer proximity and frequency controls before adding heavy `NOT` exclusions; they are easier to audit and usually preserve recall better.
+- 用括号标明分组，每个 `OR` 组都要有清晰边界。
+- 用 `$Wn`、`$PREn`、`$WS`、`$SEN` 和 `$PARA` 提高精度，尤其适用于只有相邻才相关的通用词。
+- 对短缩写或高频材料、实体词，尽量避免裸 `OR`，用邻近算符绑定动作、功能、应用或对象词，例如 `((nickel OR cobalt) $W5 (extract* OR separat* OR recover*))`。
+- 多种元素或材料须在一个技术体系中共现时，用邻近算符绑定，必要时列出顺序变体，如 `((镍 $W5 钴) $W5 锰)` 和 `((nickel $W5 cobalt) $W5 manganese)`，再调整距离平衡查全与查准。
+- 对复合场景短语，用邻近关系连接对象与动作，而不只依赖固定短语。不确定时从 `$W5-$W9` 起步，再根据命中文献调整，如 `(锂电池 $W5 回收)` 或 `((lithium OR battery) $W7 recycl*)`。
+- 定稿前逐项审查平铺的 `A AND B` 运算块，判断应改用邻近关系、保留独立概念，还是拆成不同线路。
+- 核对歧义后才用截断或通配符。避免宽泛词干造成不可控制的噪声。
+- 不要过度使用 `NOT`，优先添加精确的正向限定。仅排除经审查确认为稳定误检的记录。
+- 将日期、法律及状态条件放在核心技术块之外，以便复用。
+- 适合时用同一 MCP 的自然语言检索式构建工具，并从实际检索或详情记录取得术语和分类依据；不调用未声明的关键词或分类工具。
+- 从 IPC/CPC 父组扩召下级小组时，用 `IPC_LOW` 或 `CPC_LOW`，不要使用精确的 `IPC` 或 `CPC`。
+- 主题检索中先尝试邻近、词频限制，再添加大范围 `NOT` 排除；前者较易审查，通常也更能保留召回。
 
-## Query Variants
+## 检索式变体
 
-Produce separate variants when needed:
+视需求分别提供：
 
-- **Broad landscape**: maximize recall; tolerate more noise; include classification and wider text fields.
-- **Balanced analysis**: combine core terms with function/application filters; default for technology reports.
-- **Monitoring**: more precise and stable; suitable for periodic updates.
-- **Evidence mining**: narrow formulas targeted at claims, examples, or specific mechanisms.
+- **全景摸底式**：最大化召回，容许较多噪声，纳入分类和较宽的文本字段。
+- **均衡分析式**：组合核心术语、功能和应用限定，通常用于技术报告。
+- **监测式**：强调准确性和稳定性，适合定期更新。
+- **证据挖掘式**：围绕权利要求、实施例或特定机理收窄检索。
 
-## Patsnap Execution Notes
+## 智慧芽执行记录
 
-When executing through the specified MCP, record:
+通过指定 MCP 执行时记录：
 
-- database and collection;
-- exact formula;
-- search date and timezone;
-- deduplication setting: publication, application, simple family, or extended family;
-- actual supported filters or constraints included in the executable formula;
-- result count before and after filters;
-- exported fields.
+- 数据库与集合；
+- 原样保留的检索式；
+- 检索日期和时区；
+- 去重口径：公开号、申请号、简单同族或扩展同族；
+- 实际支持并写入可执行式的筛选条件；
+- 筛选前后的结果数量；
+- 导出字段。
 
-## Source Notes
+## 来源说明
 
-Key Patsnap behaviors to preserve in the skill:
+本技能保留的智慧芽主要行为：
 
-- Search Helper exposes searchable fields, search syntax, and number-format guidance.
-- Field Search lets users combine fields, operators, and keywords and indicates syntax errors visually.
-- Search settings can choose default logic or input-order logic; default logic is `NOT > AND > OR`.
-- Keyword Helper can suggest Chinese/English synonyms, hyponyms, and similar keywords.
-- Classification helpers can add IPC/CPC and related classification fields.
-- Search Helper documents common logical operators, wildcards, proximity operators, frequency operator, range syntax, exact phrase syntax, optional separator `_`, stemming behavior, `TREE@`, and special-character handling.
+- 检索助手提供可检索字段、检索语法和号码格式说明。
+- 字段检索可组合字段、算符与关键词，并直观提示语法错误。
+- 检索设置可选择默认优先级或输入顺序。默认是 `NOT > AND > OR`。
+- 关键词助手可建议中英文同义词、下位词和相似词。
+- 分类助手可添加 IPC、CPC 和相关分类字段。
+- 检索助手说明常用逻辑算符、通配符、邻近算符、词频算符、范围、精确短语、可选分隔符 `_`、词干扩展、`TREE@` 和特殊字符的用法。

@@ -1,10 +1,10 @@
-# Technology Decomposition And Patent Search
+# 技术分解与专利检索
 
-Use this reference to decompose technical topics, choose retrieval types, express search elements, reduce noise and evaluate sample coverage.
+使用本参考拆解技术主题、选择检索类型、表达检索要素、降低噪声并评估样本覆盖情况。
 
-## End-To-End Business Flow
+## 端到端业务流程
 
-Patent retrieval follows the intelligence workflow:
+专利检索遵循以下情报工作流程：
 
 ```text
 接收需求
@@ -18,7 +18,7 @@ Patent retrieval follows the intelligence workflow:
 → 成果管理与维护
 ```
 
-For search-skill work, focus on:
+在检索阶段，重点关注：
 
 ```text
 需求理解
@@ -32,240 +32,240 @@ For search-skill work, focus on:
 → 支撑分析与报告
 ```
 
-## Requirement-To-Search Routing
+## 从需求选择检索类型
 
-Choose the retrieval type based on the business question:
+根据业务问题选择检索类型：
 
-| Requirement type | Typical user goal | Search strategy |
+| 需求类型 | 典型目标 | 检索策略 |
 | --- | --- | --- |
-| 竞争现状/技术全景 | Understand industry development, hotspots, future directions, major competitors, and competitor selling points | Technology-topic search + applicant search |
-| 技术创新/研发攻关 | Determine R&D direction, key functions, technical problems, product selling points, and source of technology | Technology-topic search + problem-type search |
-| 风险预警 | Identify risk sources, target markets, self-developed vs outsourced modules, and risk technology modules | Applicant search + technology-topic search |
-| 创新布局 | Identify core product technology, self-developed modules, advanced technology, and forward-looking directions | Technology-topic search |
+| 竞争现状/技术全景 | 了解行业发展、热点、未来方向、主要竞争对手及其产品卖点 | 技术主题检索 + 申请人检索 |
+| 技术创新/研发攻关 | 明确研发方向、关键功能、技术问题、产品卖点及技术来源 | 技术主题检索 + 问题型检索 |
+| 风险预警 | 识别风险来源、目标市场、自研与外包模块及高风险技术模块 | 申请人检索 + 技术主题检索 |
+| 创新布局 | 识别产品核心技术、自研模块、先进技术和前瞻方向 | 技术主题检索 |
 
-Always collect search elements through RD+IP interaction before writing formulas.
+编写检索式前，先通过研发与知识产权人员沟通收集检索要素。
 
-## Technology Decomposition Dimensions
+## 技术分解维度
 
-Decompose a topic using the dimensions that match the demand:
+根据需求选择合适的维度拆解主题：
 
-- **Technology problem**: what problem is solved.
-- **Technology means**: mechanism, process, algorithm, material, structure, equipment, or method.
-- **Technology effect/function**: efficiency, precision, preservation, water retention, noise reduction, cleaning quality, etc.
-- **Application/product scenario**: product, module, use case, industry, market, or environment.
-- **Structure/module**: components, subsystems, assemblies, interfaces.
-- **Technical subfield**: lower-level technical route or branch.
-- **Key elements**: composition, equipment, parameters, raw materials, intermediates, outputs.
-- **Competition angle**: competitors, partners, suppliers, OEMs, and their match with problems/means/effects.
+- **技术问题**：需要解决的问题。
+- **技术手段**：机理、工艺、算法、材料、结构、设备或方法。
+- **技术效果或功能**：效率、精度、保鲜、保水、降噪、清洗质量等。
+- **应用或产品场景**：产品、模块、用例、行业、市场或环境。
+- **结构或模块**：部件、子系统、组件及接口。
+- **技术子领域**：下一级技术路线或分支。
+- **关键要素**：组成、设备、参数、原材料、中间体和产物。
+- **竞争视角**：竞争对手、合作伙伴、供应商和原始设备制造商，以及它们和各问题、手段、效果的对应关系。
 
-The decomposition should output search modules: technology branches, technical problems, technical effects, competitors, and any labels needed for later analysis.
+技术分解应产出可检索的模块，包括技术分支、技术问题、技术效果、竞争对手和后续分析所需的标签。
 
-## Core Topic Multi-Dimensional Expansion
+## 核心主题的多维扩展
 
-For the core technical topic, expansion must be systematic and auditable. Do not only expand the literal user phrase.
+扩展核心技术主题时应系统开展，并保留可审查的依据，不能只扩展用户给出的原词。
 
-| Dimension | Purpose | Examples |
+| 维度 | 目的 | 示例 |
 | --- | --- | --- |
-| Direct term/synonym | Capture obvious wording | 羧酸萃取剂, carboxylic acid extractant |
-| Upper/lower concept | Avoid missing broader or narrower descriptions | 有机酸萃取剂, 环烷酸, 新癸酸 |
-| Object/material/component | Capture what the invention is about | 萃取剂, 有机相, 羧酸类化合物 |
-| Function/effect | Capture what the invention does | 萃取, 分离, 纯化, 选择性 |
-| Mechanism/process | Capture how it works | 液液萃取, 反萃, 洗涤, 络合 |
-| Application/scenario | Capture where it is used | 黑粉, 锂电池回收, 湿法冶金 |
-| Product/trade name | Capture commercial or industry wording | Versatic acid, neodecanoic acid |
-| Abbreviation/formula | Capture shorthand | NCM, NMC, Ni/Co/Mn |
-| Classification | Capture language-independent records | IPC/CPC/FI/F-term/technology topic |
-| Foreign-language variants | Capture non-English/non-Chinese patents | German/French/Japanese/Korean variants when important |
-| Seed-patent terms | Capture real patent wording | terms from title/abstract/claims/description |
-| Applicant/portfolio clues | Capture specialized industry wording | key applicant patents as terminology source |
+| 直述词或同义词 | 覆盖常见表述 | 羧酸萃取剂、carboxylic acid extractant |
+| 上位或下位概念 | 避免遗漏更宽泛或更具体的表述 | 有机酸萃取剂、环烷酸、新癸酸 |
+| 对象、材料或部件 | 明确发明所涉及的对象 | 萃取剂、有机相、羧酸类化合物 |
+| 功能或效果 | 覆盖发明的作用 | 萃取、分离、纯化、选择性 |
+| 机理或工艺 | 覆盖发明的实现方式 | 液液萃取、反萃、洗涤、络合 |
+| 应用或场景 | 覆盖使用环境 | 黑粉、锂电池回收、湿法冶金 |
+| 产品或商品名 | 覆盖商业或行业用语 | Versatic acid、neodecanoic acid |
+| 缩写或分子式 | 覆盖简写 | NCM、NMC、Ni/Co/Mn |
+| 分类 | 覆盖不受语言限制的记录 | IPC、CPC、FI、F-term、技术主题分类 |
+| 外语变体 | 补充非中英文专利 | 重要时补充德语、法语、日语或韩语变体 |
+| 种子专利用词 | 复用专利文献实际用词 | 标题、摘要、权利要求或说明书中的术语 |
+| 申请人或组合线索 | 收集专业行业用语 | 从重点申请人的专利中提取术语 |
 
-For each dimension, record whether it was used, skipped, or pending user confirmation. If skipped, explain why.
+逐项记录所用维度、跳过的维度和待用户确认的维度；跳过时注明理由。
 
-## Three Main Search Types
+## 三类主要检索方式
 
-### 1. Technology-Topic Search
+### 1. 技术主题检索
 
-Use when the user asks for a technical module, branch, or landscape.
+适用于用户关注某个技术模块、技术分支或整体技术全景的情况。
 
-General method:
+通用方法：
 
-1. Define the technical boundary and identify common/general technologies that need scope control.
-2. Build a search-element table with keywords and classification codes.
-3. Express keywords in Chinese and English.
-4. Expand keywords through:
-   - natural-language query construction via the same MCP build_patent_boolean_query when needed;
-   - translation fields such as `TTL_ALL` for professional or rare foreign terms;
-   - background research;
-   - relevant patents and literature;
-   - classification definitions.
-5. Expand classifications through:
-   - classifications actually returned by the same MCP search/fetch tools;
-   - user-provided classification definitions (missing definitions remain unverified);
-   - accurate patents from title-focused searches;
-   - key applicants' target patents;
-   - family patents for CPC, FI/F-term, and small-language classification coverage.
-6. Construct modular formulas locally; execute approved formulas through the same MCP search_patent Boolean strategy.
-7. Optimize through classification statistics, applicant statistics, keyword noise, and missed elements.
-8. Validate recall and precision.
+1. 明确技术边界，识别需要限制范围的通用技术。
+2. 建立包含关键词和分类号的检索要素表。
+3. 使用中英文表达关键词。
+4. 通过以下途径扩展关键词：
+   - 必要时使用同一 MCP 的 `build_patent_boolean_query` 将自然语言构造成检索式；
+   - 使用 `TTL_ALL` 等翻译字段覆盖专业或少见的外语术语；
+   - 背景调研；
+   - 相关专利和文献；
+   - 分类定义。
+5. 通过以下途径扩展分类号：
+   - 同一 MCP 的检索或详情工具实际返回的分类；
+   - 用户提供的分类定义；缺失的定义标为待核验；
+   - 聚焦标题检索得到的高相关专利；
+   - 重点申请人的目标专利；
+   - 同族专利中的 CPC、FI/F-term 和小语种分类信息。
+6. 在本地构建模块化检索式；通过同一 MCP 的 `search_patent` 布尔检索策略执行已获批准的表达式。
+7. 结合分类和申请人统计、关键词噪声及遗漏要素进行优化。
+8. 校验查全和查准情况。
 
-Example module logic from the training:
+培训中的模块逻辑示例：
 
 ```text
-Module 1 = (topic object keywords OR topic object classification)
-           AND (technology keywords OR technology classification)
-           AND feature/effect keywords
+模块 1 =（主题对象关键词 OR 主题对象分类）
+         AND（技术关键词 OR 技术分类）
+         AND 特征或效果关键词
 
-Module 2 = (topic object keywords OR topic object classification)
-           AND precise technology classification
+模块 2 =（主题对象关键词 OR 主题对象分类）
+         AND 精确技术分类
 
-Module 3 = broader technology classification
-           AND feature/effect keywords
+模块 3 = 较宽泛的技术分类
+         AND 特征或效果关键词
 
-Final = Module 1 OR Module 2 OR Module 3
+总式 = 模块 1 OR 模块 2 OR 模块 3
 ```
 
-### 2. Problem-Type Technology Search
+### 2. 问题型技术检索
 
-Use when the user asks about a key technical problem, function, defect, effect, or R&D obstacle.
+适用于用户关注关键技术问题、功能、缺陷、效果或研发难点的情况。
 
-Problem search is harder because problem wording often appears only in description, is not standardized, and can create broad noisy results.
+问题型检索更难：相关表述常常只出现在说明书中，缺少标准写法，且容易引入大量噪声。
 
-Element table:
+要素表：
 
-| Element | Meaning |
+| 要素 | 含义 |
 | --- | --- |
-| 技术问题/效果表达 | direct problem, opposite expression, desired effect |
-| 解决手段 | methods the industry uses or R&D plans to use |
-| 关联模块 | module where the problem occurs |
-| 应用领域/背景 | scenario where the problem arises |
-| 申请人 | competitors, suppliers, OEMs, or benchmark companies |
+| 技术问题/效果表达 | 直接问题、反向表述、期望效果 |
+| 解决手段 | 行业已有方法或研发拟采用的方法 |
+| 关联模块 | 问题所发生的模块 |
+| 应用领域/背景 | 问题出现的场景 |
+| 申请人 | 竞争对手、供应商、原始设备制造商或对标企业 |
 
-Search routes:
-
-```text
-Direct problem route:
-  problem/effect terms + application/domain focus
-
-Applicant-focused route:
-  problem/effect terms + applicant
-
-Means-focused route:
-  problem/effect terms + solution means or related module
-```
-
-Field guidance:
-
-- Use precise fields for direct problem expression when possible.
-- In title/abstract (`TA`), keep proximity tight, often same sentence.
-- In claims/description, allow wider proximity because problem/effect wording may be separated from technical means.
-- If the problem is domain-specific, application-domain constraints may be unnecessary.
-- If the problem is general, add application, module, applicant, or classification constraints.
-
-### 3. Applicant Search
-
-Use when the user asks about competitors, benchmark companies, partner portfolios, risk warning, or applicant-specific technology portfolios.
-
-Applicant-name expansion:
-
-- company tree;
-- co-application relationships;
-- family patents in different languages;
-- company material already supplied by the user;
-- business/news material already supplied by the user;
-- industry expert knowledge;
-- OEM or supplier names.
-
-Applicant search strategy:
+检索路径：
 
 ```text
-Module 1 = field/topic object terms OR field/topic classification
-Module 2 = broader topic terms AND field classification
-Module 3 = core technology terms AND (field classification OR broader field terms)
-Final = (Module 1 OR Module 2 OR Module 3) AND applicant names
+直接问题路径：
+  问题或效果检索词 + 应用或领域限制
+
+申请人路径：
+  问题或效果检索词 + 申请人
+
+解决手段路径：
+  问题或效果检索词 + 解决手段或相关模块
 ```
 
-For focused applicants, full applicant retrieval may be acceptable. For diversified groups, intersect with technical fields and validate precision.
+字段选择：
 
-Applicant field guidance:
+- 尽量在精确字段中检索直接描述问题的表述。
+- 在标题与摘要（`TA`）中使用较短的邻近距离，通常限定为同一句。
+- 在权利要求和说明书中允许更宽的距离，因为问题或效果与技术手段可能分开描述。
+- 如果问题具有明确的领域特征，可能无需额外限定应用领域。
+- 如果问题较通用，应限制应用、模块、申请人或分类。
 
-- Use all relevant applicant fields and standardized names when available.
-- Expand company names across languages and corporate structure.
-- Use design-patent or LOC classification attention when the target industry values design patents.
+### 3. 申请人检索
 
-## Patsnap Operation Lessons
+适用于调查竞争对手、对标企业、合作方专利组合、风险预警或特定申请人的技术组合。
 
-Choose retrieval operations according to the available tools (see [工具使用要点](tool-usage.md)):
+申请人名称扩展来源：
 
-- Expand natural-language concepts with build_patent_boolean_query when appropriate; do not send an existing executable query to the builder.
-- Read technical terms and classifications from actual search_patent/fetch_patent records and user-provided definitions; do not invent unavailable classification helpers.
-- Execute formulas through search_patent; inspect field_analysis for supported classification and applicant dimensions.
-- Keep sample sets, local labels, formula variants and coverage comparisons in local files. Local tables are sufficient for sample comparison.
+- 企业关系树；
+- 共同申请关系；
+- 不同语言的同族专利；
+- 用户提供的企业材料；
+- 用户提供的商业资料或新闻；
+- 行业专家知识；
+- 原始设备制造商或供应商名称。
 
-## Field Selection Principles
+申请人检索策略：
 
-Choose fields according to the role of the term:
+```text
+模块 1 = 领域或主题对象关键词 OR 领域或主题分类
+模块 2 = 较宽泛的主题词 AND 领域分类
+模块 3 = 核心技术词 AND（领域分类 OR 较宽泛的领域词）
+总式 =（模块 1 OR 模块 2 OR 模块 3）AND 申请人名称
+```
 
-| Field scope | Best use |
+对业务较集中的申请人可考虑检索全部专利；对业务多元的集团，应与技术领域取交集并校验查准率。
+
+申请人字段选择：
+
+- 在可用时使用全部相关申请人字段和标准化名称。
+- 按不同语言和企业组织结构扩展公司名称。
+- 目标行业重视外观设计时，关注外观设计专利或 LOC 分类。
+
+## 智慧芽检索操作要点
+
+根据可用工具选择检索方式（见[工具使用要点](tool-usage.md)）：
+
+- 必要时用 `build_patent_boolean_query` 将自然语言概念转换为检索式；不要将已有的可执行式再交给构建工具。
+- 从 `search_patent`、`fetch_patent` 的实际记录和用户提供的定义中提取术语和分类；不要假设存在未声明的分类工具。
+- 通过 `search_patent` 执行检索式；使用 `field_analysis` 核对支持的分类和申请人维度。
+- 在本地保存样本集、标签、检索式变体及覆盖对照；样本对比用本地表格即可。
+
+## 字段选择原则
+
+按术语的作用选择字段：
+
+| 字段范围 | 适合用途 |
 | --- | --- |
-| Title/abstract/claims | object + core technical feature; high precision |
-| Claims | protected technical features and necessary solution features |
-| Description/full text | technical problem, effect, background, embodiment, application scenario; high recall |
-| Classification | language-independent focus and recall expansion |
-| Applicant | competitor or benchmark-company focus |
+| 标题、摘要、权利要求 | 对象和核心技术特征；精度较高 |
+| 权利要求 | 受保护的技术特征和方案必要特征 |
+| 说明书或全文 | 技术问题、效果、背景、实施方式和应用场景；利于查全 |
+| 分类 | 不受语言限制的聚焦和扩召 |
+| 申请人 | 聚焦竞争对手或对标企业 |
 
-Training principle:
+培训原则：
 
 ```text
-对象 + 核心技术特征: use precise fields for focus.
-重要技术特征: balance recall and precision.
-技术问题 / 效果 / 优点: use broader fields for maximum recall, then validate and denoise.
+对象 + 核心技术特征：用精确字段聚焦。
+重要技术特征：平衡查全和查准。
+技术问题 / 效果 / 优点：先放宽字段以查全，再验证和去噪。
 ```
 
-## Optimization And Denoising
+## 优化与去噪
 
-Use classification and keyword denoising in any order:
+分类和关键词去噪可按任意顺序开展：
 
-- Inspect classification statistics and remove clearly unrelated classification groups.
-- Inspect applicant statistics and identify obviously unrelated applicants.
-- Browse noisy records to identify which keywords caused noise.
-- Add noise expressions only after reviewing records.
-- Supplement missed keywords and classifications back into the search-element table before revising formulas.
+- 查看分类统计，排除明显无关的分类组。
+- 查看申请人统计，识别明显无关的申请人。
+- 浏览噪声记录，确定哪些关键词引入了噪声。
+- 审阅记录后再添加去噪式。
+- 在修订检索式前，将遗漏的关键词和分类补回要素表。
 
-Do not treat the first formula as final. Formula optimization is part of the business process.
+不要把第一版检索式当作最终式；式子优化是业务流程的一部分。
 
-## Recall And Precision Validation
+## 查全与查准校验
 
-Recommended validation:
+建议校验方法：
 
-- Choose key applicants to validate recall and precision.
-- Sample patents manually and calculate precision; 80%+ sample precision can serve as a working target when appropriate.
-- For recall validation, create an objective sample:
-  - select one applicant;
-  - retrieve all applicant patents;
-  - filter by application year or other objective dimension;
-  - manually screen relevant patents;
-  - put retrieved sample and formula results into local tables;
-  - tag sample records and compare hit coverage;
-  - analyze missed records and decide whether to revise the formula.
+- 选择重点申请人进行查全和查准校验。
+- 人工抽样评估专利相关性并计算查准率；适用时可将样本查准率 80% 以上作为工作目标。
+- 查全校验需建立客观样本：
+  - 选定一家申请人；
+  - 检索该申请人的全部专利；
+  - 按申请年份或其他客观维度筛选；
+  - 人工筛出相关专利；
+  - 将样本和检索式结果整理到本地表格；
+  - 标记样本记录并比较命中覆盖；
+  - 分析漏检记录，决定是否修改检索式。
 
-Recall result formula:
+查全计算式：
 
 ```text
 查全结果 = 检索结果中打上样本标签数 / 样本总数
 ```
 
-Precision result formula remains:
+查准计算式：
 
 ```text
 查准率 = 抽样相关记录数 / 抽样总数
 ```
 
-## Application Checklist
+## 应用核对清单
 
-Apply these criteria to select and validate the retrieval approach:
+按以下标准选择并验证检索方案：
 
-- Decide whether the task is technology-topic search, problem-type search, applicant search, or a combination.
-- Choose decomposition dimensions from the business requirement.
-- Use search/fetch, query construction, aggregation and local sample comparison according to the task.
-- Treat keyword/classification expansion and denoising as iterative database operations, not purely offline reasoning.
-- Use local record tagging to make sample coverage validation operational; sample coverage is not proof of complete corpus recall.
+- 确定采用技术主题检索、问题型检索、申请人检索，还是组合方式。
+- 根据业务需要选择技术分解维度。
+- 按任务选择检索、详情获取、检索式构建、聚合和本地样本对照。
+- 将关键词和分类扩展及去噪视为需反复查询数据库的过程，而不是只凭离线推断。
+- 用本地记录打标来验证样本覆盖；样本覆盖不能证明对全库查全。

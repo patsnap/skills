@@ -1,85 +1,85 @@
-# Recall and Precision Validation
+# 查全与查准校验
 
-Use this reference before claiming a search strategy is reliable.
+在声称检索策略可靠之前，按本文检查。
 
-## Recall Checks
+## 查全检查
 
-Run at least three recall checks when evidence is available:
+有可用证据时，至少开展三项查全检查：
 
-1. **Seed coverage**
-   - Build a seed set from user-provided patents, known competitors, papers, standards, or expert examples.
-   - Check whether each seed patent is retrieved by the formula.
-   - For each miss, record the missing term, field problem, date/scope problem, or true out-of-scope reason.
+1. **种子覆盖**
+   - 用用户提供的专利、已知竞对、论文、标准或专家示例建立种子集。
+   - 检查每个种子专利能否被检索式命中。
+   - 对每个未命中记录，说明是缺少术语、字段问题、日期或范围问题，还是真正不在范围内。
 
-2. **Classification cross-check**
-   - Compare top IPC/CPC groups in results with expected technology classes.
-   - Run a classification-only or classification-plus-light-keyword query for a small sample.
-   - Identify relevant patents outside the keyword formula and feed terms back into the matrix.
+2. **分类交叉核对**
+   - 比较检索结果中最常见的 IPC/CPC 组和预期技术类别。
+   - 运行只含分类号或分类号加少量关键词的检索，获取小样本。
+   - 找出关键词式漏掉的相关专利，将用词补回检索矩阵。
 
-3. **Citation/family expansion**
-   - Inspect cited/citing/simple-family neighbors of high-confidence seed patents.
-   - Add recurring technical terms, applicants, and classifications only when they generalize beyond a single record.
+3. **引证及同族扩展**
+   - 查看高置信种子专利的引用、被引和简单同族记录。
+   - 只有能够推广到多条记录时，才加入反复出现的术语、申请人或分类。
 
-Optional checks:
+可选检查：
 
-- applicant benchmark: known active companies should appear unless the scope excludes them;
-- time trend sanity: result peaks should match known technology cycles or reporting windows;
-- language check: English-only or Chinese-only formulas should be tested for misses in the other language.
+- 申请人对照：已知活跃企业应出现在结果中，除非它们不在范围内；
+- 时间趋势合理性：结果峰值应与已知技术周期或统计时间窗口相符；
+- 语言检查：纯英文或纯中文检索式应检查是否遗漏另一语言的记录。
 
-## Missed-Record Feedback Loop
+## 漏检反馈与修订
 
-Use this loop when the user provides known relevant patents that were missed, a supplemental-search document, or borderline relevant examples:
+用户提供漏检的已知相关专利、补充检索资料或边界相关示例时，按下表记录：
 
-| Missed record | Why relevant | Miss reason | Candidate added terms | Field location | Decision |
+| 漏检记录 | 相关原因 | 漏检原因 | 候选补充词 | 字段位置 | 决策 |
 | --- | --- | --- | --- | --- | --- |
-|  |  | missing object/effect/application/classification/noise over-exclusion |  | title/abstract/claims/description | add / reject / monitor |
+|  |  | 缺对象、效果、应用或分类，或去噪过度 |  | 标题、摘要、权利要求或说明书 | 加入 / 不加入 / 观察 |
 
-Rules:
+规则：
 
-- Treat missed records as learning signals, not automatic positives.
-- Add terms only when they generalize beyond one record or are important customer vocabulary.
-- Record whether the miss came from missing keywords, overly narrow fields, missing classification, language variants, or an over-aggressive exclusion.
-- Re-run precision sampling after adding broad effect terms or description/full-text fields.
-- Preserve relevance tiers when newly retrieved records include medium- or low-relevance examples.
+- 漏检记录是改进线索，不能自动当作正样本。
+- 只有术语能推广到多个记录，或确属客户重要用词时才加入。
+- 记录漏检是由于缺关键词、字段过窄、缺分类、语言变体，还是排除条件过严。
+- 加入宽泛效果词、说明书或全文字段后，重新抽样验证查准率。
+- 新命中记录包含中、低相关样例时，保留相关度分层。
 
-## Precision Checks
+## 查准检查
 
-Use sampling rather than intuition:
+以抽样为准，不凭直觉判断：
 
-- Sample at least 20 records when result count is small, or 30-50 records for broad landscapes.
-- Stratify by top applicants, years, IPC/CPC groups, and high-frequency keyword clusters when the result set is diverse.
-- Mark each sampled record as relevant, borderline, or irrelevant.
-- Record the reason for each irrelevant record and decide whether to add a positive constraint or exclusion.
+- 结果较少时至少抽 20 条；做宽范围全景时抽 30–50 条。
+- 结果多样时，按主要申请人、年份、IPC/CPC 组及高频关键词簇分层抽样。
+- 把样本逐条标为相关、边界相关或不相关。
+- 记录不相关原因，并决定增加正向限定还是排除条件。
 
-Suggested precision bands:
+建议查准率区间：
 
-| Purpose | Precision expectation |
+| 用途 | 查准率预期 |
 | --- | --- |
-| Broad landscape | 60-75% may be acceptable if recall is explicitly prioritized |
-| Balanced technology report | 75-90% target |
-| Monitoring/update feed | 85%+ target |
-| Evidence/FTO pre-screen | Prefer high precision, but disclose recall limitations |
+| 宽范围全景 | 已明确优先查全时，60%–75% 可能可以接受 |
+| 均衡的技术报告 | 目标 75%–90% |
+| 监测或定期更新 | 目标至少 85% |
+| 证据或 FTO 初筛 | 优先高查准率，同时披露查全限制 |
 
-Do not use these bands as absolute pass/fail rules; user requirements and technical ambiguity override defaults.
+不将上述区间当成硬性通过线；以用户要求和技术歧义为准。
 
-For general intelligence-search tasks, use 80%+ sample precision as a common working target when the user has not specified a stricter threshold.
+一般情报检索未约定更严格阈值时，可用样本查准率 80% 以上作为常见工作目标。
 
-## Iteration Log
+## 迭代日志
 
-Every final package should include a concise log:
+每份最终交付应含简明日志：
 
-| Version | Change | Result count | Recall effect | Precision effect | Decision |
+| 版本 | 变化 | 结果数 | 对查全的影响 | 对查准的影响 | 决策 |
 | --- | --- | ---: | --- | --- | --- |
-| S0 | Seed terms only |  |  |  |  |
-| S1 | Add synonyms |  |  |  |  |
-| S2 | Add IPC/CPC |  |  |  |  |
-| S3 | Add exclusions |  |  |  |  |
+| S0 | 仅使用种子词 |  |  |  |  |
+| S1 | 加入同义词 |  |  |  |  |
+| S2 | 加入 IPC/CPC |  |  |  |  |
+| S3 | 加入排除条件 |  |  |  |  |
 
-## Final Validation Statement
+## 最终校验表述
 
-State quality honestly:
+如实说明质量：
 
-- "已通过样本覆盖校验" only when seed patents are checked.
-- "已通过抽样查准校验" only when sample review is documented.
-- "检索式可用于初步分析" when validation is partial.
-- "需用户在智慧芽中复核语法/字段" when exact Patsnap syntax was not executed.
+- 仅在核对过种子专利后，才写“已通过样本覆盖校验”。
+- 仅在有抽样审阅记录时，才写“已通过抽样查准校验”。
+- 校验仅完成部分时，写“检索式可用于初步分析”。
+- 未实际执行确切智慧芽语法时，写“需用户在智慧芽中复核语法/字段”。
