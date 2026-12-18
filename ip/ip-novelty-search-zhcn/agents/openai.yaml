@@ -1,0 +1,10 @@
+# 导入 Patsnap Agent Skills 时，将调用标识与中文版目录对齐。
+interface:
+  display_name: "查新检索"
+  short_description: "检索已有技术，梳理差异、趋势与证据，形成可复核的立项审查参考。"
+  icon_small: "./assets/eureka-logo.png"
+  icon_large: "./assets/eureka-logo.png"
+  brand_color: "#0066CC"
+  default_prompt: "使用 $ip-novelty-search-zhcn 查找[技术方案]的最接近现有专利，逐特征比较并分别评估新颖性与创造性，标明待核实问题。"
+policy:
+  allow_implicit_invocation: true

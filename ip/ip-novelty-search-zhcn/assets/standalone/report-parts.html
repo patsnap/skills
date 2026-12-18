@@ -1,0 +1,115 @@
+<template id="advice-scheme">
+<section class="report-advice-section" id="$anchor">
+  <header class="report-advice-label"><span class="report-advice-number">$index</span><h3>$name</h3></header>
+  <div class="report-advice-content">$lead<div class="report-advice-materials">$items</div></div>
+</section>
+</template>
+
+<template id="assessment">
+<article class="report-scope-assessment report-analysis" id="$anchor" data-scheme-panel="$solution_key" data-assessment-kind="$kind" data-assessment-solution="$solution"$verdict_attributes $hidden>
+  <header class="report-analysis-heading"><div><p class="report-analysis-eyebrow">$solution</p><h3 class="report-analysis-title" data-assessment-field="headline">$name</h3></div><aside data-assessment-field="verdict_summary">$finding</aside></header>
+  <div class="report-analysis-explanation" data-assessment-field="reason">$reason</div>
+  $details
+</article>
+</template>
+
+<template id="citation">
+<article id="$evidence_id" class="report-evidence" data-publication-number="$publication_number"
+         data-evidence-source="$publication_number" data-evidence-locator="$locator">
+  <h3>$publication_number · $locator</h3>
+  $source_html
+</article>
+</template>
+
+<template id="comparison-document">
+<details open class="report-doc-comparison" id="$anchor" data-comparison-publication="$publication_number">
+  <summary><span class="report-document-summary"><strong>$title</strong><small>$publication_number · $date</small></span></summary>
+  $reader_link
+  $coverage
+  <div class="report-table-wrap report-document-table"><table><thead><tr><th>$feature_heading</th><th>$finding_heading</th></tr></thead><tbody>$rows</tbody></table></div>
+</details>
+</template>
+
+<template id="cover-solution-row">
+<tr $primary data-solution="$name" data-novelty="$novelty_status" data-inventiveness="$inventiveness_status">
+  <th scope="row">$name<small>$role</small></th>
+  <td>$points</td>
+  <td><a class="report-basis-link" href="#$novelty_anchor"><span class="report-state $novelty_tone">$novelty_label</span></a><p class="report-gist">$novelty_gist</p></td>
+  <td><a class="report-basis-link" href="#$inventiveness_anchor"><span class="report-state $inventiveness_tone">$inventiveness_label</span></a><p class="report-gist">$inventiveness_gist</p></td>
+</tr>
+</template>
+
+<template id="disclosure">
+<article class="report-evidence report-disclosure-evidence" id="evidence-disclosure-f$index" data-disclosure-source="$source" data-disclosure-locator="$locator">
+  <h3>$source · $locator</h3><div class="report-disclosure-inspector"><aside class="report-disclosure-relation">
+  <span>F$index</span><h4>$title</h4><p>$relation</p><dl><dt>$source</dt><dd>$locator</dd></dl></aside>
+  <div class="report-disclosure-reader"><p class="report-source-text">$before<mark>$quote</mark>$after</p></div></div>
+</article>
+</template>
+
+<template id="document-row">
+<article class="appendix-document-row" data-comparison-state="$state">
+  <span class="appendix-document-index">$number</span><div class="appendix-document-identity"><h3>$title</h3>$publication<p class="appendix-date">$date</p></div>
+  <div class="appendix-document-relevance">$relevance</div><div class="appendix-document-coverage">$coverage $detail_link</div>
+</article>
+</template>
+
+<template id="matrix-cell">
+<td data-cell-state="$status"><div class="report-matrix-judgment">
+  $status_badge
+  <div class="report-map-facts">$reason</div>
+  <small class="report-atomic-review">$review_state</small>
+  $evidence_links
+  $figure_thumbnail
+  <a class="report-map-open" href="#$detail_id">$detail_label</a>
+</div></td>
+</template>
+
+<template id="novelty-document">
+<article class="report-analysis-document" data-document-decision="$status">
+  <div class="report-analysis-document-meta"><span class="report-analysis-index">$index</span><div><h4>$title</h4>$publication<small>$date</small></div></div>
+  <div data-analysis-label="文献已经公开">$known</div>
+  <div data-analysis-label="与本方案的关键区别">$difference<span class="report-analysis-sources">$sources</span></div>
+</article>
+</template>
+
+<template id="overview">
+<div class="report-technical-overview">
+  <div class="report-tech-meta">$counts</div>
+  <div class="report-tech-intro"><div><p class="report-tech-eyebrow">$solution_name</p><h3>$title</h3></div><div class="report-tech-lead">$technical_solution</div></div>
+  <div class="report-tech-logic">$logic</div>
+  $feature_definitions
+  <div class="report-tech-relations" data-layout="$layout">$relations</div>
+  <div class="report-disclosure-library" hidden>$disclosure_targets</div>
+</div>
+</template>
+
+<template id="relation">
+<article class="report-tech-relation" id="overview-feature-$index">
+  <div><span class="report-tech-id">$number</span><h4>$title</h4></div><p>$summary</p>
+  <footer class="report-tech-relation-sources">$source_links</footer>
+</article>
+</template>
+
+<template id="review-item">
+<article class="report-comparison-item"><h4>$title</h4>
+  <span class="report-comparison-result">$review_state</span>
+  <p class="report-comparison-review-point">$feature</p><p>$reason</p>
+  <div class="report-comparison-links">$source_links</div>
+</article>
+</template>
+
+<template id="search-row">
+<article class="appendix-search-row" data-search-state="$state">
+  <div class="appendix-search-index"><span>$number</span><p>$method</p></div>
+  <div class="appendix-search-content"><h3>$purpose</h3><pre class="appendix-query-input">$query</pre>$detail_link</div>
+  <div class="appendix-search-count">$result</div>
+</article>
+</template>
+
+<template id="section">
+<section class="report-section agentic-report-section" id="$anchor" data-report-section="$anchor" data-report-part="$anchor">
+  <div class="report-section-heading"><span>$number</span><h2>$heading</h2></div>
+  <div class="report-prose">$body</div>
+</section>
+</template>

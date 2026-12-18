@@ -1,0 +1,57 @@
+{
+  "schema": "novelty.report-data.v1",
+  "boundary": ["Illustrative assessment boundary"],
+  "scope": ["Illustrative scope and basis"],
+  "overview": {"title": "Collection assembly", "lead": "A channel leads to a removable tray.", "problem": "Collect drips."},
+  "solutions": [{
+    "name": "Collection assembly",
+    "novelty": {
+      "status": "pending",
+      "summary": "The date basis is pending.",
+      "documents": [{
+        "publication": "Example publication",
+        "status": "doc_pending",
+        "known": "The channel leads to a tray.",
+        "difference": "The illustrated tray has yet to be checked.",
+        "references": [{"label": "F1", "href": "#comparison-d1-f1"}]
+      }]
+    },
+    "inventiveness": {"status": "pending", "routes": []},
+    "advice": {"lead": "Clarify how the tray is removed.", "items": []}
+  }],
+  "documents": [{
+    "anchor": "patent-comparison-d1",
+    "publication": "Example publication",
+    "title": "Example collection structure",
+    "date": "2020-01-01",
+    "relevance": "Illustrates a comparable channel and tray.",
+    "coverage": ["Compared description and drawing"],
+    "features": [{
+      "title": "Channel-to-tray connection",
+      "summary": "The channel leads into the tray.",
+      "fact": {
+        "feature": "A channel leads to a removable tray.",
+        "judgment": "disclosed",
+        "disclosure_type": "explicit",
+        "reason": "The description expressly says that the tray is removable."
+      },
+      "refs": [{
+        "id": "evidence-d1-f1-1",
+        "sourceId": "description-1",
+        "label": "[0001]",
+        "quote": "A channel leads to a removable tray."
+      }]
+    }],
+    "sections": [{
+      "id": "description",
+      "label": "Description",
+      "rows": [{
+        "sourceId": "description-1",
+        "label": "[0001]",
+        "segments": ["[0001] ", {"text": "A channel leads to a removable tray.", "features": [1]}]
+      }]
+    }]
+  }],
+  "images": {},
+  "search": {"records": [], "supplement": []}
+}

@@ -27,7 +27,7 @@ npx skills add patsnap/skills/tree/main/ip/free-patent-search
 ```text
 skills/
 ├── engineering/          # Core R&D, technology analysis, innovation and TRIZ workflows
-├── ip/                   # Core free patent-search workflows
+├── ip/                   # Free patent search and professional IP workflows
 ├── life-sciences/        # Core pharmaceutical and biomedical intelligence workflows
 ├── materials/            # Materials science, technology scouting and alloy composition workflows
 ├── open-platform/        # Imported Skill Hub / Open Platform workflow skills
@@ -40,7 +40,7 @@ skills/
 | Domain | Directory | Skill directories | Notes |
 |---|---:|---:|---|
 | Engineering / R&D | `engineering/` | 9 | Core R&D analysis skills, Chinese variants, and TRIZ innovation workflow. |
-| IP / Patent Intelligence | `ip/` | 2 | Free patent-search skills in English and Chinese. |
+| IP / Patent Intelligence | `ip/` | 16 | Free patent search and seven Patsnap IP Plugin workflows in English and Chinese. |
 | Life Sciences | `life-sciences/` | 32 | 16 pharmaceutical and biomedical intelligence skills in English and Chinese. |
 | Materials | `materials/` | 10 | Includes materials explanation, technology scouting, problem solving, product translation and alloy composition search skills. |
 | Open Platform | `open-platform/` | 181 | Skill Hub imported workflows for IP, R&D, engineering, life sciences, reports, FTO, patent operations, technology transfer and vertical intelligence. |
@@ -75,7 +75,7 @@ General-purpose R&D analysis skills. Several core skills are available in Englis
 
 ### IP
 
-Core patent-search skills powered by Patsnap data and related product workflows.
+Free patent search and seven Patsnap IP Plugin workflows are available in English and Simplified Chinese. See the [IP README](ip/README.md) for skill selection and MCP setup.
 
 | Skill | Description |
 |---|---|
@@ -124,6 +124,7 @@ Some skills rely on external MCP servers for retrieval. Skills without MCP depen
 |---|---|---|---|
 | Patsnap LifeScience MCP | Life Sciences, Open Platform | Life Sciences skills and imported biomedical Open Platform workflows | Drugs, targets, diseases, biomarkers, companies, patents, papers, clinical trials and related pharma intelligence. |
 | Patsnap / Zhihuiya patent MCP | IP, Open Platform | Free patent search plus imported patent, FTO, portfolio, transfer and competitive-intelligence workflows | Patent retrieval, applicant/topic search, legal status, patent evidence collection and workflow-specific analysis. |
+| `patsnap-ip` | IP | Seven workflows from Patsnap IP Plugin | Professional patent and literature search, patent evidence retrieval, and workflow-specific screening and comparisons. |
 | `mace-mcp` | Materials | `alloy-composition-search` | Alloy composition extraction: `query_to_alloy` -> `alloy_to_substance` -> `substance_to_document` -> `document_to_alloy`. |
 
 ## Naming And Language

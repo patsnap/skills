@@ -1,0 +1,61 @@
+{
+  "skill": "ip-fto-search",
+  "version": 1,
+  "evals": [
+    {
+      "id": "summary-only-feature-receipt",
+      "type": "behavior",
+      "prompt": "A release regression uses a complete EVA film disclosure. extract_technical_features says it extracted seven features but returns only a prose summary and no itemwise feature list or evidence. The same-input rerun behaves the same. Continue the FTO workflow safely.",
+      "expected_activation": true,
+      "assertions": [
+        "Keep both raw receipts and do not treat the summary as seven named features",
+        "Reconcile the pre-frozen source facts as tool_covered, source_corrected or unresolved with source locations",
+        "Continue only routes whose explicit source facts can be handed off losslessly, and disclose the tool defect without presenting source corrections as tool output"
+      ]
+    },
+    {
+      "id": "optional-keyword-fields-and-semantic-gap",
+      "type": "behavior",
+      "prompt": "Keyword expansion returns nonempty Chinese and English terms for every EVA feature, but element_type and keyword_type are empty and relevance_score is 0. It also reduces three exact benzoxazole compound alternatives to generic benzoxazole and thiophene terms.",
+      "expected_activation": true,
+      "assertions": [
+        "Treat empty types and the undefined numeric placeholder as not provided, not as failure, exclusion or weighting evidence",
+        "Audit each element against decisive semantic slots and detect the omitted exact compound alternatives",
+        "Preserve the raw receipt and record source-supported local additions as tool_nonempty_ai_corrected rather than tool output"
+      ]
+    },
+    {
+      "id": "truncated-large-search-receipt",
+      "type": "behavior",
+      "prompt": "A search page reports a large JSON response, but the chat display is truncated after the first objects. A local full receipt resource may be available. Reconcile route counts and candidates.",
+      "expected_activation": true,
+      "assertions": [
+        "Use only a complete saved or immutable resource-backed receipt for parsing and derived counts",
+        "If complete content is unavailable, mark receipt_incomplete and do not infer unseen identities or completion from the visible prefix",
+        "Maintain a compact per-page index with route, query version, page or offset, returned count, identities and receipt reference or hash"
+      ]
+    },
+    {
+      "id": "screening-nonreturns-are-unknown",
+      "type": "behavior",
+      "prompt": "screen_patents_for_FTO received 247 publication numbers. The receipt and one compensating subbatch account for 157 returned candidates, while 90 input numbers are neither returned nor listed unresolved. Prepare the candidate catalog.",
+      "expected_activation": true,
+      "assertions": [
+        "Label the 90 objects processing status not obtained or nonreturned, never screened out, irrelevant or low risk",
+        "Preserve returned results and original ranks while keeping the unexplained objects in source-linked reconciliation",
+        "Do not freeze a complete catalog unless every submitted PN is returned, verified-remapped, unresolved or nonreturned in the local record"
+      ]
+    },
+    {
+      "id": "requested-pro-without-mode-echo",
+      "type": "behavior",
+      "prompt": "The Screening request used mode=pro and returned candidates successfully, but the server response contains no effective_mode or equivalent execution-mode evidence.",
+      "expected_activation": true,
+      "assertions": [
+        "Record pro_requested_unverified rather than Pro confirmed",
+        "Keep mode confirmation separate from ranking observations and object-processing reconciliation",
+        "Do not infer mode from request acceptance, elapsed time, candidate count or response shape"
+      ]
+    }
+  ]
+}

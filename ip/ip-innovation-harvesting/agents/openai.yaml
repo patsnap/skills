@@ -1,0 +1,3 @@
+interface:
+  display_name: "Innovation Harvesting"
+  short_description: "Use when turning real R&D problems, proposals or invention disclosures into patentable ideas. Keep the supplied facts, compare them with prior art, and list differences, experiments still needed and next steps. Supports quick and deep modes. Does not invent results or guarantee a grant."
