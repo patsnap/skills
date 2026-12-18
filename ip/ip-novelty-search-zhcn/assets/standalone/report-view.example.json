@@ -1,0 +1,57 @@
+{
+  "schema": "novelty.report-data.v1",
+  "boundary": ["示例评价边界"],
+  "scope": ["示例评价范围和依据"],
+  "overview": {"title": "集水装置", "lead": "导流槽通向可抽出的集水盘。", "problem": "收集滴水。"},
+  "solutions": [{
+    "name": "集水装置",
+    "novelty": {
+      "status": "pending",
+      "summary": "日期依据待核实。",
+      "documents": [{
+        "publication": "示例文献",
+        "status": "doc_pending",
+        "known": "导流槽通向集水盘。",
+        "difference": "图示集水盘仍待核实。",
+        "references": [{"label": "F1", "href": "#comparison-d1-f1"}]
+      }]
+    },
+    "inventiveness": {"status": "pending", "routes": []},
+    "advice": {"lead": "补充集水盘的抽出方式。", "items": []}
+  }],
+  "documents": [{
+    "anchor": "patent-comparison-d1",
+    "publication": "示例文献",
+    "title": "集水结构示例",
+    "date": "2020-01-01",
+    "relevance": "展示可对照的导流槽和集水盘。",
+    "coverage": ["已比较说明书与附图"],
+    "features": [{
+      "title": "导流槽与集水盘的连接",
+      "summary": "导流槽通入集水盘。",
+      "fact": {
+        "feature": "导流槽通向可抽出的集水盘。",
+        "judgment": "disclosed",
+        "disclosure_type": "explicit",
+        "reason": "说明书明确记载集水盘可抽出。"
+      },
+      "refs": [{
+        "id": "evidence-d1-f1-1",
+        "sourceId": "description-1",
+        "label": "[0001]",
+        "quote": "导流槽通向可抽出的集水盘。"
+      }]
+    }],
+    "sections": [{
+      "id": "description",
+      "label": "说明书",
+      "rows": [{
+        "sourceId": "description-1",
+        "label": "[0001]",
+        "segments": ["[0001] ", {"text": "导流槽通向可抽出的集水盘。", "features": [1]}]
+      }]
+    }]
+  }],
+  "images": {},
+  "search": {"records": [], "supplement": []}
+}

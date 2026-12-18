@@ -1,0 +1,3 @@
+interface:
+  display_name: "FTO Search"
+  short_description: "Use for freedom-to-operate research on a confirmed product and its target countries. Screen candidate patents, let the user choose which ones go into claim analysis, build claim charts, and produce a risk report with sources and coverage gaps. Does not guarantee non-infringement."

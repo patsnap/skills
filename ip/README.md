@@ -1,6 +1,6 @@
 # Patsnap IP Skills
 
-IP skills in this directory support the core free patent-search workflow and its Chinese variant. Imported Skill Hub / Open Platform IP workflows now live in `../open-platform/`.
+This directory contains free patent search and seven professional workflows from the Patsnap IP Plugin, each available in English and Simplified Chinese. Workflows imported from Skill Hub remain in [`open-platform/`](../open-platform/).
 
 Install all IP skills:
 
@@ -12,14 +12,35 @@ npx skills add patsnap/skills/tree/main/ip --all
 
 | Type | Count | Notes |
 |---|---:|---|
-| Total skill directories | 2 | `free-patent-search` and `free-patent-search-zhcn`. |
-| Open Platform imported directories | 0 | Imported Skill Hub / Open Platform workflows live under `../open-platform/`. |
+| Free patent search | 2 | English and Simplified Chinese. |
+| Patsnap IP Plugin workflows | 14 | Seven workflows in two languages. |
+| Total skill directories | 16 | |
 
 ## Available Skills
 
 | Skill | Chinese Variant | Description |
 |---|---|---|
 | `free-patent-search` | `free-patent-search-zhcn` | Patent search powered by Patsnap's free MCP, covering novelty search, FTO analysis, invalidation search, competitive intelligence, legal-status checks, and portfolio research. |
+| [`ip-innovation-harvesting`](ip-innovation-harvesting/SKILL.md) | [`ip-innovation-harvesting-zhcn`](ip-innovation-harvesting-zhcn/SKILL.md) | Identify candidate inventions from R&D materials and recommend how to validate them. |
+| [`ip-novelty-search`](ip-novelty-search/SKILL.md) | [`ip-novelty-search-zhcn`](ip-novelty-search-zhcn/SKILL.md) | Find and compare prior art; assess novelty and inventive step separately. |
+| [`ip-fto-search`](ip-fto-search/SKILL.md) | [`ip-fto-search-zhcn`](ip-fto-search-zhcn/SKILL.md) | Screen patent risks for a defined product and jurisdiction and produce claim charts. |
+| [`ip-eou-investigation`](ip-eou-investigation/SKILL.md) | [`ip-eou-investigation-zhcn`](ip-eou-investigation-zhcn/SKILL.md) | Investigate evidence that third-party products may use the user's own patents. |
+| [`competitive-patent-analysis`](competitive-patent-analysis/SKILL.md) | [`competitive-patent-analysis-zhcn`](competitive-patent-analysis-zhcn/SKILL.md) | Explain one company's strongest technology directions and representative patents. |
+| [`ip-portfolio-analysis`](ip-portfolio-analysis/SKILL.md) | [`ip-portfolio-analysis-zhcn`](ip-portfolio-analysis-zhcn/SKILL.md) | Plan filing priorities, technical directions and jurisdictions. |
+| [`patent-search-report-reviewer`](patent-search-report-reviewer/SKILL.md) | [`patent-search-report-reviewer-zhcn`](patent-search-report-reviewer-zhcn/SKILL.md) | Review the search strategy, evidence and conclusions of an existing report. |
+
+## Patsnap IP Plugin Workflows
+
+These seven workflows come from [Patsnap IP Plugin v1.0.3 (English)](https://github.com/patsnap/ip-plugin/tree/v1.0.3-en/plugins/patsnap-ip/skills) and [v1.0.3 (Simplified Chinese)](https://github.com/patsnap/ip-plugin/tree/v1.0.3-cn/plugins/patsnap-ip/skills), under the Apache License 2.0. The license accompanies each directory. Chinese copies use a `-zhcn` skill identifier here so both editions can be installed together.
+
+Installing these directories as standalone skills does not configure their MCP server. If you already use the plugin, reuse its authorized `patsnap-ip` connection. Otherwise, add the corresponding MCP endpoint in your host and complete the Patsnap sign-in when prompted:
+
+| Service | `patsnap-ip` MCP endpoint |
+|---|---|
+| International | `https://connect.patsnap.com/2b0355/logic-mcp` |
+| China | `https://connect.zhihuiya.com/2b0355/logic-mcp` |
+
+Use the service for your account and permissions. If a tool is unavailable, follow the skill's evidence limits. In particular, `ip-fto-search` uses `patsnap-ip`; it is not the same tool contract as [`open-platform/fto-search`](../open-platform/fto-search/SKILL.md). The plugin's [installation guide](https://github.com/patsnap/ip-plugin/blob/v1.0.3-en/README.md#installation) covers client setup.
 
 ## Language Variants
 

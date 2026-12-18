@@ -1,0 +1,3 @@
+interface:
+  display_name: "Patent Portfolio Analysis"
+  short_description: "Use when planning patent protection for a project or company. Combine your own coverage with competitor activity across set dates and countries to recommend technical directions, patent groups, filing priorities and target countries in an HTML report."

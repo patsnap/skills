@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="{{output_language}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>{{report_title}}</title>
+  <style>
+    :root{--ink:#020a1a;--muted:#697b96;--line:#dfe1e6;--soft:#f4f5f7;--brand:#0764e9;--ok:#1c6606;--okbg:#e3f1de;--warn:#a85604;--warnbg:#faecda;--bad:#9e1426;--badbg:#fcedef;--paper:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fafbfc;color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif}
+    a{color:var(--brand);text-underline-offset:3px}nav{position:sticky;top:0;z-index:3;display:flex;gap:8px;overflow:auto;padding:10px 18px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}nav a{white-space:nowrap;text-decoration:none;padding:6px 10px;border-radius:6px}nav a:hover{background:var(--soft)}
+    main{max-width:1180px;margin:auto;padding:32px 24px 72px}.cover{padding:36px;border-radius:14px;background:linear-gradient(135deg,#fff 0%,#eef5ff 100%);border:1px solid #d7e5fb}.eyebrow{color:var(--brand);font-weight:700;letter-spacing:.06em}.cover h1{font-size:34px;line-height:1.25;margin:8px 0 18px}.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.meta div,.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px}.label{display:block;color:var(--muted);font-size:12px}.review{margin-top:16px;border-left:4px solid var(--warn);background:var(--warnbg);padding:12px 16px;border-radius:6px}.format{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font-size:13px}
+    section{scroll-margin-top:72px;margin-top:42px}h2{font-size:24px;margin:0 0 16px}h3{font-size:18px;margin:24px 0 10px}.lead{font-size:17px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.metric strong{display:block;font-size:26px}.muted,.source{color:var(--muted)}.source{font-size:12px}.status{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}.status.ok{color:var(--ok);background:var(--okbg)}.status.warn{color:var(--warn);background:var(--warnbg)}.status.bad{color:var(--bad);background:var(--badbg)}
+    .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px;background:#fff}table{border-collapse:collapse;width:100%;min-width:820px}th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--line)}th{background:var(--soft);font-size:13px}tr:last-child td{border-bottom:0}code,pre{font-family:"SFMono-Regular",Consolas,monospace}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0d1b2e;color:#e8f1ff;padding:16px;border-radius:8px}details{border:1px solid var(--line);border-radius:9px;background:#fff;margin:10px 0;padding:10px 14px}summary{cursor:pointer;font-weight:700}.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.flow span{background:#eef5ff;border:1px solid #d7e5fb;border-radius:8px;padding:6px 10px}.flow b{color:var(--muted)}.notice{padding:12px 14px;border-left:4px solid var(--brand);background:#eef5ff}.evidence{scroll-margin-top:72px}
+    footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+    @media(max-width:760px){main{padding:18px 12px 48px}.cover{padding:22px}.cover h1{font-size:27px}.meta,.grid{grid-template-columns:1fr}nav{padding:8px}}
+    @media print{body{background:#fff}nav,.review .format{display:none}main{max-width:none;padding:0}.cover,.card,details,.table-wrap{break-inside:avoid}details>summary{list-style:none}details:not([open])>*:not(summary){display:block}a{color:#000;text-decoration:none}}
+  </style>
+</head>
+<body>
+  <!-- 生成时替换全部占位符并删除注释。全部客户可见文字按 references/plain-language.md 面向目标国普通读者改写。无已核验 URL 时删除外部 a 标签，保留“原文链接未取得”。按入选专利重复候选行和逐项对照 details。 -->
+  <nav aria-label="报告章节">
+    <a href="#summary">摘要</a><a href="#facts">产品方案</a><a href="#search">怎样检索</a><a href="#screening">候选专利</a><a href="#claim-chart">详细检查</a><a href="#conclusion">结论与待确认事项</a><a href="#evidence">证据</a>
+  </nav>
+  <main>
+    <header class="cover" id="summary">
+      <div class="eyebrow">专利自由实施分析（FTO）· {{preview_status}}</div>
+      <h1>{{report_title}}</h1>
+      <p class="lead">{{scope_summary}}</p>
+      <div class="meta">
+        <div><span class="label">案件／版本</span>{{case_id}} · {{report_version}}</div>
+        <div><span class="label">目标市场／评估时点</span>{{target_markets}} · {{assessment_date}}</div>
+        <div><span class="label">候选筛选／详细检查</span>{{screening_returned}} 件候选 · {{cc_selected}} 件选定 · {{cc_completed}} 件完成</div>
+        <div><span class="label">需要确认的关键事项</span>{{decisive_unknown_count}}</div>
+      </div>
+      <div class="review"><strong>请客户确认</strong><br>{{review_questions}}
+        <div class="format" aria-label="最终交付格式选项"><span class="pill">HTML</span><span class="pill">Word</span><span class="pill">PDF</span><span class="pill">Markdown</span><span class="pill">明确组合</span></div>
+      </div>
+    </header>
+
+    <section id="facts"><h2>1. 技术方案与事实基础</h2><p>{{technical_proposal}}</p>
+      <div class="table-wrap"><table><thead><tr><th>编号</th><th>产品特点</th><th>原文位置</th><th>目前是否确认</th><th>用于检索还是逐项对照</th></tr></thead><tbody>{{feature_rows}}</tbody></table></div>
+    </section>
+
+    <section id="search"><h2>2. 我们怎样检索</h2>
+      <div class="flow"><span>产品特点</span><b>→</b><span>分成几个检索方向</span><b>→</b><span>整理同义词</span><b>→</b><span>确定“或者／并且”关系</span><b>→</b><span>关键词逻辑检索＋语义宽召回</span><b>→</b><span>在语义结果中收敛</span><b>→</b><span>限定国家和专利状态</span></div>
+      <p class="notice">{{query_logic_summary}}</p>
+      <h3>关键词、同义词与专利分类号</h3>
+      <div class="table-wrap"><table><thead><tr><th>检索方向</th><th>要查找的概念</th><th>中文词</th><th>目标国语言词</th><th>专利分类号（IPC／CPC）</th><th>为什么采用</th></tr></thead><tbody>{{keyword_rows}}</tbody></table></div>
+      <h3>关键词逻辑检索和语义检索</h3>
+      <div class="table-wrap"><table><thead><tr><th>检索方式</th><th>要查找的内容</th><th>国家、专利状态和日期</th><th>本次查看范围／返回／取得</th><th>来源记录</th></tr></thead><tbody>{{query_route_rows}}</tbody></table></div>
+      <details><summary>查看完整关键词逻辑检索式</summary><pre>{{boolean_queries}}</pre></details>
+      <details><summary>展开语义查询及生成依据</summary><pre>{{semantic_queries}}</pre></details>
+      <h3>语义结果收敛：本轮输入明文</h3>
+      <p class="notice">以下内容是对已经取得的语义候选进行排序和分层，不是重新扩大数据库检索范围。</p>
+      <div class="table-wrap"><table><thead><tr><th>语言</th><th>宽召回语义原句</th><th>对象＋关系＋场景短语</th><th>输入候选池</th><th>收敛方法与保留规则</th></tr></thead><tbody>{{semantic_convergence_input_rows}}</tbody></table></div>
+      <p>{{semantic_convergence_result_summary}} <span class="source">完整输入候选清单：{{semantic_convergence_pool_reference}}</span></p>
+    </section>
+
+    <section id="screening"><h2>3. 检索结果、候选专利筛选与客户选择</h2>
+      <div class="grid">
+        <div class="card metric"><span class="label">送入候选筛选</span><strong>{{screening_submitted}}</strong><span class="source">{{screening_submission_source}}</span></div>
+        <div class="card metric"><span class="label">筛选后列出的候选</span><strong>{{screening_returned}}</strong><span class="source">{{screening_mode_status}} · 版本映射：{{identity_remap_status}}</span></div>
+        <div class="card metric"><span class="label">客户选定／确认仍在申请或有效</span><strong>{{cc_selected}} · {{lifecycle_gate_passed}}</strong><span class="source">{{selection_source}}</span></div>
+      </div>
+      <p>{{screening_completeness_note}}<br>{{lifecycle_gate_summary}}</p>
+      <div class="table-wrap"><table><thead><tr><th>顺序</th><th>本次使用的专利号／原文</th><th>标题／申请人</th><th>国家／是否仍在申请或有效</th><th>本次比对的权利要求版本</th><th>详细检查状态</th></tr></thead><tbody>{{selected_candidate_rows}}</tbody></table></div>
+      <p class="source">未进入本次逐项对照的对象：{{lifecycle_excluded_or_unknown_reference}}。原因可能是专利已经失效，或者现有资料还不能确认其状态。</p>
+      <p class="source">未选对象：{{deferred_catalog_reference}}。未选不等于已排除或低风险。</p>
+    </section>
+
+    <section id="claim-chart"><h2>4. 逐件、逐项检查权利要求是否可能覆盖产品</h2>
+      {{claim_chart_sections}}
+      <!-- 单件示意：
+      <details open id="patent-{{patent_id}}"><summary>{{pn}} · {{title}} · {{local_risk}}</summary>
+        <p><a href="{{verified_patent_source_url}}" target="_blank" rel="noopener noreferrer">查看专利原文</a> · <a href="#evidence-{{evidence_id}}">跳转证据</a></p>
+        <div class="table-wrap"><table><thead><tr><th>权利要求中的具体条件（原文／翻译）</th><th>说明书支持／权项解释依据</th><th>产品中的对应情况</th><th>本次判断</th></tr></thead><tbody>{{claim_limitation_rows}}</tbody></table></div>
+      </details> -->
+    </section>
+
+    <section id="conclusion"><h2>5. 本次结论与仍需确认的事项</h2><div class="card">{{conditional_conclusion}}</div><p class="notice">逐项结果与工具总结的一致性：{{cc_conclusion_consistency_status}}</p><h3>还需要补充或决定</h3>{{open_issues}}</section>
+
+    <section id="evidence"><h2>6. 证据、采用的权利要求版本和专利当前状态</h2>{{evidence_sections}}
+      <!-- 每条证据使用稳定锚点：<section class="evidence" id="evidence-{{evidence_id}}">...</section> -->
+    </section>
+
+    <footer>{{disclaimer}}<br>客户确认状态：{{client_confirmation_status}} · 最终格式：{{final_output_choice}}</footer>
+  </main>
+</body>
+</html>

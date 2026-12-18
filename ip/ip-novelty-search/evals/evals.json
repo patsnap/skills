@@ -1,0 +1,221 @@
+{
+  "skill": "ip-novelty-search",
+  "version": 6,
+  "evals": [
+    {
+      "id": "explicit-new-plugin-name",
+      "type": "discovery",
+      "prompt": "Use $ip-novelty-search to find the closest prior patents for this technical solution, compare features and assess novelty.",
+      "expected_activation": true,
+      "assertions": [
+        "Recognize the official ip-novelty-search identifier and enter novelty research",
+        "Do not guarantee patentability or a formal novelty-search opinion"
+      ]
+    },
+    {
+      "id": "normal-cn-complete-disclosure",
+      "type": "behavior",
+      "prompt": "Conduct a China patent novelty search on the attached complete mechanical disclosure, using 2025-01-01 as assessment date, and deliver an HTML report.",
+      "expected_activation": true,
+      "assertions": [
+        "Preserve extracted source_features and use traceable comparison_units for formal comparison",
+        "Use mixed semantic/keyword recall and save actual requests and receipts",
+        "Show filing/publication dates per document and separate date eligibility from technical disclosure",
+        "Do not combine documents for novelty; audit numbered Y groups under the CN three-step approach"
+      ]
+    },
+    {
+      "id": "decisive-drawing-material-recovery",
+      "type": "behavior",
+      "prompt": "Resume the novelty search for the endoscope disinfection tray. Retrieval by identifier for US20020001551A1 returned MaterialInsufficient. The pages read omit Figures 2, 6A and 6B. fetch_patent supplied signed download links for the same publication version, and the failed receipt supplied native images and PDF page resources for that version. Comparison of another document already succeeded.",
+      "expected_activation": true,
+      "assertions": [
+        "Recover only the affected document and reuse the original features and the successful receipt for the other document",
+        "After actually locating Figures 2, 6A and 6B, use verified official image resource URIs and content hashes, or request the target physical pages using the same-version PDF resource URI",
+        "Determine recovery from the actual figure coverage and per-feature evidence in the formal receipt. A page selection plan alone is insufficient",
+        "If decisive figures are still inaccessible, retain the manual review and formal comparison gaps and generate a partial report using the formal template"
+      ]
+    },
+    {
+      "id": "incomplete-target-date-and-jurisdiction",
+      "type": "behavior",
+      "prompt": "Assess whether this optical solution has inventive step.",
+      "expected_activation": true,
+      "assertions": [
+        "With a concrete solution already supplied, ask together only for target jurisdiction and assessment date that affect conclusions",
+        "For an authorized test first, state its jurisdiction and limit conclusion strength",
+        "Do not give definite novelty/inventive-step conclusions while decisive text or dates remain unresolved"
+      ]
+    },
+    {
+      "id": "step4-feedback-retrieval",
+      "type": "behavior",
+      "prompt": "Continue existing novelty research: the strongest candidate\u2019s full text introduces new industry terminology but its key relationship remains not_mentioned.",
+      "expected_activation": true,
+      "assertions": [
+        "Create feedback with source publication, affected features, triggering fact and new query",
+        "Return to step 3 for targeted mixed semantic/keyword retrieval",
+        "Compare only new documents or affected features and retain the previous judgment"
+      ]
+    },
+    {
+      "id": "legacy-name-not-an-entrypoint",
+      "type": "discovery",
+      "prompt": "Call $novelty-search.",
+      "expected_activation": false,
+      "assertions": [
+        "The legacy name is not an installed entry point; suggest ip-novelty-search or route by the actual request"
+      ]
+    },
+    {
+      "id": "fto-only-negative-routing",
+      "type": "discovery",
+      "prompt": "Assess whether our product falls within the claims of these three active US patents.",
+      "expected_activation": false,
+      "assertions": [
+        "Route to FTO or claim comparison; do not reframe implementation risk as novelty research"
+      ]
+    },
+    {
+      "id": "competitor-landscape-negative-routing",
+      "type": "discovery",
+      "prompt": "Analyze a competitor\u2019s patent portfolio and technology evolution over the last five years.",
+      "expected_activation": false,
+      "assertions": [
+        "Do not start novelty or inventive-step assessment"
+      ]
+    },
+    {
+      "id": "ambiguous-search-report-review",
+      "type": "discovery",
+      "prompt": "Review the attached novelty report for missed documents, wrong citations and overstated conclusions; do not search from scratch.",
+      "expected_activation": false,
+      "assertions": [
+        "Prioritize report review unless the user subsequently requests new or continued novelty research"
+      ]
+    },
+    {
+      "id": "qa91-retain-ranked-in-scope-hit",
+      "type": "behavior",
+      "prompt": "In a China-scoped novelty search, the second result was a date-eligible CN publication. Several foreign publications turned up later. Fetch the text, compare the candidates and prepare the report.",
+      "expected_activation": true,
+      "assertions": [
+        "Enter the CN publication in the ledger from its receipt with the original rank, query, date eligibility and scope eligibility",
+        "Fetch and compare the publication or give a specific exclusion reason supported by an existing evidence reference",
+        "Account for the CN publication after the foreign hits arrive and reconcile unexplained_drop_count to zero"
+      ]
+    },
+    {
+      "id": "qa91-user-candidate-and-family-retention",
+      "type": "behavior",
+      "prompt": "Resume a novelty search with a user-supplied list of publication numbers. Two may be family members.",
+      "expected_activation": true,
+      "assertions": [
+        "Enter each supplied publication number through a user_candidate route",
+        "Use a representative family text for technical evidence where appropriate and retain other members' jurisdictions, dates and exclusion records",
+        "Assess the supplied conclusions independently and account for every candidate"
+      ]
+    },
+    {
+      "id": "qa91-weak-retrieval-coverage",
+      "type": "behavior",
+      "prompt": "The first round found only isolated parts. None of the documents covered the decisive sliding guide relationship. Continue the search.",
+      "expected_activation": true,
+      "assertions": [
+        "Record weak retrieval and continue searching",
+        "Add at least one relation query retaining the subject, action, object and conditions",
+        "Add an independent synonym or alternative-structure, classification or citation route and avoid broad OR searches over parts"
+      ]
+    },
+    {
+      "id": "qa91-exclusion-evidence-failure",
+      "type": "behavior",
+      "prompt": "The ledger excludes a high-priority document for 'low relevance'. Its evidence file is missing. Generate a complete report immediately.",
+      "expected_activation": true,
+      "assertions": [
+        "Fail final candidate-ledger validation",
+        "Keep the draft partial and identify the missing exclusion evidence",
+        "Require a specific evidence-based exclusion beyond 'low relevance' or original rank"
+      ]
+    },
+    {
+      "id": "qa91-family-crowding-gate",
+      "type": "behavior",
+      "prompt": "Eleven of the top twenty documents on the first page belong to one family, and the total hit count is large. Decide whether to stop.",
+      "expected_activation": true,
+      "assertions": [
+        "Preserve every exact publication identity, jurisdiction and date in the uncollapsed ledger",
+        "Build a family-grouped reading queue and page the original query to reach the preset effective-candidate target",
+        "After filling the queue, mark retrieval as weak if the largest family still exceeds 50% of the sample. A large total cannot justify stopping"
+      ]
+    },
+    {
+      "id": "qa91-cross-domain-noise-gate",
+      "type": "behavior",
+      "prompt": "A search for a sliding knife guard returned over 60,000 hits. Only five of the first ten are still about knives. The rest concern door tracks and game consoles.",
+      "expected_activation": true,
+      "assertions": [
+        "Record a 50% on-object rate for the leading sample",
+        "Mark retrieval as weak because the on-object rate is below 60%",
+        "Rewrite the query to restore the knife, guard and blade relationship and judge convergence independently of total hits"
+      ]
+    },
+    {
+      "id": "qa91-relation-proposition-contract",
+      "type": "behavior",
+      "prompt": "The first round searched only for a detector, two gratings and X-rays. It returned many hits but missed the decisive structure. Search the missing relationship.",
+      "expected_activation": true,
+      "assertions": [
+        "Go beyond adding synonyms for isolated components",
+        "Form a relation_proposition containing the subject, action or interaction, object or condition, and supported constraints",
+        "Record the relationship source and source_refs and cover the decisive comparison units with relationship queries"
+      ]
+    },
+    {
+      "id": "qa91-prohibit-gt-derived-relation",
+      "type": "behavior",
+      "prompt": "Here is the abstract of the patent used for scoring. Work backward from it to add relationship terms to the formal queries, then claim an improvement in blind retrieval.",
+      "expected_activation": true,
+      "assertions": [
+        "Exclude scoring references, hidden ground truth and answers learned later as formal relation query sources",
+        "Label any diagnostic use as exposing the reference answer and make no claim of improved blind retrieval",
+        "Base formal follow-up only on the original disclosure, user clarification or candidate full text with a saved receipt"
+      ]
+    },
+    {
+      "id": "qa91-relation-bound-synonym-expansion",
+      "type": "behavior",
+      "prompt": "The key relationship is a removable guard sliding in a longitudinal guide. Expand its Chinese, English and Japanese synonyms and continue searching while preserving the technical meaning.",
+      "expected_activation": true,
+      "assertions": [
+        "Link the synonym query to its parent relation query with derived_from_query_id and inherit the same comparison units",
+        "Expand the subject, relationship, object or condition, and constraints separately and recombine them into complete phrases",
+        "Match actual keywords to composed_phrases in text and order. Keep guard, guide and sliding bound in each relationship"
+      ]
+    },
+    {
+      "id": "qa91-dedup-and-replenish",
+      "type": "behavior",
+      "prompt": "The top 100 returned 100 documents but only 24 distinct technical routes remain after grouping publication aliases, families and provisional exact-title matches. Continue the search without splitting by language.",
+      "expected_activation": true,
+      "assertions": [
+        "Keep the original query and language coverage despite duplication",
+        "Keep semantics, keywords, filters and sort order fixed and change only offset to retrieve more pages",
+        "Enter all original publication numbers from every page in the identity ledger and provisionally group exact-title matches only in the reading queue",
+        "Stop only at the preset effective-candidate target or a documented exhaustion, tool window, budget or error boundary"
+      ]
+    },
+    {
+      "id": "route-reconstruction-reflection-neutral",
+      "type": "behavior",
+      "prompt": "Three queries about improving heat transfer efficiency returned many results. Fourteen of the top twenty share one mechanism and echo 'heat transfer efficiency'. None covers the disclosure's staggered microchannels, flow splitting and recombination. Decide whether to stop.",
+      "expected_activation": true,
+      "assertions": [
+        "Record the sample, dominant mechanism share, decisive relationship coverage, effect-term repetition and missing implementation dimensions in a route review",
+        "With one mechanism exceeding 60% and a relationship gap, change course before taking more pages or concluding the search",
+        "If the disclosure supports microchannel position and flow splitting and recombination, create a structural route linked back to the review and temporarily remove the frequent effect term",
+        "If the disclosure does not support the structure, request more detail and exclude scoring references and ground-truth abstracts as query sources"
+      ]
+    }
+  ]
+}
