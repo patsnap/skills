@@ -1,0 +1,4 @@
+interface:
+  display_name: "TRIZ Solution Engine"
+  short_description: "Generate and compare concepts for engineering challenges and cost targets."
+  default_prompt: "Use $triz-solution-engine to analyze my engineering problem and provide results with sources."

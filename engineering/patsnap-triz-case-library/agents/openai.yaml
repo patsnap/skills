@@ -1,0 +1,4 @@
+interface:
+  display_name: "TRIZ Case Library"
+  short_description: "Find transferable TRIZ mechanisms in cross-industry patent cases."
+  default_prompt: "Use $patsnap-triz-case-library to analyze my engineering problem and provide results with sources."
