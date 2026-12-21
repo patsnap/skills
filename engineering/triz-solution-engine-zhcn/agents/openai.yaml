@@ -1,0 +1,4 @@
+interface:
+  display_name: "TRIZ概念方案生成"
+  short_description: "围绕工程矛盾与产品成本目标生成概念方案，支持候选方案比较与选定方案详情"
+  default_prompt: "使用 $triz-solution-engine-zhcn，分析我提供的研发问题并给出有来源的结果。"

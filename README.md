@@ -39,7 +39,7 @@ skills/
 
 | Domain | Directory | Skill directories | Notes |
 |---|---:|---:|---|
-| Engineering / R&D | `engineering/` | 9 | Core R&D analysis skills, Chinese variants, and TRIZ innovation workflow. |
+| Engineering / R&D | `engineering/` | 12 | R&D analysis, TRIZ innovation, patent case retrieval and cost reduction workflows. |
 | IP / Patent Intelligence | `ip/` | 16 | Free patent search and seven Patsnap IP Plugin workflows in English and Chinese. |
 | Life Sciences | `life-sciences/` | 32 | 16 pharmaceutical and biomedical intelligence skills in English and Chinese. |
 | Materials | `materials/` | 10 | Includes materials explanation, technology scouting, problem solving, product translation and alloy composition search skills. |
@@ -72,6 +72,9 @@ General-purpose R&D analysis skills. Several core skills are available in Englis
 | `tech-route-comparison` | Evidence-backed comparison of technical routes, architectures or solution paths. |
 | `rd-initiation-review` | R&D project initiation pre-screen and proposal audit for go/no-go decisions. |
 | `triz-innovation-pro` | TRIZ innovation solution analysis with component, contact, functional and causal-chain workflows. |
+| [`cost-case-apps-zhcn`](engineering/cost-case-apps-zhcn/) | Find cost reduction cases and compare changes in structure, materials and manufacturing. (Simplified Chinese) |
+| [`patsnap-triz-case-library-zhcn`](engineering/patsnap-triz-case-library-zhcn/) | Explore cross-industry patent cases using TRIZ contradictions, functions and scientific effects. (Simplified Chinese) |
+| [`triz-solution-engine-zhcn`](engineering/triz-solution-engine-zhcn/) | Generate and compare TRIZ innovation or DFMA cost reduction concepts and expand a selected solution. (Simplified Chinese) |
 
 ### IP
 
