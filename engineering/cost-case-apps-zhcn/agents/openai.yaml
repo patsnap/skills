@@ -1,0 +1,4 @@
+interface:
+  display_name: "研发降本案例库"
+  short_description: "按功能、部件和现有设计检索降本案例，比较优化前后的结构材料与制造工艺"
+  default_prompt: "使用 $cost-case-apps-zhcn，分析我提供的研发问题并给出有来源的结果。"
