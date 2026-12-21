@@ -12,7 +12,7 @@ npx skills add patsnap/skills/tree/main/engineering --all
 
 | Type | Count | Notes |
 |---|---:|---|
-| Total skill directories | 12 | R&D analysis, TRIZ innovation, patent cases and cost reduction, including three Chinese-only plugin skills. |
+| Total skill directories | 15 | Seven English and Simplified Chinese pairs plus the TRIZ innovation workflow. |
 | Open Platform imported directories | 0 | Imported Skill Hub / Open Platform workflows live under `../open-platform/`. |
 
 ## Available Skills
@@ -24,15 +24,22 @@ npx skills add patsnap/skills/tree/main/engineering --all
 | `tech-route-comparison` | `tech-route-comparison-zhcn` | Compare two or more technical routes, architectures, or solution paths using evidence-backed criteria. |
 | `rd-initiation-review` | `rd-initiation-review-zhcn` | Review an R&D project proposal or initiation package for go/no-go decisions and risk mitigation. |
 | `triz-innovation-pro` | - | Run TRIZ innovation solution analysis, including system component analysis, contact relationship analysis, functional modeling, causal-chain analysis, and solution generation. |
-| — | [`cost-case-apps-zhcn`](cost-case-apps-zhcn/) | Find cost reduction cases and compare changes in structure, materials and manufacturing. |
-| — | [`patsnap-triz-case-library-zhcn`](patsnap-triz-case-library-zhcn/) | Explore cross-industry patent cases using TRIZ contradictions, functions and scientific effects. |
-| — | [`triz-solution-engine-zhcn`](triz-solution-engine-zhcn/) | Generate and compare TRIZ innovation or DFMA cost reduction concepts and expand a selected solution. |
+| [`cost-case-apps`](cost-case-apps/) | [`cost-case-apps-zhcn`](cost-case-apps-zhcn/) | Find cost reduction cases and compare changes in structure, materials and manufacturing. |
+| [`patsnap-triz-case-library`](patsnap-triz-case-library/) | [`patsnap-triz-case-library-zhcn`](patsnap-triz-case-library-zhcn/) | Explore cross-industry patent cases using TRIZ contradictions, functions and scientific effects. |
+| [`triz-solution-engine`](triz-solution-engine/) | [`triz-solution-engine-zhcn`](triz-solution-engine-zhcn/) | Generate and compare TRIZ innovation or DFMA cost reduction concepts and expand a selected solution. |
 
-### Chinese R&D plugin skills
+### R&D plugin skills
 
-The three Chinese-only skills above come from the [PatSnap Engineering Plugin v1.1.1](https://github.com/patsnap/engineering-plugin/tree/ca2c67b4498b67904874997be0bbbc4e57575875/plugins/patsnap-rd/skills). Each directory includes its Apache 2.0 license and icon. The standalone identifiers and invocation examples use the `-zhcn` suffix.
+The cost reduction case library, TRIZ case library and TRIZ solution engine come from the PatSnap Engineering Plugin v1.1.1. Each standalone directory includes its icon and Apache 2.0 license.
 
-Connect your MCP client to [PatSnap R&D Engineering Innovation](https://connect.zhihuiya.com/cfbe24/logic-mcp) and authorize access before use. Remove confidential information from queries. Use the case libraries to retrieve existing designs or patents. Use the solution engine for new concepts. Keep the job ID to resume a request without starting a duplicate billable task.
+Choose the edition that matches your account and authorize the corresponding MCP server before using these skills.
+
+| Source edition | Standalone identifiers | MCP server | Solution Engine input limit |
+|---|---|---|---|
+| [English](https://github.com/patsnap/engineering-plugin/tree/e821589a533f05576b72860c04826bba77d06f32/plugins/patsnap-rd/skills) | Original names | `https://connect.patsnap.com/cfbe24/logic-mcp` | 500 characters per submission |
+| [Simplified Chinese](https://github.com/patsnap/engineering-plugin/tree/ca2c67b4498b67904874997be0bbbc4e57575875/plugins/patsnap-rd/skills) | Names ending in `-zhcn` | `https://connect.zhihuiya.com/cfbe24/logic-mcp` | 1,000 characters per submission |
+
+Remove confidential information from queries. Use the case libraries to retrieve existing designs or patents. Use the solution engine for new concepts. Keep the job ID to resume a request without starting a duplicate billable task.
 
 ## Language Variants
 

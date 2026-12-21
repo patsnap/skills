@@ -1,0 +1,4 @@
+interface:
+  display_name: "R&D Cost-Reduction Case Library"
+  short_description: "Find cost reduction cases by function, component, or design and compare before-and-after results."
+  default_prompt: "Use $cost-case-apps to analyze my engineering problem and provide results with sources."
