@@ -1,6 +1,6 @@
-# Complete Search Report Template
+# 完整检索报告模板
 
-Use this template as the required output structure for a Patsnap technology-topic retrieval report. Do not deliver only a final formula unless the user explicitly asks for a formula-only answer.
+智慧芽技术主题检索报告须采用以下结构。除非用户明确只要检索式，否则不要只交付最终式。
 
 ## 0. 执行方式与确认门
 
@@ -15,7 +15,7 @@ Use this template as the required output structure for a Patsnap technology-topi
 | Gate 5 | 逐条检索式 + 噪音检索式 + 总检索式 | 用户确认检索式无误 | 智慧芽执行/结果记录 |
 | Gate 6 | 检索结果 + 查全查准校验方法 | 用户确认是否进入独立校验 | 后续查全查准校验/最终固化 |
 
-If the user asks for a full draft in one pass, include every section but keep all gates marked `待用户确认`; do not treat the formulas as approved for execution.
+用户要求一次性提供完整初稿时，应包含所有章节，但各确认节点仍标为 `待用户确认`，不能视为已授权执行检索式。
 
 ## 1. 技术主题
 
@@ -116,7 +116,7 @@ If the user asks for a full draft in one pass, include every section but keep al
 | 种子专利术语 |  | 种子样本 | 是/否/待验证 | 待确认 |
 | 申请人术语线索 |  | 重点申请人样本 | 是/否/待验证 | 待确认 |
 
-For problem-type searches, add:
+问题型检索还需补充：
 
 | 问题型要素 | 表达 | 字段建议 | 备注 | 用户确认状态 |
 | --- | --- | --- | --- | --- |
@@ -140,11 +140,11 @@ For problem-type searches, add:
 
 ### 结果反馈噪音记录
 
-Use this table when the user provides noisy hit samples. Do not only list applicants; identify the technical, keyword, field, bracket, or classification reason for the noise.
+用户提供误检样本时填写本表。不能只列申请人，还应分析造成噪声的技术、关键词、字段、括号或分类原因。
 
 | 反馈批次 | 噪音样本特征 | 代表申请人/分类号 | 误命中原因 | 修订方式 | 是否固化为通用规则 |
 | --- | --- | --- | --- | --- | --- |
-|  |  |  | stable industry noise / bracket issue / broad synonym / field too broad | add noise block / tighten positive blocks / fix parentheses | 是/否/本主题专用 |
+|  |  |  | 稳定行业噪声 / 括号问题 / 同义词过宽 / 字段过宽 | 加入去噪块 / 收紧正向块 / 修正括号 | 是/否/本主题专用 |
 
 ### 噪音要素确认问题
 
@@ -155,13 +155,13 @@ Use this table when the user provides noisy hit samples. Do not only list applic
 
 | 分类号 | 分类号含义 | 使用目的 | 字段 | 范围说明 | 用户确认状态 |
 | --- | --- | --- | --- | --- | --- |
-|  |  | 召回/精确限制/去噪 | `IPC` / `IPC_LOW` / `CPC` / `CPC_LOW` | exact code only / include lower subgroups | 待确认 |
+|  |  | 召回/精确限制/去噪 | `IPC` / `IPC_LOW` / `CPC` / `CPC_LOW` | 仅匹配准确分类号 / 含下级小组 | 待确认 |
 
-Rule: use `IPC_LOW`/`CPC_LOW` when the intent is to retrieve all lower subgroups under a parent group, such as `IPC_LOW:C22B3/00`.
+需要检索父组下全部小组时，使用 `IPC_LOW` 或 `CPC_LOW`，例如 `IPC_LOW:C22B3/00`。
 
 ## 7. 位置符策略
 
-Document where proximity operators are used instead of flat Boolean logic.
+记录哪些位置使用邻近算符代替平铺的布尔逻辑。
 
 | 关系类型 | 仅用 AND/OR 的风险 | 位置符表达 | 初始窗口 | 调整依据 | 用户确认状态 |
 | --- | --- | --- | --- | --- | --- |
@@ -178,7 +178,7 @@ Document where proximity operators are used instead of flat Boolean logic.
 | S1 | 核心主式 |  |  |  |  |  | 是 | 待确认 |
 | S2 | 召回扩展式 |  |  |  |  |  | 是 | 待确认 |
 | S3 | 分类号辅助式 |  |  |  |  |  | 是 | 待确认 |
-| S_LANGUAGE_RECALL | 小语种/机翻补漏式 |  |  | `TACD` with strict positive constraints | 补充非英语或机翻表达漏检 | 噪音较高，需单独抽样 | 视样本验证 | 待确认 |
+| S_LANGUAGE_RECALL | 小语种/机翻补漏式 |  |  | `TACD` 加严格正向限定 | 补充非英语或机翻表达漏检 | 噪音较高，需单独抽样 | 视样本验证 | 待确认 |
 | N1 | 噪音式 |  |  |  | 去噪 |  | 视验证 | 待确认 |
 | N_STABLE_INDUSTRY_NOISE | 稳定行业噪音式 |  | classification + keyword | 去除稳定跨领域噪音 | 过度排除相邻应用 | 视样本验证 | 待确认 |
 
@@ -223,11 +223,11 @@ S2 =
 S3 =
 ```
 
-Add or remove strategy sections as needed. Every strategy listed in the strategy table must have a corresponding formula.
+视需要增减策略章节。策略表中的每条策略均须配有对应检索式。
 
 ### S_LANGUAGE_RECALL 小语种/机翻补漏式
 
-用途: missed relevant samples show systematic non-English or machine-translation variants. Keep this branch tightly constrained; do not use broad translation terms alone.
+用途：适用于漏检样本显示系统性非英语或机器翻译变体的情况。分支须严格限定，不能单独使用宽泛的译词。
 
 ```text
 S_LANGUAGE_RECALL =
@@ -257,11 +257,11 @@ N1 =
 N2 =
 ```
 
-Add every noise formula used or proposed. If a noise formula is not added to the final formula, explain why.
+列出使用或建议过的每条去噪式。某式未纳入最终式时，说明理由。
 
 ### N_STABLE_INDUSTRY_NOISE
 
-去噪对象: stable cross-domain noise confirmed by hit review, preferably using both classification and keyword/context terms.
+去噪对象：经命中文献审查确认的稳定跨领域噪声，优先组合分类与关键词或语境词排除。
 
 ```text
 N_STABLE_INDUSTRY_NOISE =
@@ -269,7 +269,7 @@ N_STABLE_INDUSTRY_NOISE =
 
 ### 噪音完整展开式（必须提供）
 
-Provide an expanded noise expression without unresolved `N1/N2` placeholders. This is required even when the shorthand noise formula is also shown, because the user may need to paste it directly into Patsnap Expert Search.
+给出不含未替换 `N1/N2` 占位符的展开去噪总式。即使展示了速记式，也应提供展开式，便于用户直接粘贴到智慧芽高级检索。
 
 ```text
 NOISE_TOTAL_EXPANDED =
@@ -279,38 +279,38 @@ NOISE_TOTAL_EXPANDED =
 
 ### 智慧芽可直接粘贴执行式（必须优先展示）
 
-The complete report must provide direct-execution expanded formulas. Do not provide only `S1 OR S2 OR S3` shorthand. Put these expanded formulas before downstream execution notes so they are easy to find.
+完整报告必须提供可直接执行的展开式，不能只写 `S1 OR S2 OR S3`。将展开式放在后续执行说明之前，便于查找。
 
 ```text
 FINAL_BALANCED_EXPANDED =
 (
-  [S1 full formula body]
+  [S1 完整检索式]
 )
 OR
 (
-  [S2 full formula body]
+  [S2 完整检索式]
 )
 ```
 
 ```text
 NOISE_TOTAL_EXPANDED =
 (
-  [N1 full formula body]
+  [N1 完整去噪式]
 )
 OR
 (
-  [N2 full formula body]
+  [N2 完整去噪式]
 )
 ```
 
 ```text
 FINAL_PRECISION_EXPANDED =
 (
-  [FINAL_BALANCED expanded full formula body]
+  [FINAL_BALANCED 完全展开的检索式]
 )
 NOT
 (
-  [NOISE_TOTAL expanded full formula body]
+  [NOISE_TOTAL 完全展开的去噪式]
 )
 ```
 
@@ -324,7 +324,7 @@ FINAL_BALANCED =
 
 ### 平衡召回完整展开式（必须提供）
 
-Provide a fully expanded expression without unresolved `S1/S2/S3` placeholders. If the expression is too long to maintain safely, still provide the complete expanded expression in an appendix or attachment, and additionally recommend saving each strategy formula in Expert Search and combining them.
+给出不含未替换 `S1/S2/S3` 占位符的完全展开式。如果表达式过长，难以安全维护，仍须在附录或附件提供完整展开式，同时建议用户分别在高级检索中保存并组合各策略式。
 
 ```text
 FINAL_BALANCED_EXPANDED =
@@ -343,22 +343,22 @@ FINAL_PRECISION =
 ```text
 FINAL_PRECISION_EXPANDED =
 (
-  [FINAL_BALANCED expanded full formula body]
+  [FINAL_BALANCED 完全展开的检索式]
 )
 NOT
 (
-  [NOISE_TOTAL expanded full formula body]
+  [NOISE_TOTAL 完全展开的去噪式]
 )
 ```
 
 ### 完整展开式检查
 
-Before delivering the report, verify:
+交付报告前，核对：
 
 - `FINAL_BALANCED_EXPANDED` contains no unresolved `S1/S2/S3` placeholders.
 - `NOISE_TOTAL_EXPANDED` contains no unresolved `N1/N2/N3` placeholders.
-- `FINAL_PRECISION_EXPANDED` contains the expanded positive block and expanded noise block, not only `(FINAL_BALANCED_EXPANDED) NOT (NOISE_TOTAL_EXPANDED)`.
-- The expanded formulas are visibly placed near the total-formula section, not only hidden after notes or appendices.
+- `FINAL_PRECISION_EXPANDED` 包含展开后的正向块和去噪块，而不只是 `(FINAL_BALANCED_EXPANDED) NOT (NOISE_TOTAL_EXPANDED)`。
+- 展开式应清楚地放在总式章节附近，不要只放在后续说明或附录中。
 
 ```text
 检查状态:
@@ -366,7 +366,7 @@ Before delivering the report, verify:
 
 ## 12. 检索结果记录
 
-Fill after running in Patsnap. If not executed, mark as `待用户在智慧芽执行`.
+实际在智慧芽执行后填写；未执行时标为 `待用户在智慧芽执行`。
 
 | 检索式 | 命中量 | 去重口径 | 执行日期 | 备注 |
 | --- | ---: | --- | --- | --- |
@@ -376,7 +376,7 @@ Fill after running in Patsnap. If not executed, mark as `待用户在智慧芽�
 
 ## 13. 查全查准校验方法引导
 
-This search skill only provides the checking method. Do not fill validation results unless the user provides executed result sets, labeled samples, and independent recall samples.
+本检索技能只提供检查方法。用户未提供实际执行的结果集、已标注样本和独立查全样本时，不要填写验证结果。
 
 ### 查准校验方法
 
@@ -422,7 +422,7 @@ This search skill only provides the checking method. Do not fill validation resu
 
 | 概念块 | 当前位置符/窗口 | 基于结果观察到的问题 | 调整 |
 | --- | --- | --- | --- |
-|  |  | too noisy / missed known sample / good balance |  |
+|  |  | 噪声过高 / 漏检已知样本 / 查全与查准均衡 |  |
 
 ## 14. 迭代日志
 
