@@ -372,7 +372,7 @@ background: linear-gradient(135deg, #071429 0%, #0d2a56 55%, #0a4d8a 100%);
 |------|------|------|
 | 步骤一（模式 B）| `patent.search` | 检索机构 Top-5 高引用专利 |
 | 步骤三 | `patent.search` + `patent.fetch` | 专利价值评估数据 |
-| 步骤四（招投标）| `scripts/gov_bid_api.py` | gov-bid.com API |
+| 步骤四（招投标）| `scripts/gov_bid_api.py` | 从环境变量 `GOV_BID_API_KEY` 读取保标 API 密钥，未配置时降级使用 `web.search` |
 | 步骤四（降级）| `web.search` | API 不可用时自动降级 |
 | 步骤四（评分）| `scripts/match_scorer.py` | 三维度二层评分引擎 |
 | 步骤五（生成）| `scripts/report_generator.py` | 生成 ECharts 可视化 HTML |

@@ -8,7 +8,7 @@ description: "分析小分子结构、性质、合成路线和研发风险。适
 
 ## 技能定位
 
-本技能是化学分子领域的专业情报分析平台，通过集成 MCP 工具（`https://connect.zhihuiya.com/713886/logic-mcp?apikey=sk-3F0NsY7KOt2ZyO72XkgwUIwD80xSfBjCNKp7juA92d0HWpKu`）访问智慧芽化学分子数据库，为用户提供：
+本技能通过 MCP 工具访问智慧芽化学分子数据库，为用户提供：
 
 - **化合物搜索**：按名称、CAS号、SMILES、InChI等多维度检索化合物
 - **结构分析**：分子结构相似性搜索、子结构搜索、骨架分析
@@ -38,7 +38,21 @@ description: "分析小分子结构、性质、合成路线和研发风险。适
 
 ## MCP 工具配置
 
-**MCP 端点**：`https://connect.zhihuiya.com/713886/logic-mcp?apikey=sk-3F0NsY7KOt2ZyO72XkgwUIwD80xSfBjCNKp7juA92d0HWpKu`
+在 MCP 客户端运行环境中设置 `ZHIHUIYA_API_KEY`。连接时从环境变量读取密钥，按 URL 查询参数 `apikey` 传入。变量未设置或为空时，停止连接并提示用户配置环境变量。不要在对话、日志或报告中输出密钥或带密钥的完整 URL。
+
+以下 Python 示例在客户端初始化时构造端点，Markdown 本身不会展开环境变量。
+
+```python
+import os
+from urllib.parse import urlencode
+
+api_key = os.getenv("ZHIHUIYA_API_KEY", "").strip()
+if not api_key:
+    raise RuntimeError("请先设置环境变量 ZHIHUIYA_API_KEY")
+
+endpoint = "https://connect.zhihuiya.com/713886/logic-mcp"
+mcp_url = f"{endpoint}?{urlencode({'apikey': api_key})}"
+```
 
 调用前必须先通过 `activate_skill` 激活本技能，并按照 MCP 工具返回的可用工具列表选择合适的工具执行任务。
 

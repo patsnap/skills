@@ -2,40 +2,47 @@
 保标API (gov-bid.com) 完整对接模块
 基于官方接口文档 http://faq.zhvac.com/web/#/57
 生产环境: https://gate.gov-bid.com
-认证方式: 每个请求URL带参数 key=<your_key>
+认证方式: 从环境变量 GOV_BID_API_KEY 读取密钥，作为请求参数 key 传入
 """
 
-import requests
-import json
+import os
 from datetime import datetime, timedelta
 from typing import Optional, List, Dict, Any
+
+import requests
 
 # ─────────────────────────────────────────────
 # 配置
 # ─────────────────────────────────────────────
 BASE_URL = "https://gate.gov-bid.com/outer-gateway/bid"
-API_KEY  = "c25c774b2b1d4e15adfd0a1ebded3adb"
 TIMEOUT  = 15  # 秒
 USER_ID  = 88  # 文档固定值
 
 
-def _url(path: str) -> str:
-    """拼接完整请求URL（含key参数）"""
-    return f"{BASE_URL}/{path}?key={API_KEY}"
+def _post(path: str, **kwargs) -> dict:
+    """向保标 API 发送请求，避免在异常信息中暴露含密钥的 URL。"""
+    api_key = os.getenv("GOV_BID_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("请先设置环境变量 GOV_BID_API_KEY")
+
+    try:
+        resp = requests.post(
+            f"{BASE_URL}/{path}", params={"key": api_key}, timeout=TIMEOUT, **kwargs
+        )
+        resp.raise_for_status()
+    except requests.RequestException as exc:
+        status = exc.response.status_code if exc.response is not None else None
+        reason = f"HTTP {status}" if status else type(exc).__name__
+        raise requests.RequestException(f"保标 API 请求失败（{reason}）") from None
+    return resp.json()
 
 
 def _post_json(path: str, payload: dict) -> dict:
-    """通用 POST application/json 请求"""
-    resp = requests.post(_url(path), json=payload, timeout=TIMEOUT)
-    resp.raise_for_status()
-    return resp.json()
+    return _post(path, json=payload)
 
 
 def _post_form(path: str, data: dict) -> dict:
-    """通用 POST multipart/form-data 请求"""
-    resp = requests.post(_url(path), data=data, timeout=TIMEOUT)
-    resp.raise_for_status()
-    return resp.json()
+    return _post(path, data=data)
 
 
 # ─────────────────────────────────────────────
