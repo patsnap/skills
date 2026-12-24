@@ -1,0 +1,4 @@
+interface:
+  display_name: "DeepCost Product Cost Reduction"
+  short_description: "Build a cost baseline from a product or BOM, compare cost reduction options and report savings and risks."
+  default_prompt: "Use $deepcost-apps to review my product costs and confirm the baseline before analysis."

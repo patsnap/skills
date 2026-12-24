@@ -10,6 +10,8 @@ metadata:
 
 # R&D Cost-Reduction Case Library
 
+**Use this Skill as the workflow guide.** Once loaded, skip the MCP `readme` tool, even if it is visible or recommended at startup or on resume. If context is lost, reload this local SKILL.md. Check the current business tool schemas for parameters and respect permissions and confirmation steps.
+
 ## When to use
 
 Use this workflow to find, compare, or display existing cost reduction cases, including designs filtered by industry, product, or method. Route new concepts, BOM standardization, and common cost estimates to the product cost reduction workflow.
@@ -28,3 +30,9 @@ Default dialogue and deliverables to English. Honor explicit language requests a
 ## Deliverables
 
 Give the actual search criteria, selected cases, before-and-after comparisons of structure, materials and processes, transferable ideas, applicability limits, and sources. Include the rendered cases. Flag unconfirmed materials and manufacturing conditions. File export requires an available export tool.
+
+## Example requests
+
+- Find cost-reduction cases for a compressor base plate while retaining load support and vibration isolation, then display the selected cases. Compare the original and revised structures and their operating constraints.
+- Find cost-reduction cases that reduce screw count and assembly steps in an electrical enclosure, focusing on DFA or fastening-process changes. Show the matching cases and identify the steps eliminated.
+- Find fan-bracket cases that simplify the design through part consolidation. Filter for subtraction methods and compare applicability conditions. Display the filtered results with sources.

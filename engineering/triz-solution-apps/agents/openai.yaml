@@ -1,0 +1,4 @@
+interface:
+  display_name: "TRIZ Concept Generation"
+  short_description: "Analyze engineering contradictions, retrieve patent evidence and compare new TRIZ concepts."
+  default_prompt: "Use $triz-solution-apps to identify the root problem and compare concepts."

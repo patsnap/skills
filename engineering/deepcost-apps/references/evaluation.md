@@ -1,0 +1,8 @@
+# Evaluate, deliver and present results
+
+- Wait for every started branch to finish, collecting usable pools. One branch failure does not erase successful results. Preserve failed retrieval, unavailable APIs, insufficient evidence and missing-field diagnostics. If no usable candidates exist, explain why instead of inventing fallback proposals.
+- Call `evaluate_solutions(baseline, pools)` before delivery. Use the returned deduplication, constraint checks, benefit/risk/feasibility assessment and ranking. Do not score independently or bypass evaluation. Stop delivery if evaluation fails. If no candidate qualifies, explain the outcome without continuing to delivery.
+- Keep the confirmed baseline. After successful evaluation, call `generate_report(baseline, evaluated)` with the complete evaluation result and the same baseline used for evaluation. To select proposals, pass actual qualified `pathway_ids`; omitting the parameter delivers all qualified proposals, while an empty list delivers none. Financial claims and scores come from evaluation and delivery. Unknown product cost or annual volume remains qualitative; never invent amounts or quantities.
+- After `generate_report` returns the final proposals and report, present recommended directions, benefits, risks, sources, known/estimated/unknown facts and validation requirements. Do not repeat completed delivery or report generation.
+
+Never make a private attachment public to obtain an upload URL. For on-demand diagrams, use `generate_solution_image` with the delivered `solution`, matching `baseline`, `imageKey`, `target_part_ids` and `language`. Do not add savings across mutually exclusive options.

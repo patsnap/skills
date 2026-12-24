@@ -39,7 +39,7 @@ skills/
 
 | Domain | Directory | Skill directories | Notes |
 |---|---:|---:|---|
-| Engineering / R&D | `engineering/` | 15 | R&D analysis, TRIZ innovation, patent case retrieval and cost reduction workflows. |
+| Engineering / R&D | `engineering/` | 21 | R&D analysis, TRIZ innovation, patent case retrieval and cost reduction workflows. |
 | IP / Patent Intelligence | `ip/` | 16 | Free patent search and seven Patsnap IP Plugin workflows in English and Chinese. |
 | Life Sciences | `life-sciences/` | 32 | 16 pharmaceutical and biomedical intelligence skills in English and Chinese. |
 | Materials | `materials/` | 10 | Includes materials explanation, technology scouting, problem solving, product translation and alloy composition search skills. |
@@ -74,7 +74,10 @@ General-purpose R&D analysis skills. Several core skills are available in Englis
 | `triz-innovation-pro` | TRIZ innovation solution analysis with component, contact, functional and causal-chain workflows. |
 | [`cost-case-apps`](engineering/cost-case-apps/) · [简体中文](engineering/cost-case-apps-zhcn/) | Find cost reduction cases and compare changes in structure, materials and manufacturing. |
 | [`patsnap-triz-case-library`](engineering/patsnap-triz-case-library/) · [简体中文](engineering/patsnap-triz-case-library-zhcn/) | Explore cross-industry patent cases using TRIZ contradictions, functions and scientific effects. |
-| [`triz-solution-engine`](engineering/triz-solution-engine/) · [简体中文](engineering/triz-solution-engine-zhcn/) | Generate and compare TRIZ innovation or DFMA cost reduction concepts and expand a selected solution. |
+| [`deepcost-apps`](engineering/deepcost-apps/) · [简体中文](engineering/deepcost-apps-zhcn/) | Build a cost baseline from a product description or BOM, then compare savings and risks. |
+| [`feasibility-mcpapps`](engineering/feasibility-mcpapps/) · [简体中文](engineering/feasibility-mcpapps-zhcn/) | Assess a proposed design against its targets and identify engineering constraints. |
+| [`triz-solution-apps`](engineering/triz-solution-apps/) · [简体中文](engineering/triz-solution-apps-zhcn/) | Confirm a component model, analyze causal chains and compare patent-informed TRIZ concepts. |
+| [`triz-solution-engine`](engineering/triz-solution-engine/) · [简体中文](engineering/triz-solution-engine-zhcn/) | Legacy v1.1.1 workflow. Use `triz-solution-apps` or `triz-solution-apps-zhcn` for new installations. |
 
 ### IP
 

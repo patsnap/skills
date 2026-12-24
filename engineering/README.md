@@ -12,7 +12,7 @@ npx skills add patsnap/skills/tree/main/engineering --all
 
 | Type | Count | Notes |
 |---|---:|---|
-| Total skill directories | 15 | Seven English and Simplified Chinese pairs plus the TRIZ innovation workflow. |
+| Total skill directories | 21 | Ten English and Simplified Chinese pairs plus the TRIZ innovation workflow. |
 | Open Platform imported directories | 0 | Imported Skill Hub / Open Platform workflows live under `../open-platform/`. |
 
 ## Available Skills
@@ -26,20 +26,23 @@ npx skills add patsnap/skills/tree/main/engineering --all
 | `triz-innovation-pro` | - | Run TRIZ innovation solution analysis, including system component analysis, contact relationship analysis, functional modeling, causal-chain analysis, and solution generation. |
 | [`cost-case-apps`](cost-case-apps/) | [`cost-case-apps-zhcn`](cost-case-apps-zhcn/) | Find cost reduction cases and compare changes in structure, materials and manufacturing. |
 | [`patsnap-triz-case-library`](patsnap-triz-case-library/) | [`patsnap-triz-case-library-zhcn`](patsnap-triz-case-library-zhcn/) | Explore cross-industry patent cases using TRIZ contradictions, functions and scientific effects. |
-| [`triz-solution-engine`](triz-solution-engine/) | [`triz-solution-engine-zhcn`](triz-solution-engine-zhcn/) | Generate and compare TRIZ innovation or DFMA cost reduction concepts and expand a selected solution. |
+| [`deepcost-apps`](deepcost-apps/) | [`deepcost-apps-zhcn`](deepcost-apps-zhcn/) | Build a cost baseline from a product description or BOM, then compare savings and risks. |
+| [`feasibility-mcpapps`](feasibility-mcpapps/) | [`feasibility-mcpapps-zhcn`](feasibility-mcpapps-zhcn/) | Assess a proposed design against its targets and identify engineering constraints. |
+| [`triz-solution-apps`](triz-solution-apps/) | [`triz-solution-apps-zhcn`](triz-solution-apps-zhcn/) | Confirm a component model, analyze causal chains and compare patent-informed TRIZ concepts. |
+| [`triz-solution-engine`](triz-solution-engine/) | [`triz-solution-engine-zhcn`](triz-solution-engine-zhcn/) | Legacy v1.1.1 workflow. Use `triz-solution-apps` or `triz-solution-apps-zhcn` for new installations. |
 
 ### R&D plugin skills
 
-The cost reduction case library, TRIZ case library and TRIZ solution engine come from the PatSnap Engineering Plugin v1.1.1. Each standalone directory includes its icon and Apache 2.0 license.
+The two case libraries, DeepCost, Engineering Feasibility and TRIZ Concept Generation come from the PatSnap Engineering Plugin v1.1.2. Replace `triz-solution-engine` with `triz-solution-apps` in prompts, keeping the `-zhcn` suffix for Chinese. Each standalone directory includes its icon and Apache 2.0 license.
 
 Choose the edition that matches your account and authorize the corresponding MCP server before using these skills.
 
-| Source edition | Standalone identifiers | MCP server | Solution Engine input limit |
-|---|---|---|---|
-| [English](https://github.com/patsnap/engineering-plugin/tree/e821589a533f05576b72860c04826bba77d06f32/plugins/patsnap-rd/skills) | Original names | `https://connect.patsnap.com/cfbe24/logic-mcp` | 500 characters per submission |
-| [Simplified Chinese](https://github.com/patsnap/engineering-plugin/tree/ca2c67b4498b67904874997be0bbbc4e57575875/plugins/patsnap-rd/skills) | Names ending in `-zhcn` | `https://connect.zhihuiya.com/cfbe24/logic-mcp` | 1,000 characters per submission |
+| Source edition | Standalone identifiers | MCP server |
+|---|---|---|
+| [English](https://github.com/patsnap/engineering-plugin/tree/ff13a07d4495c9247fc52e03c3e7491a680411d1/plugins/patsnap-rd/skills) | Original names | `https://connect.patsnap.com/cfbe24/logic-mcp` |
+| [Simplified Chinese](https://github.com/patsnap/engineering-plugin/tree/99ebbf47b135ac661dd6913770968fb204fb6f3a/plugins/patsnap-rd/skills) | Names ending in `-zhcn` | `https://connect.zhihuiya.com/cfbe24/logic-mcp` |
 
-Remove confidential information from queries. Use the case libraries to retrieve existing designs or patents. Use the solution engine for new concepts. Keep the job ID to resume a request without starting a duplicate billable task.
+Remove confidential information from queries. Use the case libraries to retrieve existing designs or patents. Use TRIZ Concept Generation for new concepts, DeepCost to assess savings and Engineering Feasibility to evaluate an existing design.
 
 ## Language Variants
 

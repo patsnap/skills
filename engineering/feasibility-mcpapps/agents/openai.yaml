@@ -1,0 +1,4 @@
+interface:
+  display_name: "Engineering Feasibility"
+  short_description: "Check a proposed design against targets, generate a feasibility report and propose improvements."
+  default_prompt: "Use $feasibility-mcpapps to check my proposed design and explain the limiting constraints."

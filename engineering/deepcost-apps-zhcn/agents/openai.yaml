@@ -1,0 +1,4 @@
+interface:
+  display_name: "DeepCost 工程降本"
+  short_description: "根据产品描述或 BOM 建立成本基线，比较降本方案，评估收益与风险并生成报告。"
+  default_prompt: "使用 $deepcost-apps-zhcn 梳理产品成本，先和我确认基线再分析。"
