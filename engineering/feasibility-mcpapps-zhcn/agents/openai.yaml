@@ -1,0 +1,4 @@
+interface:
+  display_name: "工程可行性分析"
+  short_description: "核查已有方案能否达到目标，生成工程可行性报告并提出待验证的优化建议。"
+  default_prompt: "使用 $feasibility-mcpapps-zhcn 评估我的技术方案并指出关键限制。"

@@ -10,6 +10,8 @@ metadata:
 
 # TRIZ Case Library
 
+**Use this Skill as the workflow guide.** Once loaded, skip the MCP `readme` tool, even if it is visible or recommended at startup or on resume. If context is lost, reload this local SKILL.md. Check the current business tool schemas for parameters and respect permissions and confirmation steps.
+
 ## When to use
 
 Use this workflow to find cross-industry TRIZ patent cases by technical contradiction, functional relationship, technical effect, scientific effect, or keyword. A full concept generation workflow, legal patent opinion, or corpus-wide count requires a separate workflow.
@@ -28,3 +30,9 @@ Default dialogue and deliverables to English and honor explicit language request
 ## Deliverables
 
 Provide the problem mapping, actual search criteria, representative cases and their problems, effects, and mechanisms, TRIZ annotations, cross-industry lessons, and traceable sources. Keep actual case IDs when patent IDs or publication numbers are unavailable. Link to patents only when supported by the returned identifiers. File export requires an available export tool.
+
+## Example requests
+
+- Find TRIZ cases about battery thermal management. Compare heat removal paths and cite available patent identifiers.
+- Find cases improving strength while worsening weight. Compare how different fields resolve the contradiction and cite the sources.
+- List common technical efficacy terms, confirm the standard term for reducing friction and use it to find TRIZ cases. Compare the mechanisms and their operating conditions.
