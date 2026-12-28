@@ -1,14 +1,14 @@
-# Patsnap Searchable Fields
+# 智慧芽可检索字段
 
 > 字段和语法用于构建检索式；实际调用以工具schema为准，未执行的语法需标明待验证。参见[工具使用要点](tool-usage.md)。
 
-Total fields identified: 269.
+共整理 269 个字段。
 
-Use this file when the user asks for a Patsnap executable search formula or when mapping a retrieval idea to exact searchable fields. Prefer the source document if the user provides an updated version.
+用户需要可在智慧芽执行的检索式，或需要将检索思路映射到具体可检索字段时，参照本文件。用户若提供更新的源文档，以源文档为准。
 
-## Category Summary
+## 分类汇总
 
-| Category | Field count |
+| 分类 | 字段数 |
 | --- | ---: |
 | 号码&文本 | 47 |
 | 公司&人 | 47 |

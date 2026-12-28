@@ -78,7 +78,7 @@ description: "结合企业自身专利覆盖和竞争态势，规划技术方向
 | P4 | 竞对态势分析 | 申请趋势图 + 申请人排名 + 技术聚焦 | `field_analysis` |
 | P5 | 自有专利画像 | 逐件核查结果（模块分布+法律状态）| `fetch_patent` + `fetch_patent_lifecycle` |
 | P6 | 行业动态与非专利文献 | 政策/标准 + 学术论文影响分析 | `search_literature` + `fetch_literature`；政策/标准分析可用来源 |
-| P7 | 创新点挖掘（四块十步）| CP-0确认卡 + Block1-3输出 + 创新点清单 | mining-method |
+| P7 | 创新点挖掘（四块十步）| CP-0确认卡 + 模块 1–3 输出 + 创新点清单 | mining-method |
 | P8 | 规避设计 | 高风险专利四策略规避方案 | design-around-method |
 | P9 | 布局矩阵与集群设计 | 布局矩阵（已有覆盖／计划／证据分列）+ 适用集群设计 | layout-report-method + cluster-spec |
 | P10 | HTML报告生成与迭代 | 纯净HTML报告（数据可溯/正文无IPC/无占位符）| html-spec |

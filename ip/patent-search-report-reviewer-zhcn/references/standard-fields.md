@@ -37,7 +37,7 @@
 | `data.returned_count` | 本页取回数，不是命中总数。 |
 | `data.total_hits` | 可用时的命中总数，不单独证明检索有效性。 |
 
-## Boolean 构式
+## 布尔检索式构建
 
 ### `build_patent_boolean_query`
 

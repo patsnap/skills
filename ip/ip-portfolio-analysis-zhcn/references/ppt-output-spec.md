@@ -1,96 +1,96 @@
-# Patent Layout PPT Output Spec
+# 专利布局 PPT 输出规范
 
-Use this reference when creating or reviewing a patent layout PPT report.
+制作或审查专利布局 PPT 报告时，参照本文。
 
-## Default Deck Structure
+## 默认演示结构
 
-| Page | Title | Required Content |
+| 页码 | 标题 | 必含内容 |
 | --- | --- | --- |
-| 1 | 课题范围与核心结论 | Topic, companies, time range, geography, data sources, 3-5 key conclusions |
-| 2 | 技术主题拆解 | Technology tree with modules, submodules, keywords, and application scenarios |
-| 3 | 行业与前沿动态 | Public industry trend, policy/standard/market signals, why the topic matters |
-| 4 | 专利检索与数据口径 | Search scope, formulas or formula summary, deduplication rules, dataset size |
-| 5 | 竞对专利态势 | Company trend, portfolio size, technology distribution, top applicants |
-| 6 | 前沿专利技术 | Representative high-value patents with technical problem, solution, effect |
-| 7 | 五类技术空间 | Enterprise existing, competitor existing, overlap, competitor extension, enterprise extension |
-| 8 | 专利布局矩阵 | Modules mapped to protection, reserve, countermeasure, design-around, no-layout |
-| 9 | 专利集群设计 | Core/peripheral/improvement/application/defensive patent clusters |
-| 10 | 行动计划（仅在用户要求时） | Filing quantity, priority, patent type, timeline, owner, next-step materials |
+| 1 | 课题范围与核心结论 | 主题、企业、时间范围、地区、数据来源及 3–5 条核心结论 |
+| 2 | 技术主题拆解 | 由模块、子模块、关键词及应用场景组成的技术树 |
+| 3 | 行业与前沿动态 | 公开行业趋势、政策或标准或市场信号、课题的重要性 |
+| 4 | 专利检索与数据口径 | 检索范围、检索式或摘要、去重规则与数据规模 |
+| 5 | 竞对专利态势 | 企业申请趋势、专利组合规模、技术分布和主要申请人 |
+| 6 | 前沿专利技术 | 代表性高价值专利及其技术问题、方案和效果 |
+| 7 | 五类技术空间 | 企业现有、竞对现有、双方交集、竞对拓展及企业拓展 |
+| 8 | 专利布局矩阵 | 模块与保护、储备、对抗、规避及暂不布局的对应关系 |
+| 9 | 专利集群设计 | 核心、外围、改进、应用及防御型专利集群 |
+| 10 | 行动计划（仅在用户要求时） | 申请数量、优先级、专利类型、时间安排、负责人及后续材料 |
 
 默认保留各模块的建议去向。第 10 页仅在用户要求行动计划时提供。短版保留第 1、2、5、7、8 页，若要求行动计划则保留第 10 页。长版可按技术模块展开第 5–9 页。
 
-## Slide-Level Rules
+## 逐页要求
 
 ### 课题范围与核心结论
 
-State the exact boundary. Do not bury the conclusion behind method language.
+明确说明准确的范围边界，先给结论，再说明方法。
 
-Must include:
-- Technology topic
-- Target companies
-- Time range and geography
-- Data source and search date
-- Key conclusion bullets
+必须包含：
+- 技术主题
+- 目标企业
+- 时间范围和地区
+- 数据来源和检索日期
+- 分条列出的核心结论
 
 ### 技术主题拆解
 
-Show a business-readable technology tree. Each branch should become a search and analysis dimension.
+用业务人员能读懂的方式展示技术树；每个分支都应能用于检索和分析。
 
-Good branches are functions, components, algorithms, data flows, deployment locations, or application scenarios. Avoid vague labels such as "AI technology" or "platform capability".
+分支可采用功能、部件、算法、数据流、部署位置或应用场景。避免“AI 技术”或“平台能力”等过于宽泛的名称。
 
 ### 竞对专利态势
 
-Use normalized applicant groups. Label whether counts are publications, applications, or families.
+按归一后的申请人集团统计，注明计数单位是公开号、申请号还是专利族。
 
-Useful views:
-- Filing trend by year
-- Company ranking
-- Module distribution
-- Recent growth modules
-- High-value patent examples
+建议展示：
+- 分年申请趋势
+- 企业排名
+- 技术模块分布
+- 近期增长的技术模块
+- 高价值专利示例
 
 ### 五类技术空间
 
-This is the bridge from intelligence analysis to layout strategy.
+五类技术空间用于把情报分析转化为布局策略。
 
-Use five buckets:
+按以下五类划分：
 - 企业现有技术
 - 竞争对手现有技术
 - 双方交集技术
 - 竞争对手拓展技术
 - 企业可拓展/拟拓展技术
 
-For each bucket, provide evidence and action implication.
+对每一类说明证据及其对后续行动的启示。
 
 ### 专利布局矩阵
 
-Rows should be technology modules. Columns should be strategy types.
+行为技术模块，列为策略类型。
 
-Use:
-- 保护性布局: already or soon-to-be productized by enterprise
-- 储备性布局: future roadmap or emerging opportunity
-- 对抗性布局: competitor-heavy control point
-- 规避/替代: high infringement or blocking risk
-- 暂不布局: low business relevance or weak evidence
+使用以下策略：
+- 保护性布局：企业已产品化或即将产品化的方向。
+- 储备性布局：未来规划方向或正在出现的机会。
+- 对抗性布局：竞争对手掌控较强的关键点。
+- 规避或替代：侵权或阻断风险较高。
+- 暂不布局：业务相关性较低或证据不足。
 
 ### 专利集群设计
 
-Show how individual filings work together. A cluster is not just a list.
+说明单项申请之间如何配合。专利集群不只是专利列表。
 
-Common cluster types:
-- 组合式: several complementary patents protect one complete solution
-- 地毯式: dense coverage around variants and implementation details
-- 包围式: peripheral alternatives around competitor core patents
-- 阶梯式: basic, improvement, application, and manufacturing/process layers
+常见集群类型：
+- 组合式：多件互补专利共同保护完整方案。
+- 地毯式：密集覆盖变体和实施细节。
+- 包围式：在竞对核心专利周围布局外围替代方案。
+- 阶梯式：按基础、改进、应用以及制造或工艺分层。
 
-## Quality Gate
+## 交付质量检查
 
-Before delivery, check:
+交付前检查：
 
-- No `XXX`, `XXXX`, "示例", or unfilled placeholders remain.
-- Every patent number and claim summary can be traced to a source.
-- Search scope and data date are stated.
-- Counts use the adopted publication/application unit. Keep family relationships and counting bases separate.
-- Applicant aliases are normalized.
-- Recommendations map to evidence, not only intuition.
-- Sensitive internal information is masked if requested.
+- 不保留 `XXX`、`XXXX`、“示例”或未替换的占位内容。
+- 每个专利号及其权利要求摘要均可追溯到来源。
+- 注明检索范围和数据日期。
+- 按选定的公开或申请口径计数；将同族关系与计数口径区分开。
+- 申请人别名已归一。
+- 建议有证据支撑，不能仅依赖直觉。
+- 如用户要求，已对敏感内部信息脱敏。
