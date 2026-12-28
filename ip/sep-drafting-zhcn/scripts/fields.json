@@ -1,0 +1,187 @@
+{
+  "reserved_variables": [
+    "api_key",
+    "base_url",
+    "call_id",
+    "context_window",
+    "headers",
+    "identity",
+    "max_tokens",
+    "messages",
+    "model",
+    "output_language",
+    "parse_result",
+    "project_id",
+    "project_type",
+    "prompt_key",
+    "prompt_name",
+    "prompt_variables",
+    "self",
+    "skill_key",
+    "spec",
+    "standards",
+    "tdocs",
+    "technical_fields",
+    "temperature",
+    "tenant_id",
+    "text",
+    "timeout",
+    "tool_name",
+    "tree_scope",
+    "tree_scope_instruction",
+    "user_id"
+  ],
+  "prompts": {
+    "plan_drawing_description": {
+      "required": [],
+      "optional": [
+        "text",
+        "claims",
+        "existing_figures",
+        "embodiments",
+        "requirements"
+      ]
+    },
+    "draft_technical_field": {
+      "required": [],
+      "optional": [
+        "title",
+        "requirements"
+      ]
+    },
+    "draft_summary": {
+      "required": [
+        "claims"
+      ],
+      "optional": [
+        "confirmed_effects",
+        "current_summary",
+        "requirements"
+      ]
+    },
+    "generate_figure_from_draft": {
+      "required": [
+        "figure",
+        "figure_category"
+      ],
+      "optional": [
+        "output_language"
+      ]
+    },
+    "draft_title": {
+      "required": [
+        "text"
+      ],
+      "optional": [
+        "requirements"
+      ]
+    },
+    "draft_abstract": {
+      "required": [
+        "representative_claim"
+      ],
+      "optional": [
+        "current_abstract",
+        "title",
+        "requirements"
+      ]
+    },
+    "draft_background": {
+      "required": [
+        "text"
+      ],
+      "optional": [
+        "confirmed_problem",
+        "prior_art",
+        "requirements"
+      ]
+    },
+    "draft_protection_points": {
+      "required": [
+        "text"
+      ],
+      "optional": [
+        "inventor_notes",
+        "verified_observations",
+        "requirements",
+        "standards",
+        "tdocs",
+        "search_results",
+        "previous_analysis",
+        "review_comments"
+      ]
+    },
+    "build_claims_document": {
+      "required": [
+        "text"
+      ],
+      "optional": [
+        "current_claims",
+        "supplementary_materials",
+        "requirements"
+      ]
+    },
+    "draft_claim_tree:single": {
+      "required": [
+        "text"
+      ],
+      "optional": [
+        "verified_observations",
+        "protection_points",
+        "requirements"
+      ]
+    },
+    "draft_claim_tree:all": {
+      "required": [
+        "text"
+      ],
+      "optional": [
+        "verified_observations",
+        "protection_points",
+        "single_claim_tree",
+        "requirements"
+      ]
+    },
+    "label_figure_from_draft": {
+      "required": [
+        "figure"
+      ],
+      "optional": [
+        "output_language"
+      ]
+    },
+    "draft_embodiments": {
+      "required": [
+        "claims",
+        "text"
+      ],
+      "optional": [
+        "inventor_notes",
+        "drawing_materials",
+        "experimental_data",
+        "section_task",
+        "continuity",
+        "current_embodiments",
+        "requirements",
+        "writing_materials"
+      ]
+    },
+    "draft_claim_set": {
+      "required": [
+        "text"
+      ],
+      "optional": [
+        "inventor_notes",
+        "claim_tree",
+        "protection_points",
+        "current_claims",
+        "drawing_materials",
+        "experimental_data",
+        "prior_art",
+        "standards",
+        "tdocs",
+        "requirements"
+      ]
+    }
+  }
+}
