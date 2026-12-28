@@ -86,7 +86,7 @@ Free patent search and seven Patsnap IP Plugin workflows are available in Englis
 | Skill | Description |
 |---|---|
 | `free-patent-search` | Patent search powered by Patsnap's free MCP, covering novelty search, lightweight FTO triage, competitive intelligence, legal-status checks and portfolio research. |
-| [`sep-drafting`](ip/sep-drafting/SKILL.md) | Draft Chinese telecom patent applications from technical disclosures using a configured SEP service. |
+| [`sep-drafting-zhcn`](ip/sep-drafting-zhcn/SKILL.md) | Draft Chinese telecom patent applications from technical disclosures using a configured SEP service. |
 
 ### Life Sciences
 
