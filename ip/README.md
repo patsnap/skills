@@ -1,6 +1,6 @@
 # Patsnap IP Skills
 
-This directory contains free patent search and seven professional workflows from the Patsnap IP Plugin, each available in English and Simplified Chinese. Workflows imported from Skill Hub remain in [`open-platform/`](../open-platform/).
+This directory contains free patent search and seven professional workflows from the Patsnap IP Plugin, each available in English and Simplified Chinese. Telecom patent drafting is available in Simplified Chinese. Workflows imported from Skill Hub remain in [`open-platform/`](../open-platform/).
 
 Install all IP skills:
 
@@ -14,7 +14,8 @@ npx skills add patsnap/skills/tree/main/ip --all
 |---|---:|---|
 | Free patent search | 2 | English and Simplified Chinese. |
 | Patsnap IP Plugin workflows | 14 | Seven workflows in two languages. |
-| Total skill directories | 16 | |
+| Telecom patent drafting | 1 | Simplified Chinese. |
+| Total skill directories | 17 | |
 
 ## Available Skills
 
@@ -28,6 +29,7 @@ npx skills add patsnap/skills/tree/main/ip --all
 | [`competitive-patent-analysis`](competitive-patent-analysis/SKILL.md) | [`competitive-patent-analysis-zhcn`](competitive-patent-analysis-zhcn/SKILL.md) | Explain one company's strongest technology directions and representative patents. |
 | [`ip-portfolio-analysis`](ip-portfolio-analysis/SKILL.md) | [`ip-portfolio-analysis-zhcn`](ip-portfolio-analysis-zhcn/SKILL.md) | Plan filing priorities, technical directions and jurisdictions. |
 | [`patent-search-report-reviewer`](patent-search-report-reviewer/SKILL.md) | [`patent-search-report-reviewer-zhcn`](patent-search-report-reviewer-zhcn/SKILL.md) | Review the search strategy, evidence and conclusions of an existing report. |
+| — | [`sep-drafting-zhcn`](sep-drafting-zhcn/SKILL.md) | Draft claims, descriptions, abstracts and figures for Chinese telecom patent applications. Requires a configured SEP service. |
 
 ## Patsnap IP Plugin Workflows
 
