@@ -29,7 +29,7 @@ npx skills add patsnap/skills/tree/main/ip --all
 | [`competitive-patent-analysis`](competitive-patent-analysis/SKILL.md) | [`competitive-patent-analysis-zhcn`](competitive-patent-analysis-zhcn/SKILL.md) | Explain one company's strongest technology directions and representative patents. |
 | [`ip-portfolio-analysis`](ip-portfolio-analysis/SKILL.md) | [`ip-portfolio-analysis-zhcn`](ip-portfolio-analysis-zhcn/SKILL.md) | Plan filing priorities, technical directions and jurisdictions. |
 | [`patent-search-report-reviewer`](patent-search-report-reviewer/SKILL.md) | [`patent-search-report-reviewer-zhcn`](patent-search-report-reviewer-zhcn/SKILL.md) | Review the search strategy, evidence and conclusions of an existing report. |
-| — | [`sep-drafting-zhcn`](sep-drafting-zhcn/SKILL.md) | Draft claims, descriptions, abstracts and figures for Chinese telecom patent applications. Requires a configured SEP service. |
+| — | [`sep-drafting`](sep-drafting/SKILL.md) | Draft claims, descriptions, abstracts and figures for Chinese telecom patent applications. Requires a configured SEP service. |
 
 ## Patsnap IP Plugin Workflows
 

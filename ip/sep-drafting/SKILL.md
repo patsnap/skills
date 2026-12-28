@@ -1,5 +1,5 @@
 ---
-name: sep-drafting-zhcn
+name: sep-drafting
 description: 根据通信技术交底撰写中文专利申请，核对权利要求、实施例和附图，交付可编辑的 Word 草稿。也可单独处理标准和提案检索、撰写某一章节或制作附图。
 ---
 
