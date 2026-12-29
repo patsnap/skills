@@ -1,5 +1,5 @@
 ---
-name: ip-design-fto-search
+name: design-fto-search-mcp
 description: "Use Patsnap design-fto-search-mcp for cross-border e-commerce and product design patent FTO screening. Covers full and quick design patent workflows, image search, standard/lite triage, detailed comparison, one-to-one patent comparison, full patent drawings, LOC classification prediction, line art conversion, local image upload, and Word report export. Supports standalone tool calls and custom step-by-step chaining for product vetting, pre-listing compliance, infringement checks, and patent comparisons."
 ---
 

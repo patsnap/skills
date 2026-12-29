@@ -1,5 +1,5 @@
 ---
-name: ip-design-fto-search-zhcn
+name: design-fto-search-mcp
 description: "使用智慧芽 design-fto-search-mcp 完成跨境电商与商品知识产权防侵权筛查，覆盖外观专利检索/初筛/精排/单件比对/附图/LOC 预测/线稿生成、图片版权检索、文字与图形商标近似检索、商品材料预处理及 Word 报告导出。支持单点调用与跨维度自由串联，适配选品排雷、上架合规、侵权比对、查图版权、查标近似等多样化表达。"
 ---
 
