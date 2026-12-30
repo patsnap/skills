@@ -2,7 +2,7 @@
   "total": 1,
   "results": [
     {
-      "publication_number": "示例文献",
+      "publication_number": "CONTROLLED",
       "result": {
         "material": {
           "assets": [],
@@ -10,14 +10,14 @@
         },
         "comparisons": [
           {
-            "feature": "导流槽连接集水盒。",
+            "feature": "The channel feeds the collector.",
             "judgment": "disclosed",
             "disclosure_type": "explicit",
-            "reason": "导流槽通至集水盒。",
+            "reason": "The channel drains into the collector.",
             "evidence": [
               {
-                "location": "示例说明书",
-                "quote": "导流槽通至集水盒。",
+                "location": "Description [0001]",
+                "quote": "The channel drains into the collector.",
                 "position": {
                   "source_id": "paragraph1"
                 }

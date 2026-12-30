@@ -6,16 +6,16 @@ import { collectReportImages, originalPath, verifyOriginal } from './report-imag
 
 function decode(blob, asset) {
   if (typeof blob !== 'string' || !blob || blob.length % 4 || /[^A-Za-z0-9+/=]/.test(blob))
-    throw Error('原图 Base64 不完整 ' + asset.uri);
+    throw Error('Incomplete Base64 data for ' + asset.uri);
   const bytes = Buffer.from(blob, 'base64');
-  if (bytes.toString('base64') !== blob) throw Error('原图 Base64 解码失败 ' + asset.uri);
+  if (bytes.toString('base64') !== blob) throw Error('Could not decode Base64 data for ' + asset.uri);
   return verifyOriginal(bytes, asset);
 }
 
 export async function downloadReportImages(data, directory, readResource) {
   const { required } = await collectReportImages(data, directory);
   const failures = [];
-  if (typeof readResource !== 'function') throw Error('需要宿主提供完整原图读取函数');
+  if (typeof readResource !== 'function') throw Error('The host must provide a function to read complete original figures');
   for (const asset of required) {
     try {
       await downloadOriginal(asset, directory, readResource);
@@ -23,7 +23,7 @@ export async function downloadReportImages(data, directory, readResource) {
       failures.push(asset.uri + ' ' + error.message);
     }
   }
-  if (failures.length) throw Error('以下原图下载失败，已校验的文件可复用：\n' + failures.join('\n'));
+  if (failures.length) throw Error('Failed to download the following original figures. Reuse verified files.\n' + failures.join('\n'));
   return required.length;
 }
 
@@ -49,7 +49,7 @@ export async function downloadOriginal(asset, directory, readResource) {
   const response = await readResource(asset.uri);
   const reply = typeof response === 'string' ? JSON.parse(response) : response;
   const item = reply?.contents?.find((r) => r.uri === asset.uri && r.mimeType === asset.mime_type);
-  if (!item) throw Error('资源未返回匹配的原图');
+  if (!item) throw Error('The resource did not return the matching original figure');
   const bytes = decode(item.blob, asset);
   await mkdir(dirname(file), { recursive: true });
   const temporary = file + '.' + randomUUID() + '.tmp';

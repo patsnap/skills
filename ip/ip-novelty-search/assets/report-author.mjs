@@ -100,7 +100,7 @@ function disclosureExcerpt(language, evidence, passages) {
   const end = position.end ?? chars.length;
   if (!Number.isInteger(start) || !Number.isInteger(end) || start < 0 || end > chars.length ||
       start >= end || chars.slice(start, end).join('') !== quote)
-    throw new Error('方案引句与原文位置不符 ' + position.source_id);
+    throw new Error('Proposal quote differs from the source at ' + position.source_id);
   return {
     locator: locationLabel(label, language) || staticText('方案原段', language),
     before: chars.slice(0, start).join(''),
@@ -166,7 +166,10 @@ export function overview(data) {
     language,
     'overview',
     part(language, 'overview', {
-      counts: plan.solutions.length + staticText(' 个评价方案 · ', language) + rows.length + staticText(' 项技术关系', language),
+      counts: language === 'en-US'
+        ? plan.solutions.length + (plan.solutions.length === 1 ? ' scheme' : ' schemes') +
+          ' · ' + rows.length + (rows.length === 1 ? ' technical relationship' : ' technical relationships')
+        : plan.solutions.length + staticText(' 个评价方案 · ', language) + rows.length + staticText(' 项技术关系', language),
       solution_name: esc(plan.solutions.find((s) => isPrimary(data, s))?.name),
       title: esc(copy.title),
       technical_solution: paragraphs(copy.lead),
@@ -269,9 +272,9 @@ function comparisonCell(language, doc, i, print) {
     badge = disclosureBadge(f.fact, doc.publication, i + 1, readerLabels(language));
   const id = doc.anchor.slice('patent-'.length) + '-f' + (i + 1);
   const pics = cellFigures(language, f.refs).map(figureThumb).join('');
-  if (!f.summary?.trim()) throw new Error(doc.publication + ' F' + (i + 1) + ' 缺少格内短句');
+  if (!f.summary?.trim()) throw new Error(doc.publication + ' F' + (i + 1) + ' needs a cell summary');
   if (Array.from(f.summary.trim()).length > 100)
-    throw new Error(id + ' 矩阵短句超过 100 字，请把完整解释放在详情');
+    throw new Error(id + ' exceeds the 100-character cell limit. Move the full explanation to the details.');
   const status = esc(f.fact.judgment || 'material_gap');
   const binding = f.factHash ? ' data-fact-sha256="' + esc(f.factHash) + '"' : '';
   const missing = f.refs.filter((r) => r.missingReason);
@@ -405,7 +408,7 @@ export function comparison(data, template = reportTemplate(data.language)) {
           : '';
         const cells = docs.map(doc => {
           if (doc.features[i]?.fact.feature !== feature)
-            throw new Error(doc.publication + ' 特征顺序与定稿不一致');
+            throw new Error(doc.publication + ' has a different feature order from the final plan');
           return comparisonCell(language, doc, i, print);
         });
         const code = sourceLink({ label: 'F' + n, href: '#overview-feature-' + n });
@@ -531,7 +534,7 @@ function coverFacts(data) {
   const overall = [nv.risk, iv.risk].includes('high') ? 'high' :
     [nv.risk, iv.risk].includes('unknown') ? 'unknown' : iv.risk;
   const overallLabel = overall === 'unknown' ? labels.pending : labels[overall];
-  if (!overallLabel) throw new Error('缺少综合风险文案 ' + overall);
+  if (!overallLabel) throw new Error('Missing overall risk label for ' + overall);
   const fields = {
     报告标题: data.title,
     主结论样式: { low: 'positive', high: 'negative', attention: 'neutral', unknown: 'neutral' }[overall],
@@ -618,7 +621,7 @@ export function novelty({ language, solutions, documents }) {
         const rows = s.novelty.documents
           .map((row) => {
             const doc = documents.find((d) => d.publication === row.publication);
-            if (!doc) throw new Error('未知逐篇判定文献 ' + row.publication);
+            if (!doc) throw new Error('Unknown document in assessment ' + row.publication);
             return part(language, 'novelty-document', {
               status: esc(row.status),
               index: 'D' + (documents.indexOf(doc) + 1),
@@ -852,7 +855,7 @@ function checkFinding(solution, primary, documents, scheme) {
     if (!limited(finding.status)) continue;
     if (![finding.summary, finding.reason, finding.limitation, finding.impact].every(
       value => typeof value === 'string' && value.trim()))
-      throw new Error(name + '：阶段性判断或无法确认时须写明摘要、依据、缺口及影响');
+      throw new Error(name + ' — explain the finding, evidence, gaps and impact of a provisional or inconclusive assessment.');
   }
   // 只核对本方案的必要特征。某篇已有明确区别时，其余未决格不阻止排除该篇。
   for (const row of novelty.documents) {
@@ -861,30 +864,30 @@ function checkFinding(solution, primary, documents, scheme) {
     const facts = scheme.feature_numbers.map(n => doc.features[n - 1]?.fact.judgment);
     if (doc.limitedText && row.status === 'doc_not_defeating' && facts.includes('not_mentioned') &&
         !facts.includes('not_disclosed'))
-      throw Error(name + '：仅凭摘要或片段未提及不能认定整篇存在区别');
+      throw Error(name + ' — an omission in an abstract or excerpt alone cannot establish a difference from the full document.');
     if (facts.some(value => value == null) && !(row.status === 'doc_not_defeating' &&
         facts.some(value => ['not_disclosed', 'not_mentioned'].includes(value))))
-      throw new Error(name + '：文献仍有决定性未决项，须标为 doc_pending');
+      throw new Error(name + ' — mark the document doc_pending while decisive issues remain unresolved.');
   }
   if (limited(novelty.status)) {
     if (!limited(inventiveness.status))
-      throw new Error(name + '：新颖性尚有决定性缺口，创造性不能给出确定结论');
+      throw new Error(name + ' — leave inventive step open while a decisive novelty gap remains.');
     if (novelty.documents.some(row => ['doc_defeating', 'direct_substitution'].includes(row.status)))
-      throw new Error(name + '：已有完整反例，不能以未决项覆盖否定结论');
+      throw new Error(name + ' — retain the negative finding established by the complete counterexample despite other unresolved issues.');
     if (novelty.status === 'provisional_support' &&
         !novelty.documents.some(row => row.status === 'doc_not_defeating' && (Array.isArray(row.difference) ? row.difference : [row.difference])
           .some(text => typeof text === 'string' && text.trim())))
-      throw new Error(name + '：阶段性支持须有已核实的有效区别');
+      throw new Error(name + ' — provisional support requires a verified material difference.');
   }
   if (primary && (unfinished || pendingDocument || (unresolved && !limited(inventiveness.status)))) {
-    throw new Error(name + '：主评方案尚未定稿。按 CON-6 核对依据和未决项，补证结束后给出有边界的判断。');
+    throw new Error(name + ' — finalize the primary scheme. Check the evidence and unresolved issues under CON-6 and state a qualified finding after follow-up.');
   }
   if (primary && novelty.status === 'not_supported' && inventiveness.status !== 'not_supported')
-    throw new Error(name + '：新颖性不成立时，创造性也应为 not_supported');
+    throw new Error(name + ' — set inventive step to not_supported when novelty is not supported.');
   if (inventiveness.status !== 'risk_identified') return;
   if (novelty.status !== 'supported' || !inventiveness.summary?.trim() ||
       !inventiveness.routes?.some(route => hasCombinationBasis(route, documents)))
-    throw new Error(name + '：创造性风险须有已核实的新颖性判断、摘要、组合文献出处和组合理由');
+    throw new Error(name + ' — inventive-step risk needs a verified novelty finding, a summary, sources for the combination and a rationale.');
 }
 
 const analysisFields = new Set([
@@ -914,6 +917,30 @@ function displaySearch(search, language) {
   return localizedAnalysis({ ...search, records, supplement }, language);
 }
 
+// 只检查展示副本的特征和理由。原始证据、引句、标识和申请人仍按回执保留。
+function checkEnglishComparison(data) {
+  const gaps = [];
+  function check(value, field) {
+    if (typeof value !== 'string') return;
+    const prose = value.replace(/“[^”]*”|"[^"]*"|「[^」]*」|『[^』]*』/gu, '');
+    if (/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]{2,}/u.test(prose))
+      gaps.push(field);
+  }
+  data.plan.features.forEach((feature, i) => {
+    check(feature, 'plan.feature_texts F' + (i + 1));
+    check(data.plan.feature_labels?.[i], 'plan.feature_labels F' + (i + 1));
+  });
+  for (const doc of data.documents) {
+    doc.features.forEach(({ fact, review, summary }, i) => {
+      const cell = doc.publication + ' F' + (i + 1);
+      check(summary, cell + ' notes.text');
+      check(fact.reason, cell + ' reasonTranslations.reason');
+      check(review?.reason, cell + ' reasonTranslations.reviewReason');
+    });
+  }
+  if (gaps.length) throw Error('Provide English display text for: ' + gaps.join(', '));
+}
+
 /** 从同一份已保存的记录生成两种格式共用的展示数据。 */
 export function prepareDisplay(input) {
   verifyReport(input);
@@ -921,9 +948,9 @@ export function prepareDisplay(input) {
   if (input.materials) {
     data.documents = input.materials.map((source, i) => {
       const copy = input.documentAnalysis[source.publication_number];
-      if (!copy) throw new Error('缺少逐篇写作输入 ' + source.publication_number);
+      if (!copy) throw new Error('Missing report input for document ' + source.publication_number);
       if ((input.ccByPublication && !copy.summaryByFeature) || (copy.summaries && copy.summaryByFeature))
-        throw new Error(source.publication_number + ' 新底稿仅接受按特征绑定的摘要');
+        throw new Error(source.publication_number + ' requires feature-specific summaries in new drafts');
       return { ...indexedDocument(data.plan, source, copy.summaryByFeature ?? copy.summaries, i + 1, data.language, data.printedFigures, copy.reasonTranslations), relevance: evidenceProse(copy.relevance, data.language) };
     });
   } else if (input.documents) {
@@ -960,22 +987,23 @@ export function prepareDisplay(input) {
     data.solutions.length !== data.plan.solutions.length ||
     !Array.isArray(data.documents)
   ) {
-    throw new Error('缺少方案或对照文献');
+    throw new Error('Missing scheme or comparison documents');
   }
+  if (data.language === 'en-US') checkEnglishComparison(data);
   if (!data.documents.length && (!data.search?.records?.length ||
       data.solutions.some(s => s.novelty.status !== 'inconclusive' || s.inventiveness.status !== 'inconclusive' ||
         s.inventiveness.routes?.length)))
-    throw new Error('无对照文献时须保留检索记录，两项均标为无法确认');
-  if (data.plan.solutions.filter((s) => isPrimary(data, s)).length !== 1) throw new Error('需要一个主评方案');
+    throw new Error('With no comparison documents, retain the search history and mark both findings as inconclusive.');
+  if (data.plan.solutions.filter((s) => isPrimary(data, s)).length !== 1) throw new Error('Specify one primary scheme');
   if (data.solutions.some((solution, i) => solution.name !== data.plan.solutions[i].name))
-    throw new Error('评价方案顺序或名称与定稿不一致');
+    throw new Error('Scheme order or name differs from the final plan');
   if (new Set(data.documents.map((d) => d.publication)).size !== data.documents.length)
-    throw new Error('重复文献');
+    throw new Error('Duplicate document');
   for (const scheme of data.plan.solutions) {
     if (
       !scheme.feature_numbers.every((n) => Number.isInteger(n) && n >= 1 && n <= data.plan.features.length)
     ) {
-      throw new Error('方案引用了不存在的特征 ' + scheme.name);
+      throw new Error('Unknown feature in scheme ' + scheme.name);
     }
   }
   // 仅在写作字段中解释定位词，保留原始正文、引文和标识。
@@ -995,7 +1023,7 @@ export function prepareDisplay(input) {
       const features = data.documents.find(d => d.publication === row.publication)?.features;
       if (features?.length === 2 && [row.known, row.difference].every((text, n) =>
           typeof text === 'string' && text.trim() === features[n].summary.trim()))
-        throw new Error(row.publication + ' 请逐特征概括，不能套用逐篇已公开内容和区别');
+        throw new Error(row.publication + ' needs a separate summary for each feature. Use the document-level findings only for the overall assessment.');
     }
     const decisions = solution.novelty.documents.map((row) => row.publication);
     if (
@@ -1003,11 +1031,11 @@ export function prepareDisplay(input) {
       new Set(decisions).size !== decisions.length ||
       decisions.some((pn) => !allPublications.has(pn))
     )
-      throw new Error('逐篇判断与正式文献不匹配 ' + solution.name);
+      throw new Error('Document assessment does not match the selected publication for ' + solution.name);
   }
   for (const [i, doc] of data.documents.entries()) {
     if (doc.anchor !== 'patent-comparison-d' + (i + 1) || doc.features.length !== data.plan.features.length)
-      throw new Error('文献编号或统一特征数量不匹配 ' + doc.publication);
+      throw new Error('Document identifier or feature count mismatch for ' + doc.publication);
   }
   data.search = displaySearch(data.search, data.language);
   data.overview = localizedAnalysis(data.overview, data.language);
@@ -1035,10 +1063,10 @@ function renderHtml(data, title = data.title) {
   for (const [digest, url] of Object.entries(images)) {
     const match = /^data:image\/(?:png|jpeg|webp|gif);base64,([A-Za-z0-9+/=\s]+)$/.exec(url);
     if (!match || createHash('sha256').update(Buffer.from(match[1], 'base64')).digest('hex') !== digest)
-      throw new Error('原图内容与哈希不符 ' + digest);
+      throw new Error('Original figure differs from its hash ' + digest);
   }
   for (const img of body.matchAll(/data-report-image="([^"]+)"/g)) {
-    if (!Object.hasOwn(images, img[1])) throw new Error('缺少引用原图 ' + img[1]);
+    if (!Object.hasOwn(images, img[1])) throw new Error('Missing cited original figure ' + img[1]);
   }
   const html = template
     .replace(typeof data.language === 'object' ? '<title>〔报告标题〕</title>' : staticText('<title>〔报告标题〕</title>', data.language), () => '<title>' + esc(title) + '</title>')
@@ -1056,7 +1084,7 @@ function renderHtml(data, title = data.title) {
   if (!script || !style || !html.includes(body) || !html.includes('id="report-image-assets">') ||
       !html.includes("script-src 'sha256-" + createHash('sha256').update(script).digest('base64') + "'") ||
       !html.includes('name="novelty-style-sha256" content="' + createHash('sha256').update(style).digest('hex') + '"'))
-    throw new Error('报告模板正文、内联样式或阅读器脚本不完整，请恢复同版 Skill 后重试');
+    throw new Error('Incomplete report template, inline styles or reader script. Restore this Skill version and retry.');
   return html;
 }
 
@@ -1067,12 +1095,12 @@ function publishEdition(input, file, output, html) {
     encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'],
   });
   if (result.error?.code === 'ENOENT' && html !== undefined) {
-    if (readFileSync(file, 'utf8') !== html) throw new Error('HTML 写入内容与定稿不一致');
-    console.error('缺少 python3，HTML 已核对模板和写入内容，未运行独立结构检查');
+    if (readFileSync(file, 'utf8') !== html) throw new Error('Saved HTML differs from the final version');
+    console.error('python3 is unavailable. HTML content and template were checked. The independent structure check was skipped.');
   } else if (result.error || result.status !== 0) {
     // 仅透传检查器的结构问题，不回显底稿、路径或 Python 异常。
     const issues = result.stderr?.split('\n').filter(line => /^\.(?:html|docx) /.test(line));
-    throw new Error(issues?.join('\n') || '无法完成报告结构检查，请核对同版 Skill 和运行环境');
+    throw new Error(issues?.join('\n') || 'Report structure check failed. Verify the Skill version and runtime.');
   }
   renameSync(file, output);
   console.log(output);
@@ -1086,9 +1114,9 @@ if (process.argv[1] && existsSync(process.argv[1]) && pathToFileURL(realpathSync
   }
   const mode = args.at(-1)?.startsWith('--') ? args.pop() : '--both';
   if (!input || !output || args.length > 1 || !['--both', '--html-only', '--word-only'].includes(mode))
-    throw new Error('用法：node report-author.mjs report-data.json report.html [report-locale.json] [--html-only|--word-only]');
+    throw new Error('Usage: node report-author.mjs report-data.json report.html [report-locale.json] [--html-only|--word-only]');
   if (!/\.html?$/i.test(output) || [input, ...args].some(f => resolve(f) === resolve(output)))
-    throw new Error('请提供独立的 HTML 输出路径');
+    throw new Error('Provide a separate HTML output path');
   const inputData = JSON.parse(readFileSync(input, 'utf8'));
   if (args.length) inputData.locale = JSON.parse(readFileSync(args[0], 'utf8'));
   const data = prepareDisplay(await prepareReportImages(inputData, dirname(resolve(input))));
@@ -1109,7 +1137,7 @@ if (process.argv[1] && existsSync(process.argv[1]) && pathToFileURL(realpathSync
       let path = join(directory, names.word);
       for (let n = 2; existsSync(path); n++)
         path = join(directory, names.word.slice(0, -5) + ' (' + n + ').docx');
-      if ([input, ...args].some(f => resolve(f) === resolve(path))) throw Error('输入和输出路径相同');
+      if ([input, ...args].some(f => resolve(f) === resolve(path))) throw Error('Input and output paths must differ');
       writeWord(file, data, {
         cover: coverFacts(data), sections, decision, scopedDecisions, disclosureExcerpt, limited,
         reviewLabel, completedReviews, readerLabels, featureTitle, cellFigures,

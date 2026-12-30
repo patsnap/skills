@@ -3,13 +3,13 @@ import { readFile } from 'node:fs/promises';
 import { collectReportImages } from './report-images.mjs';
 
 const [server] = process.argv.slice(2);
-if (!server?.trim()) throw Error('请指定本任务中返回专利材料的 MCP 服务名');
+if (!server?.trim()) throw Error('Specify the MCP server that returned the patent materials for this task');
 const data = JSON.parse(await readFile('report-data.json', 'utf8'));
-if (!data.ccReceipts?.length) throw Error('请在任务根目录的 report-data.json 中指定定稿 CC 回执');
+if (!data.ccReceipts?.length) throw Error('Specify the final CC receipt in report-data.json in the task root');
 const { required } = await collectReportImages(data, process.cwd());
 const requests = required.map((asset) => {
   if (!Number.isSafeInteger(asset.size_bytes) || asset.size_bytes <= 0)
-    throw Error('请从取图回执补齐原图字节数：' + asset.uri);
+    throw Error('Supply the byte count from the original figure receipt for  ' + asset.uri);
   return {
     server,
     uri: asset.uri,

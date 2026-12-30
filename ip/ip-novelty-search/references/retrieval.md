@@ -1,65 +1,60 @@
-# Shared search strategy
+# Search strategy
 
-Use this strategy with the Boolean rules in [SKILL.md](../SKILL.md) for both full investigations and ranking evaluations. The profile controls tools, citation triggers, recording and delivery.
+Both workflows follow the [Boolean rules](../SKILL.md#boolean-queries-in-patsnap). Use the active workflow for tools, citation triggers, records and delivery.
 
-### Define the subject and scope
+### Target and scope
 
-Identify the principal design, alternatives and incremental improvements from the entire proposal and features grounded in original text. For a specified independent claim, use that claim and applicable definitions in the requested edition. Verify assertions about prior art.
+Identify the primary scheme, alternatives and additions from the complete proposal and sourced features. For an independent claim use its text and applicable definitions in the specified edition. Verify assertions about prior art.
 
-- Search the relationships that must hold together as one target. Include enough structure, position, connection, quantity, interaction, triggering conditions or process order to identify it.
-- Search alternatives, subassemblies or methods separately when independently useful. Try different phrases or semantic retrieval for easily missed relationships that could change the leaders. Verify and rank partial matches against the whole target.
+Search the essential relationships together, choosing distinctive structure, position, connection, quantity, interaction, operating conditions or sequence. Search independently useful variants, subassemblies and methods separately. Use alternative terms or semantic search for decisive relationships the combined search could miss. Assess partial hits against the entire target.
 
-For each route, state the relationship to verify in `purpose` in the working language.
+Write the relationship to verify in each route's `purpose` in the working language.
 
-- Retain applicable hard constraints across sources and verify before inclusion. Applicant and IPC restrictions apply only to patents by default. Convert the upper date bound per profile while preserving the original boundary.
-- Check bibliographic records for the requested original or current applicant. Include only verified entities and in-scope members.
-- Keep classification hierarchy. Join alternatives with `OR` and jointly required classes with `AND`.
-- Use preferences to select routes, follow up or adjust priority. Retain one route without the preference.
+- Preserve hard limits on every applicable route. Apply patent applicant and IPC filters to patents unless specified otherwise. Keep the original date boundary and convert the cutoff under the active workflow.
+- Verify original or current applicants as requested against bibliographic records. Include only confirmed entities and eligible group members. Preserve classification depth. Combine acceptable alternatives with `OR` and simultaneous requirements with `AND`.
+- Use preferences to prioritize routes and follow-ups while keeping one route free of those preferences.
+- When the tool cannot enforce a hard filter, treat returns as leads until verified. Check dates and original sources for papers and web pages. For patents check exact-edition metadata or a Boolean search with the original constraints. Use the Boolean receipt where the workflow requires it.
 
-If a tool cannot enforce a hard constraint, keep provisional leads. Verify original sources and dates for papers and web pages. For patents, verify bibliographic records by exact publication number or use a Boolean query with the original constraints. Where the profile requires Boolean verification, rely on that receipt.
+### Search routes
 
-### Organize retrieval
+Prefer PatSnap and honor requested methods or expressions. Read known editions, citations and families by full publication number. Use Boolean search for exact numbers, applicants, classifications, fields or terms. For similar relationships prefer semantic search describing objects, actions and connections. Verify hard field constraints with Boolean search. Interleave retrieval and reading when new terms, variants or evidence could change selection.
 
-Prefer PatSnap. Respect requested methods, fixed queries and date limits. Retrieve specified editions, citations and families by full publication number. Use Boolean syntax and Analytics field tables for exact numbers, applicants, classifications, fields or terms. For similar technical relationships, describe objects, actions and interactions in a semantic query. Verify mandatory field constraints separately with Boolean retrieval.
+**Boolean vocabulary.** In each round, including citation follow-ups, choose terms from original regional wording, field translation coverage and actual hits. Use one language when sufficient. Combine multilingual equivalents in the same concept group.
 
-Interleave reading and searching. Follow up when new terminology, alternatives or gaps could affect selection. Reuse verified evidence.
+**Semantic input.** These rules apply to `text` only. Keep the proposal and evidence intact.
 
-Choose Boolean terms from target languages, translated field coverage and actual hits, including after citation tracing. Combine equivalents with `OR` inside the same group, preserving relationships across groups.
+1. Submit simplified or traditional Chinese, English or Japanese directly. Chinese and Japanese descriptions may contain foreign model numbers or abbreviations.
+2. For other or mixed languages choose one supported language based on target documents and terminology, defaulting to English. Translate the entire description. Check actors, connection order, negation, ranges, units and models. Submit only that translation.
+3. On `SEMANTIC_TEXT_LANGUAGE_UNSUPPORTED` retry with a corrected complete single-language description and the same filters, limit, working language and purpose.
 
-For semantic `text` only, preserve the original proposal and evidence separately.
+**Public web follow-up.** Perform the initial in-scope web search under the full workflow. For additional web searches require user scope, an enabled capability and a gap that can affect ranking or assessment after a targeted PatSnap search or same-edition read. Record the missing relationship, edition or location and its impact. Stop that route when resolved or confirmed unavailable.
 
-1. Submit Simplified or Traditional Chinese, English or Japanese directly. Foreign models or abbreviations alone do not require translating Chinese or Japanese.
-2. For other or mixed languages, select one supported language based on the target literature and terminology, defaulting to English. Translate the entire description, checking actors, connection order, negation, numeric ranges, units and model identifiers. Submit only the translation.
-3. On `SEMANTIC_TEXT_LANGUAGE_UNSUPPORTED`, retry with a complete corrected single-language description and keep filters, count, working language and purpose unchanged.
+### Reading evidence
 
-Run initial web retrieval per the full workflow. Use additional public web searches only when in scope and a specific gap could affect rankings or later judgments after targeted PatSnap retrieval or rereading the same edition failed to resolve it. Record the relationship, edition or passage and why it matters. End the route once the gap is resolved or confirmed unavailable.
+Use dates and evidence from the same exact edition. For strong patent candidates check the same critical relationships across claims, description, embodiments and relevant figures. Record support, verified differences and open points separately.
 
-### Verify candidate evidence
+Use abstracts and previews for triage. For papers and web pages identify the text examined and limit findings to explicit disclosure there. Report non-mention only within relevant original passages actually read. Missing search terms, short snippets and repeated hits alone cannot establish absence. Update findings when new text conflicts and retain the basis.
 
-1. Use dates and evidence from the same exact edition. For leading patents check claims, description, embodiments and relevant figures against the same key relationships. Separate support, verified differences and open questions.
-2. Use abstracts and previews for selection. For papers and pages, credit only explicit disclosures in reviewed text and state coverage. Report omissions only within relevant original passages actually read. Missing keywords, snippets and repeated hits cannot establish absence. Revise conflicting findings with supporting sources.
-3. If order depends on a missing link, read passages most likely to overturn the ranking first. Stop that check when direct evidence distinguishes candidates. After identifying a source family, continue checking strong alternatives and distinguish family evidence from independent sources.
+Where a missing relationship decides the order, read the passage most likely to reverse it first. Stop that check when direct evidence resolves it. After finding a source family, continue checking other strong candidates. Distinguish the roles of family members and independent documents.
 
 ### Boolean follow-up after citations
 
-1. Read relevant cited publications under the current profile, including claims, descriptions and figure legends. Record terminology, synonyms, translations, abbreviations, broader and narrower terms, publication numbers and source positions by relationship.
-2. Record IPC, CPC and provenance from retrieval receipts. Check titles, hierarchy and definitions. Note uncertainty about CPC-specific distinctions. Continue by keyword if reliable definitions are unavailable.
-3. Compare each group against previous Boolean queries. Supplement only where new terms could retrieve additional candidates. Otherwise record the check and end this step.
-4. Keep fields, relationships and constraints. Add synonyms using `OR` within the original group. State the added term or code, source and relationship in `purpose`.
-5. Preserve number scope in the query. Deduplicate after retrieval by `patent_id` or full publication number against every prior Boolean receipt. Reuse previous readings and rankings for exact duplicates. Treat other family editions separately. Record returned, excluded and new counts. Review, rank and present only new items against the complete proposal.
+1. Read claims, description and figure descriptions of relevant cited publications. Record terms, synonyms, translations, abbreviations, broader and narrower terms by relationship, full publication number and location.
+2. Record IPC and CPC codes from the reading receipt and their provenance. Check titles, hierarchy and definitions. Qualify unverified CPC refinements. Continue by keyword when reliable definitions are unavailable.
+3. Compare each group with prior Boolean queries. Check equivalents, broader terms for other implementations and common specific terms. Search only additions that could retrieve new candidates. Otherwise record the coverage check.
+4. Preserve fields, relationships and hard limits. Add terms with `OR` inside their concept group. In `purpose` name the addition, source publication and relationship to verify.
+5. Preserve the original number scope in the query. After retrieval deduplicate against all Boolean receipts using `patent_id` or full publication number. Reuse reads and ranking for repeats. Treat another edition in the same family as new. Record returned, excluded and new counts. Read, rank and present new documents against the whole proposal.
 
-When a verified definition expresses the target relationship, join it as an alternative within that concept group before combining required groups with `AND`. For example, `(TAC:(聚合物分散 AND 液晶) OR IPC:(G02F1/1334*))`. Use `*` for descendants and `CPC:(G02F1/13725)` for an exact class. A field-only classification guides follow-up while the relationship remains required. Apply user-mandated classification groups to all branches with `AND`. Terms and classes guide retrieval. Actual technical content in that edition determines disclosure.
+A verified class that expresses a relationship can join its terms with `OR` before combining required groups with `AND`, e.g. `(TAC:(polymer AND "liquid crystal") OR IPC:(G02F1/1334*))`. Use `*` for descendants or an exact code such as `CPC:(G02F1/13725)`. A field-only class guides follow-up while relationship terms remain required. Apply a mandatory classification group to every branch with `AND`. Determine disclosure from the edition's actual technical content.
 
-### Stop and rank
+### Ranking and stopping
 
-For full investigations, rank all in-scope patents, papers and web pages together. Verify each publication date and require a valid date for web pages. Deduplicate by exact patent edition, DOI and original URL. Keep the most complete original where papers and pages duplicate one another. Rank citation seeds on merit.
+Rank eligible patents, papers and web pages together in a full investigation. Check each publication date and require dated web pages. Deduplicate by exact edition, DOI and canonical URL, keeping the most complete original for the same paper and page. Rank seeds on evidence.
 
-Within the profile budget, follow concrete leads that might change the leaders or add an independent contribution, even after five readings or repeated results. Stop once required steps are complete and no such lead remains.
+Within the workflow budget pursue concrete leads that could change the leaders or add an independent contribution, even after five reads or a duplicate hit. Stop when required steps are complete and no such leads remain. Prioritize direct, well-supported coverage of decisive relationships. Consider strong counterexamples, important subcombinations, independent methods and combination teachings. For each useful candidate give decisive coverage, key differences, original locations, depth of verification and comparison scope.
 
-Select as many valuable candidates as evidence supports. Prioritize direct, well-supported coverage of decisive relationships. Include strong counterexamples, important subcombinations, independent methods and combination teachings. Explain coverage, differences, locations, verification depth and actual comparison scope for each.
+### Progress updates
 
-### Communicate progress
+Follow the current workflow. Usually use two to four sentences about one question in language familiar to IP practitioners. Before findings, state the relationship and its significance. Then lead with the key document, coverage, differences, impact and next check. Specify which features need to coexist and interact in the same embodiment.
 
-Use the active profile and plain IP terminology. Usually cover one issue in two to four sentences. Before findings, identify the relationship and its significance. Then name key publications, explain coverage and differences, their effects and the next check. State which features must occur together in one design within one document and whether their interaction matches.
-
-Group successive queries for the same goal. Before changing targets, following citations or reading the source, explain findings and why another check matters. Call close candidates “closely related prior art documents.” Distinguish abstract leads, verified text or figures, engineering inference and open questions. Qualify abstract-only and partial matches. Report failures promptly. Only a successful receipt confirms zero hits.
+Group consecutive queries with one objective. Explain findings and the reason before switching objectives, tracing citations or reading originals. Describe close prior-art documents and distinguish abstract leads, verified text or figures, engineering inferences and open issues. Qualify abstract-only statements. Report failures promptly. Only a successful receipt can establish zero hits.

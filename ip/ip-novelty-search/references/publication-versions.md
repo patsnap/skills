@@ -1,43 +1,43 @@
-# 完整查新的版本核验
+# Verify publication versions in a full search
 
-选引证起点、合并同族、确定前五篇和逐篇比对前，核验各路命中及用户提供的版本。重试、续跑和交付前复核。原始命中、数量、分页、公告日期和回执原样保留。
+Check all routes and supplied documents before choosing citation seeds, grouping families, selecting the top five or comparing. Recheck on retry, resume and delivery. Preserve hits, counts, pagination, notice dates and receipts.
 
-## 按公布局和种类确定用途
+## Decide by office and kind
 
-结合智慧芽记录、年代和公报名称判断。下表左列只供追查，技术证据和比对名额留给核实的公开文本。完整公开号取自实际回执。
+Check PatSnap records, era and gazette title. The left column supplies leads only. Reserve evidence and comparison slots for verified publications. Use full numbers from receipts.
 
-| 线索 | 同申请追查方向 |
+| Lead | Follow within the same application |
 |---|---|
-| GB D0 / DK D0 / NO D0 | GB A、B / DK A、B 类 / NO A、B、C 类 |
-| SE D0 | 可查阅的申请文本或 C2，核实开放日 |
-| FI A0 / FI U0 | A、A7、B / U1 |
-| HU D0 / HU V0 | A1、B / U |
-| IT A0 / IT V0 | A1、B / U1、U3 |
-| EP A3、A4 | 申请文本和引证 |
-| EP C0 / DE D1、D2、A5 | 实际公开文本 |
+| GB D0 / DK D0 / NO D0 | GB A,B / DK A,B series / NO A,B,C series |
+| SE D0 | Accessible application or C2 with verified opening date |
+| FI A0 / FI U0 | A,A7,B / U1 |
+| HU D0 / HU V0 | A1,B / U |
+| IT A0 / IT V0 | A1,B / U1,U3 |
+| EP A3,A4 | Application and citations |
+| EP C0 / DE D1,D2,A5 | Actual publication |
 
-- **逐件取证**。AP A0、D0 核对库内号码，IL A0、D0 查开放记录，BR D0、ES A0 查历史公报，AU A0、P0 查申请关系。仅纳入有公开记录的版本。
-- **按实际披露核读**。SE L 限摘要。BE、RO、SE 的 A0、MD A0、U0 和 FR A3 可核查技术内容。缺机器文本时查同版扫描件、PDF 或案卷，记录实际开放日和位置。
+- Verify AP A0,D0 numbering, IL A0,D0 access records, BR D0 and ES A0 gazettes, AU A0,P0 application links individually. Exclude unpublished placeholders.
+- Limit SE L to its abstract. Check BE/RO/SE A0, MD A0,U0 and FR A3 for technical disclosure. For missing machine text check the same edition's scan, PDF or file, access date and locator.
 
-## 查同申请并选版
+## Select a version
 
-1. 有 `version_selection` 时按 `candidate_ids` 从 `patents` 和 `supplements` 取候选。补查版单列，检索得分留空。`unresolved_notices` 留待补核。
-2. 用户直接提供公告号或 ID 时，用 `get_patent_details` 取该记录。查同申请版本时，按检索或取文回执的 `version_checks` 核对公布局和申请号。仅有同族关系或单版记录时，列出已核实的版本和日期，说明其他版本尚未核实。按各版自身的公开日筛选，上表左栏的版本只作线索，其余按上节逐件核实。归属或日期不明、缺少合格正式版时记录缺口。其他申请和 WO 独立评价。
-3. 在 `task.json` 填写下节记录，逐版核对公布局、公开日和用户硬限定。用该版 ID 调 `get_patent_details`，定位摘要、说明书、权项和附图。相同关系均充分公开时选较早版，仅 B 版证实时用 B 版公开日。日期缺失、冲突、缺材料、服务失败分项记录并补查。零命中以成功回执为准，否定新颖性须有充分公开证据。
+1. When present, resolve `version_selection.candidate_ids` against `patents` and `supplements`. Keep supplements separate and unscored. Follow up `unresolved_notices`.
+2. For a notice number or ID from the user, read that record with `get_patent_details`. Match the office and application number in `version_checks` on search or detail receipts. With only a family link or a single record, list the verified editions and dates and state that other editions remain unverified. Apply the cutoff to each version’s own date. Use left-column editions as leads only. Verify other editions individually and record gaps in identity, dates or eligible versions. Evaluate other applications and WO independently.
+3. Record scope below and reapply all limits. Call `get_patent_details` by that version's ID. Locate the abstract, description, claims and figures. Prefer earlier equally supported disclosure. Use B's date for B-only evidence. Log and recheck missing or conflicting dates, missing material and service errors separately. Zero hits require a successful receipt. A negative novelty finding requires sufficient disclosure.
 
-## 选版记录与复核
+## Record and verify in task.json
 
-- `publicationScope` 如 `{"offices":["GB"],"cutoff_date":"2023-08-16","inclusive":false}`。保留用户原始日期，严格早于填 `false`，含当天填 `true`，报告与此一致。
-- 检索参数 `filter.publication_date` 用 `YYYY-MM-DD`，工具包含当天。要求严格早于某日时，检索上限取前一日。不限日期时省略两处日期及包含标记。
-- 历史记录在 `publicationScope.evidence` 按规范公开号写入 `published`。未公布填 false，已公布填 true，附同版公开日 `date` 和依据位置 `locator`。
-- 有申请人、IPC 等硬限定时，用拟选公开号与原条件做布尔补查，回执路径列入 `scopeReceipts` 数组。核对同号同 ID 命中、正文和分类，缺项补查。
-- 将原始回执列入 `searches` 和 `details`，含直接取公告的回执。选引证起点和前五篇前，有 Node 时运行 `node "$skill_dir/assets/publication-policy.mjs" task.json` 查看逐版 `reason`。通过范围检查后核读正文。
-- `publications` 按[任务清单](prepare-report.md#任务清单)混排全部定稿文献，专利填选定正式版的完整公开号，论文填 `paper:<paper_id>`，网页填 `website:<website_id>`。出稿和保存时脚本自动关联核验记录与同版取文回执。
+- `publicationScope` example `{"offices":["GB"],"cutoff_date":"2023-08-16","inclusive":false}`. Omit unrestricted filters. Keep the requested date. Set `inclusive` to `false` for strictly before or `true` to include that date. Match the report boundary.
+- Search filters use an inclusive `filter.publication_date` in YYYY-MM-DD. For strictly before, send the preceding day as the filter. With no limit omit both dates and the inclusion flag.
+- Key historical `publicationScope.evidence` by normalized number. Set `published` to false for unpublished records or true with matching public `date` and `locator`.
+- For applicant, IPC or similar limits, run Boolean searches combining exact numbers and original filters. List receipt paths in `scopeReceipts`. Match both number and ID, verify text and classification and fill gaps.
+- List raw search and detail receipts in `searches` and `details`, including direct notice reads. With Node run `node "$skill_dir/assets/publication-policy.mjs" task.json` before seeding and top-five selection. Review each `reason`, then read eligible versions.
+- List all final documents together in rank order in [publications](prepare-report.md#task-manifest). Use the exact full publication number for patents, `paper:<paper_id>` for papers and `website:<website_id>` for web pages. Report and workspace checks automatically match them to the verified versions and the corresponding detail receipts.
 
-## 引证与换版
+## Citations and replacements
 
-`CITEORCITEDBY` 合并两个方向。逐篇依据明确标出引用方和被引用方的记录说明谁引用谁。仅有合并命中或公开日期时，标注“引证方向未核实”。
+`CITEORCITEDBY` combines both directions. State who cites whom only for a record that identifies both the citing and cited publication. With only a combined hit or publication dates, mark the direction as unverified.
 
-完整查新显式列出合格起点并设 `include_source_family=false`。逐页核对请求、`source_family.publication_numbers` 和实际执行的 `CITEORCITEDBY`，含零命中页。起点增漏或失格时归档旧回执，重查并替换 `searches` 失效项。
+For a full search list eligible seeds explicitly with `include_source_family=false`. Match the request, `source_family.publication_numbers` and executed `CITEORCITEDBY` on every page including empty ones. For invalid or mismatched seeds archive the receipt, rerun and replace the affected entry in `searches`.
 
-按正式版 ID 去重、重排、补位，数量不足据实交付。正式 CC 后换版按 HST-1、5 处理，仅更新受影响的比较和判断，额度不足时记录缺口。`searches` 保留原始命中，`details` 仅列专利取文回执，`publications` 仅列定稿对比版本。对话、建议、HTML、Word 的引文、图号、`detail_url` 和工作空间 ID 均与同版回执一致。工作空间另保留其他合格命中。
+Deduplicate by selected ID, rerank, refill and deliver fewer if needed. After formal CC apply HST-1 and HST-5 to affected comparisons and findings. Record gaps when the budget is exhausted. Keep raw hits in `searches`, patent reading receipts only in `details` and final comparisons only in `publications`. Match chat, advice, HTML, Word, quotes, figures, `detail_url` and workspace IDs to the selected receipts. Keep other eligible workspace hits.

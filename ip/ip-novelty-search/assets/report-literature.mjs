@@ -4,7 +4,7 @@ import { staticText } from './report-language.mjs';
 
 export function literatureKey(source) {
   const id = source.type === 'paper' ? source.paper_id : source.type === 'website' ? source.website_id : null;
-  if (typeof id !== 'string' || !id.trim()) throw Error('非专利文献缺少来源标识');
+  if (typeof id !== 'string' || !id.trim()) throw Error('Non-patent document needs a source identifier');
   return source.type + ':' + id;
 }
 
@@ -41,12 +41,12 @@ export function literatureMaterial(doc) {
   const text = material?.patent_text;
   if (!text?.trim() || hash(text) !== source.text_sha256 ||
       (material.patent_text_sha256 && material.patent_text_sha256 !== source.text_sha256))
-    throw Error('非专利原文与比对指纹不符 ' + publication);
+    throw Error('Non-patent source differs from the comparison fingerprint for ' + publication);
   const { type, paper_id, website_id, text_sha256, material_type, title, publication_date, doi } = source;
   const url = type === 'website' ? source.url : source.detail_url ||
     (doi ? 'https://doi.org/' + doi.replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, '') : null);
   if (url && (!/^https?:\/\/[^\s\\]+$/iu.test(url) || new URL(url).username || new URL(url).password))
-    throw Error('文献来源链接无效');
+    throw Error('Invalid document source link');
   const version = hash(JSON.stringify([type, type === 'paper' ? paper_id : website_id, text_sha256, material_type]));
   const source_index = {};
   let n = 0;
@@ -58,7 +58,7 @@ export function literatureMaterial(doc) {
     for (const ev of cell.evidence) {
       const p = source_index[ev.position?.source_id];
       if (!p || ev.text_offset !== p.start + (ev.position.start ?? 0))
-        throw Error('非专利引文与原文位置不符 ' + publication);
+        throw Error('Non-patent quote differs from its source location for ' + publication);
     }
   }
   return { publication_number: publication, literature: source, title, publication_date,
@@ -72,7 +72,7 @@ export function literatureDisplay(source, language, index) {
   const kind = t(m.type === 'paper' ? '论文' : '网页');
   const publisher = m.type === 'paper' ? m.journal : new URL(m.url).hostname;
   const scope = { abstract: '摘要', excerpt: '检索片段', extracted_text: '提取正文', full_text: '全文' }[m.material_type];
-  if (!scope) throw Error('文献核读范围无效');
+  if (!scope) throw Error('Invalid document reading scope');
   const coverage = [t(scope), m.truncated && t('已截断')].filter(Boolean).join(' · ');
   return {
     publication: 'D' + index + ' · ' + kind,

@@ -1,36 +1,28 @@
-# Ranking evaluation protocol
+# Ranking evaluation
 
-The host sets `execution_profile=ranking_evaluation`. Complete the ranking in one run using the injected `SKILL.md`, `references/retrieval.md`, Boolean guidance and the field and syntax tables.
+For `execution_profile=ranking_evaluation` use the injected entry, [search strategy](retrieval.md#search-strategy), this protocol and the Boolean guide, field and syntax tables. Complete one ranking.
 
-## Read the request
+### Input
 
-Preserve the disclosure, `deadline_at`, `prior_art_cutoff_at`, `filters`, `collapse` and `benchmark` supplied by the host. The cutoff includes the specified day. Use it directly. The interface checks required parameters.
+Keep the host disclosure, `deadline_at`, inclusive `prior_art_cutoff_at`, `filters`, `collapse` and `benchmark` unchanged. The API validates required fields. Use `input.language` for `purpose`, visible progress, `results[].reason` and `final_summary` even for empty results. CN selects Chinese and EN English. Preserve field names, patent identifiers and quotations.
 
-Write `purpose`, public updates, `results[].reason` and `final_summary` in `input.language` even for an empty result. Use Chinese for CN and English for EN. Preserve field names, patent identifiers and verbatim quotes.
+### Target
 
-## Define the subject
+Before searching call `extract_technical_features` on the host-bound disclosure. Identify the primary scheme and relationships from the original and sourced features. On ambiguity or clarification use supported relationships and state limitations. On extraction failure use the original and report the failure. If the key scheme remains unidentifiable, submit an empty list with the input gap and actual cause.
 
-Before searching, call `extract_technical_features` on the original task disclosure. Use the source text and supported features to establish the principal design and the relationships each route needs to verify.
+### Retrieval and verification
 
-- If some points are ambiguous or require clarification, continue with supported relationships and report limitations in the summary.
-- If extraction fails, use the original disclosure and report the failure in the summary.
-- If the essential design remains unclear, submit an empty list immediately with the input gaps and actual reason.
+Follow the shared strategy, tracing citations as needed. State the objective, findings, evidence and next step. The host logs public summaries, calls, arguments, returns, timings and failures.
 
-## Search and verify
+- Search with `patent_search`, `patent_semantic_search` and `patent_references`. Check frozen IPC definitions with `ipc_lookup`.
+- Read text and drawing directories with `patent_details` and `patent_read_publications`. Verify exact publication numbers from enabled web tools with `patent_read_publications` and obtain the actual `patent_id`.
+- For material figures, tables or formulas request the publication's original `image_ids` or official physical PDF pages via `pdf_pages` in its `patent_read_publications` request. Read linked originals before citation. Record gaps in the reason or summary.
 
-Use the shared rules to select routes, verify sources and decide when to stop. Follow citations as needed. Explain the target, findings, evidence and next steps publicly. The host records public summaries, calls, arguments, results, duration and failures.
+### Submission
 
-- Search with `patent_search`, `patent_semantic_search` and `patent_references`. Verify classifications against frozen definitions using `ipc_lookup`.
-- Use `patent_details` and `patent_read_publications` for text and drawing indexes. For exact publication numbers found on the web through the host, first verify via `patent_read_publications` and obtain the actual `patent_id`.
-- When figures, tables or formulas might affect ranking, retrieve original images for one publication via `image_ids`, or specify physical official PDF pages in the corresponding `pdf_pages` request to `patent_read_publications`. Read linked resources before citing them. Flag remaining gaps in the rationale or summary.
+Select representatives under `collapse` from actual returns with verified dates and filters. Submit once using the host `outputSchema`.
 
-## Submit and stop
+- Order `results` by priority. Use the actual returned `patent_id` and state decisive coverage, differences and verified same-edition locations in `reason`.
+- Give scope, main findings and evidence limits in `final_summary`. Distinguish no candidates, inadequate input, tool failure and insufficient evidence for empty results.
 
-Select representatives according to `collapse` from actual results of this run with verified publication dates and matching filters. Use evidence from the selected edition. Include only as many as qualify.
-
-Submit both fields once under the host's `outputSchema`.
-
-- Order `results` by final priority. Use the actual `patent_id` returned in this run. Summarize decisive coverage, differences and verified source locations in `reason`.
-- In `final_summary`, explain scope, findings and limitations. Distinguish no candidates, insufficient input, tool failure and insufficient evidence when empty.
-
-Stop after submission. On successful validation the host projects the submission into API fields `final_results`, `full_result` and `execution_trace`. Validation failure ends the task with the corresponding error.
+Stop at submission. The host validates and projects the result to `final_results`, `full_result` and `execution_trace` or returns the validation error.

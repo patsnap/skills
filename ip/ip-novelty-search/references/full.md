@@ -1,79 +1,45 @@
-# 完整查新
+# Full prior-art search
 
-检索、逐篇事实对比（CC）、综合判断与报告共用一份技术关系清单。交付结论、依据、局限和下一步，内部字段与诊断留在工作记录。
+Use one ordered list of technical relationships from search through comparison (CC), findings and report. Preserve the supplied text, filenames, locators, quotations and publication numbers. Keep diagnostics in the task record.
 
-**输入称呼。** 会话、计划和报告称“技术方案”或“技术方案描述”。实际收到的交底书可称“交底书”。保留原文、引文和文件名。
+Answer questions about concepts or existing findings directly. For individual operations follow the [requested scope](../SKILL.md#requested-scope) and stop after delivering the requested result. For multi-step work show the applicable milestones in a native plan or chat checklist. On first full delivery in CCH keep step 5 in progress through the findings and any applicable workspace card. Keep one active at most. Record progress and next steps at each transition. Explain scope or evidence changes, blockers and recovery attempts. Ask via native card when available, otherwise in chat. Resume under INT-8 and [RPT-33](report-writing.md).
 
-## 当前计划与续跑
+## Intake and tools
 
-仅解释概念或已有结论时直接回答。单项操作按[请求范围](../SKILL.md#requested-scope)执行。多步骤任务开工前用原生计划工具展示下列适用的里程碑，写明本案技术对象和可核验产出。缺工具时用会话清单。
+1. **Confirm scope.** Apply [intake](intake.md) INT-1 through INT-4, then the relevant scope sections. For a specified claim follow [claim preparation](mcp-tool-guide.md#selected-claim) before extraction.
 
-1. 理解技术方案并明确评价范围
-2. 检索、阅读并确定候选现有技术文献
-3. 完成逐篇技术特征公开对比
-4. 核对证据并形成综合判断
-5. 生成并核验查新报告
+Read [receipts](mcp-tool-guide.md#receipts) and [HST-2–4](host-protocol.md) before tool use, then read by operation. Use HST-5 for waits, recovery, reuse and supplied materials.
 
-各阶段可交叉。CCH 首次完整交付在第 5 步内核验报告、发送结论并按条件处理工作空间卡片，按 RPT-29 完成计划后立即交付文件。开始、完成或调整时更新完整清单及任务记录，写明进度和下一步，最多一步进行中。证据或范围变化时说明原因，受阻时说明已尝试的恢复和缺口。续跑按 [RPT-33](report-writing.md) 和 INT-8 恢复计划，只更新未完成或受影响的部分。追加格式按 RPT-29 复用定稿。
+- Record the [working and report languages](../SKILL.md) separately as `working_language` and `language` in `task.json`. Use the working language for every tool's `language` (BCP 47), workspace card and `purpose`. Omit the tag only if unknown for fallback to site then region.
+- For reading and comparison by identifier set `material_language` to the known report language, defaulting to tool `language`. Keep it on retry. Quote each section of that publication verbatim in the selected language. For missing translations use English then the original for descriptions, the original for other sections.
+- Extract features and check their sources as specified in the [entry point](../SKILL.md#requested-scope). Preserve the complete receipt. Reuse the original disclosure, images and unchanged ordered `features` for CC and review.
 
-## 输入与工具
+## Search and ranking
 
-- **范围**。按[输入与范围](intake.md) INT-1～4 确认方案和范围。涉及申请人、分类或日期时按 INT-5、14 核对。指定权项时，提取前按[指定权项](mcp-tool-guide.md#指定权项)锁定版本和编号。
-- **记录**。首次调用前读 [HST-2～4](host-protocol.md) 和[工具回执](mcp-tool-guide.md#公共约定)。其余工具说明按当前操作选读。等待、恢复、复用或自带材料时读 HST-5 对应小节，原图交接读 HST-8。
-- **语言**。按[入口](../SKILL.md)在 `task.json` 分记工作语言 `working_language` 与报告语言 `language`。所有工具和工作空间卡片的 `language` 用工作语言 BCP 47 标签，`purpose` 同语。仅未知时省略语言标签，由服务依次采用站点、部署地区语言。专利标题按工作语言、站点、地区、原文依次取用，固定文案用可用语言包。
-- **材料**。取文和按编号比对另传已确定的报告语言 `material_language`，缺省沿用工具 `language`，同组重试沿用原值。同版分章节优先取目标语，说明书缺译时依次取英文、原文，其他章节回退原文。引句逐字保留。
-- **提取**。按[入口](../SKILL.md#requested-scope)提取并核对特征。保存完整回执，CC 与复核原样复用交底、图片及有序 `features`。
+2. **Search and read.** Run independent first queries for in-scope sources in parallel. Apply the [shared strategy](retrieval.md#search-strategy). Only when patents are in scope, check patent editions and apply the [full-search citation step](citations.md) and its follow-ups. Before Boolean search read [query guidance](analytics-query-builder.md). Follow [search and reading inputs](mcp-tool-guide.md#search-and-reading). Use [electronics and semiconductor search](electronics-semiconductor.md) when explicitly requested. Complete this step after citations and follow-ups or a recorded exception, once the shortlist is stable.
 
-## 检索与排序
+Use [date filters](publication-versions.md#record-and-verify-in-taskjson) and [image inputs](mcp-tool-guide.md#images) as applicable. [Check versions](publication-versions.md) before seeding, grouping families, selecting the top five and comparing. Listed notices such as GB D0 are leads only. Recheck on resume and delivery.
 
-按 INT-4 确定来源，按[工具指南](mcp-tool-guide.md)并行执行范围内的首轮独立检索。仅在范围包含专利时执行专利选版、引证与引证后补查。
+In chat link the full publication number or title to that edition’s `detail_url`. Check this task’s search, reading and comparison receipts, then look up the exact publication. If unverified, use the plain number. Apply HST-2 to web sources.
 
-按[共享检索策略](retrieval.md)选路、核读、排序和汇报。
+## Comparison and assessment
 
-- 首次布尔检索前用宿主独立 Skill `analytics-query-builder` 查字段、语法和号码格式。缺少时用工具说明已确认的写法，其他写法先核实。
-- 本地评测后端具备 IPC 数据时，可在其目录运行 `python -m host_tools.ipc_definitions A21B3/04 --version 20260101 --length 3000` 核实分类。
-- 明确指定时选读[电子信息与半导体策略](electronics-semiconductor.md)。
+3. **Compare.** Follow [CMP-1 through CMP-4](comparison.md) for scope, selection and batching. Use [CC handoff](mcp-tool-guide.md#comparison). Check facts, original passages, figures and the combined arrangement under CMP-5 through CMP-7. For differing readings across documents or runs, check the original wording and each edition’s evidence. Record the impact. Clarify scope under INT-2 and verify decisive facts under CMP-7. Use CMP-8 and CMP-9 for display and interpretation.
+4. **Assess.** Read the full batch and CON sections. Apply [HST-1](host-protocol.md#hst-1-follow-up-budget) to follow-ups and [review inputs](mcp-tool-guide.md#review-inputs) when CMP-7 triggers. Finalize each scheme under HST-6 with separate novelty and inventive-step findings, evidence, limits and advice.
 
-**取材**。按[检索与取文](mcp-tool-guide.md#检索与取文)交接材料，涉及图片或 PDF 时读[取文与图片](mcp-tool-guide.md#取文与图片)。按[选版记录](publication-versions.md#选版记录与复核)填写 `filter.publication_date` 和原始边界。选引证起点、合并同族、确定前五篇及 CC 前按[公开版本核验](publication-versions.md)核对回执中的同申请版本。GB D0 等表列线索只供追查。续跑和交付前复核。
+## Delivery
 
-**引证与补查**。范围包含专利时，首轮专利布尔或语义检索后、第 2 步结束前至少执行一次引证检索，独立于 HST-1 补证额度。
+5. **Generate and verify the reports.** Choose guides by report language. Read RPT-1, 9, 25 and 29. For a supplied template use RPT-12 and 22.
 
-1. 按决定性关系覆盖选日期合格的前 5 篇专利，不足取全部，加上交底中列出公开号的背景文献。逐版核实所需同族起点。
-2. 每次调用 `get_patent_citations`，在 `publication_numbers` 显式列出合格的完整公开号，传 `include_source_family=false`。按[引证与换版](publication-versions.md#引证与换版)核对实际起点并处理偏差。
-3. 用 `get_patent_details` 读相关引证文献，执行共享策略的[引证后补查](retrieval.md#boolean-follow-up-after-citations)。仅在新证据影响取舍时调整排序。
+- English uses [report writing](report-writing.md), [display translations](report-localization.md#display-text-and-evidence) and [HTML checks](author-html.md).
+- For other languages follow [localized reporting](report-localization.md).
 
-成功返回零篇计为已执行。仅在以下任一情况可跳过引证，并在工作记录和附录 A 写明原因。
+Use the [shared workflow](prepare-report.md) for all languages, retries and single-format exports. Apply HST-8 to original figures. Verify each requested file and its links. For HTML check every chapter 05 evidence card. Apply RPT-29 to the first full delivery workspace preview. When HTML is requested and no browser is available, check structure, targets, evidence and original image bytes and state that visual verification was not performed. Deliver the [applicant roadmap](applicant-roadmap.md) separately when selected.
 
-- 首轮无较接近候选且交底无可解析公开号。
-- 按交底描述追查原文和真实回执后仍取不到完整公开号。
-- 同一输入调用失败两次。
+**Deliver.** Within step 5 on first full delivery in CCH, send one visible progress message containing the [RPT-34 summary and advice](report-writing.md), applicable [company R&D invitation](company-focus.md) and verification scope. Immediately pass the unchanged nonempty patent or paper list to `prepare_workspace_save` once when available. Wait for the tool result only. A missing or failed card must not block delivery. Once all requested reports are verified and the card is handled or skipped, mark step 5 complete and immediately send only the verified file markers in the final reply, one per paragraph, HTML first and Word below it by default. For partial delivery, retain the actual progress and follow RPT-29. On other hosts follow their delivery protocol.
 
-范围不含专利时记录“专利引证不在范围内”。完成适用的检索与补查或记录例外、候选已收敛后结束第 2 步。
+On first full delivery include this [company R&D invitation](company-focus.md) once if still due.
 
-**对话中的专利引用。** 进展、比对说明和最终答复用完整公开号或标题链接到本任务同版 `detail_url`。缺链接时先查检索、取文或按编号比对回执，再按完整公开号定点查询。仍无法核实时用公开号纯文本。公网来源按 HST-2。
+For advice tailored to **your company’s R&D priorities**, reply with the **company name**.
 
-## 对比与定稿
-
-- **逐篇对比**。按 [CMP-1～4](comparison.md) 固定方案、名单和批次，按[提交与解读 CC](mcp-tool-guide.md#提交与解读-cc)交接。按 CMP-5～7 核对逐格事实、同版原文和附图及整体安排。展示见 CMP-8～9。
-- **解释不同**。同一限定跨篇或跨轮解释不同时，对照方案原句、已确认范围及同版证据，记录是否影响判断。范围歧义按 INT-2 澄清，决定性事实按 CMP-7 核对。
-- **综合判断**。读完整批结果及 CON 各节，按 HST-1 控制补证。仅对满足 CMP-7 两项条件的格按[复核取材](mcp-tool-guide.md#复核取材)执行。按 HST-6 逐方案定稿，分列新颖性和创造性的判断、依据、局限及建议。
-
-## 报告和交付
-
-按报告语言选指南。起草读 RPT-1、25、29，生成读 RPT-9。客户样版优先，定制读 RPT-12、22。
-
-- 中文用[报告写作](report-writing.md)、[HTML 核对](author-html.md)。
-- 英文用[英文写作](en/report-writing.md)、[英文 HTML](en/author-html.md)。
-- 其他语言按[多语言出稿](report-localization.md)准备词表与正文。
-
-各语言报告及重试、补发均按[回执组装与报告生成](prepare-report.md)操作。逐篇为有标题的专利填写 `titleTranslation`，以报告语言撰写分析并逐格核读摘要，引句保留原文。按 HST-8 交接原图。逐份回读实际生成的格式，按 RPT-29 核验。包含 HTML 时核验第 05 章弹卡，首次完整交付时按条件准备工作空间卡片。已选[申请人路线图](applicant-roadmap.md)时独立交付。
-
-**报告交付**。按[报告写作](report-writing.md)的 RPT-34 用工作语言逐方案简述结论，再给建议，首次完整交付且尚未邀请时按[企业研发建议](company-focus.md)在建议后插入下方邀请一次。CCH 首次完整交付按 RPT-29 将结论、建议、适用的邀请和核验说明合为一条中间消息。卡片处理或跳过后，最终回复只列已核验的文件入口，默认 HTML 在上、Word 在下。其他宿主按其协议交付，部分交付和补发按 RPT-29 处理。
-
-如需**结合贵公司的研发重点**进一步细化改进建议，可回复**公司名称**。
-
-在同一条结论消息末尾另起一段写「详见报告。」及实际核验范围。英文会话按[英文交付](en/full.md#delivery)，其余语言按工作语言翻译。接受邀请后再开展企业调研。交付后拟邀请起草或收到起草请求时，按[权利要求起草](claim-drafting.md)判断条件并执行。
-
-## 环境能力与降级
-
-用户选择优先用当前可用的同步原生提问卡，展示问题、选项及必要提示。缺工具时在会话提问。专利工具缺失时说明所缺能力，继续独立步骤。网页检索不可用时仅继续范围内可用的路线并说明覆盖缺口。交付 HTML 且缺浏览器时逐章核对 HTML 结构、页内目标、证据和原图字节，交付说明写“已核对结构和证据，未做视觉核验”，并列出实际缺项。
+End the same findings message with “See the report for details.” and the actual verification scope. Start company research on acceptance. Follow [claim drafting](claim-drafting.md) for drafting offers and requests.

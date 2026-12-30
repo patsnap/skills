@@ -1,40 +1,45 @@
-# 按交付语言生成报告
+# Localizing the report
 
-完整查新按[入口](../SKILL.md)确定报告语言，写入 `task.json` 的 `language` 并核对生成的 `report-data.json`。工具调用、CC 和复核沿用工作语言。排序评测按[独立协议](ranking-evaluation.md)执行。
+Record the delivery language as `task.json` → `language` and check it in `report-data.json`. Use the working language for tool calls, comparison and review. Follow the [shared workflow](prepare-report.md) for both formats.
 
-## 选择模板和词表
+## Templates and labels
 
-| 报告语言 | 出稿方式 |
-|---|---|
-| `zh-CN`、`en-US` | 使用共用模板和对应语言文案 |
-| 日语 | 使用随包词表，设置 `ja-JP` 后直接出稿 |
-| 其他语言 | 沿用默认模板结构，准备任务词表 `report-locale.json` |
+Use the packaged templates and labels for `zh-CN`, `en-US` or `ja-JP`. For other languages run `node "$skill_dir/assets/report-author.mjs" --locale fr-FR > report-locale.json` in the task directory with the target tag. Fill every empty label using `assets/report-static.en.json` for meaning. Preserve `{n}`, separators and spacing in plain text. Pass `report-locale.json` after the HTML path in the shared render command. Reuse a verified dictionary for the same version and language. For languages other than simplified Chinese and English, provide [searchLabels](prepare-report.md#task-manifest).
 
-报告语言需要自备词表时，按[统一出稿流程](prepare-report.md)在任务目录运行下列命令，将示例标签换成报告语言。先生成词表，逐项补齐空值，再出稿。同版同语种可复用已核实的词表。
+## Display text and evidence
 
-```sh
-node "$skill_dir/assets/report-author.mjs" --locale fr-FR > report-locale.json
-node "$skill_dir/assets/report-author.mjs" report-data.json output/report.html report-locale.json
+Write report titles, feature labels, summaries, findings, reasoning, observations, advice and appendix prose in the delivery language. Keep the original receipt, quotation and context, actual query, publication ID, evidence position and image bytes intact.
+
+Before rendering, check the following in `analysis.json` against each effective comparison and review.
+
+- **Titles.** For each titled patent bind `documentAnalysis[publication].titleTranslation` to the exact edition, source title and delivery language. Reuse a same-edition target title or translate the whole title. Preserve models, abbreviations, numbers and qualifications. Use source titles for papers and pages.
+- **Features.** For translated requirements fill `plan.feature_texts` in the original order, one distinct complete relationship per entry. Put short display labels in `plan.feature_labels`. Keep `plan.features` and every evidence and comparison key in the original language.
+- **Reasons.** When the effective explanation or its headings need translation, use `documentAnalysis[publication].reasonTranslations[originalFeature].reason`. For an independent review use `reviewReason` beside `reason`. Each object binds the exact current `source` to its full translated `text`. Include conditions, negation, exceptions and any quoted words. For a review resolved by reading the original, bind the full displayed explanation including the resolution and impact. Omit entries that need no translation.
+- **Summaries.** In each draft cell write `text` in the report language using the matching document and original feature. For an unresolved cell follow RPT-25, keeping retrieval diagnostics in the task record.
+- **Locations.** Use `Description [0038]` for a printed paragraph ID, `Description · paragraph 24` for an ordinal and `Claim 1` for a claim. Use a figure number only when verified on the original. Otherwise name the drawing sheet by ordinal.
+
+Example of a display copy for one controlled feature, with the source keys unchanged.
+
+```json
+{
+  "plan": {
+    "feature_texts": ["The channel feeds the collector."],
+    "feature_labels": ["Inlet"]
+  },
+  "documentAnalysis": {
+    "CONTROLLED": {
+      "reasonTranslations": {
+        "Le canal alimente le collecteur.": {
+          "reason": {"source": "Le canal débouche dans le collecteur.", "text": "The channel opens into the collector."}
+        }
+      }
+    }
+  }
+}
 ```
 
-键为界面文案或标点，英文释义见 `assets/report-static.en.json`。值用纯文本，保留 `{n}` 数字位置、分隔符和必要空格。简中、英文以外的检索标签按[回执组装](prepare-report.md#任务清单)在清单填写 `searchLabels`。
+## Verification
 
-材料不足的未决项按 RPT-25 用报告语言简述，逐篇评价、对照表和附录均不展示取材诊断。工作记录中的理由译文和原始引句仍按下文处理。
+Check the actual HTML and Word text against the current receipts. Verify the matrix, feature details, review reasons and reader as well as the cover. Open evidence, switch figure tabs, zoom, close, return and inspect print view. Compare quotations verbatim and confirm thumbnails and dialogs show the same original. Resolve translation errors by publication and feature, regenerate and reopen the affected formats.
 
-## 区分译文与原始证据
-
-用目标语言撰写标题、关系简称、摘要、结论、逐项理由、读图观察、建议和附录说明。保留原始回执、引句及上下文、检索式、公开号、证据位置和原图字节。按下表填写展示副本。
-
-| 内容 | 目标语字段与核对依据 |
-|---|---|
-| 专利标题 | 按[逐篇核对专利标题](prepare-report.md#逐篇核对专利标题)填写 `titleTranslation`。表头、正文和阅读器同版同题 |
-| 完整特征 | 按原序填 `plan.feature_texts`。来源绑定沿用 `plan.features`、`feature_evidence[].feature` 及生效比对的原始特征键 |
-| 矩阵摘要 | 按公开号和原始特征核对逐格草稿，译文填 `text` |
-| 判断与复核理由 | 仅翻译语言不同或混有双语小标题的项。在 `documentAnalysis[公开号].reasonTranslations[原始完整特征]` 下填 `reason: {"source":"生效回执的完整理由","text":"报告语言的完整译文"}`，复核用 `reviewReason`。保留限定、否定、例外和原文短语，标题单用目标语。详情和全文阅读器共用译文 |
-| 证据标签 | 生成器沿用原定位。正式段号保留方括号和前导零，如 `Description [0038]`。段序用 `Description · paragraph 24`，权项用 `Claim 1`。有原图印号依据才标图号，仅有页序时用目标语标图页 |
-
-## 手工填写与回读
-
-默认出稿使用生成器。仅在客户指定 HTML 样版时按 RPT-22 复制样版填写。设置 HTML 的 `lang` 与书写方向，翻译可见标签、无障碍说明、各章正文及矩阵、详情、证据页签和全文阅读器的导航。模板 head 中的 `<script type="application/json" id="report-locale">` 写入同份词表的 `words` 对象，按 JSON 编码并将小于号转义为 `\u003c`。保留阅读器脚本、CSP 和证据锚点。
-
-按所选格式核验成品。交付 HTML 时检查封面、证据格、附图页签、弹窗的关闭、放大、返回及打印视图。对照词表核验动态控件，确认分析用目标语、引句与生效回执逐字一致、缩略图和弹窗指向标签对应的原图。生成器报语言或来源不符时按公开号和特征回查当前回执，修正展示译文、重新生成并复查。
+For a customer HTML template under RPT-22, work on a copy. Set `lang` and direction. Localize visible and accessible text, navigation and reader controls. Put the JSON-encoded `words` object in `<script type="application/json" id="report-locale">` in the head, escaping less-than signs as `\u003c`. Preserve scripts, CSP and evidence anchors.

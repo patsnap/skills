@@ -142,8 +142,8 @@ export function writeWord(file, data, helpers) {
     encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'],
   });
   if (result.error || result.status !== 0) {
-    const reason = result.error?.code === 'ENOENT' ? '缺少 python3' :
-      result.error?.code ?? result.stderr?.trim().split('\n').at(-1)?.split(':')[0] ?? '未知错误';
-    throw new Error('Word 生成失败（' + reason + '），修复后可用 --word-only 单独重试。');
+    const reason = result.error?.code === 'ENOENT' ? 'python3 is unavailable' :
+      result.error?.code ?? result.stderr?.trim().split('\n').at(-1)?.split(':')[0] ?? 'unknown error';
+    throw new Error('Word generation failed (' + reason + '). Correct the issue and retry with --word-only.');
   }
 }
