@@ -1,0 +1,120 @@
+{
+  "schema": "novelty.report-data.v2",
+  "ccReceipts": ["report-cc.json"],
+  "language": "zh-CN",
+  "title": "集水结构示例报告",
+  "scope": "格式示例",
+  "overview": {
+    "title": "集水结构",
+    "lead": "导流槽连接集水盒。",
+    "problem": "集中收集滴水。"
+  },
+  "passages": {
+    "intake-1": { "text": "本例用于收集滴水。导流槽连接集水盒。集水盒可以抽出。", "label": "方案第 1 段" }
+  },
+  "plan": {
+    "features": [
+      "导流槽连接集水盒。"
+    ],
+    "feature_labels": [
+      "汇流入口"
+    ],
+    "feature_evidence": [
+      {
+        "feature": "导流槽连接集水盒。",
+        "source_quote": "导流槽连接集水盒。",
+        "source_positions": [{ "source_id": "intake-1", "start": 9, "end": 18 }]
+      }
+    ],
+    "solutions": [
+      {
+        "name": "集水结构",
+        "kind": "primary",
+        "description": "导流槽连接集水盒。",
+        "feature_numbers": [
+          1
+        ]
+      }
+    ]
+  },
+  "materials": [
+    {
+      "publication_number": "示例文献",
+      "title": "沥水架示例",
+      "publication_date": "",
+      "patent_text": "导流槽通至集水盒。",
+      "source_index": {
+        "paragraph1": {
+          "kind": "text",
+          "section": "DESC",
+          "location": "示例说明书",
+          "start": 0,
+          "end": 9
+        }
+      },
+      "images": [],
+      "effective": {
+        "导流槽连接集水盒。": {
+          "feature": "导流槽连接集水盒。",
+          "judgment": "disclosed",
+          "disclosure_type": "explicit",
+          "reason": "导流槽通至集水盒。",
+          "evidence": [
+            {
+              "location": "示例说明书",
+              "quote": "导流槽通至集水盒。",
+              "position": {
+                "source_id": "paragraph1"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "documentAnalysis": {
+    "示例文献": {
+      "summaries": [
+        "导流槽通至集水盒。"
+      ],
+      "relevance": "导流路径对应。"
+    }
+  },
+  "images": {},
+  "solutions": [
+    {
+      "name": "集水结构",
+      "novelty": {
+        "status": "not_supported",
+        "reason": "示例文献公开了本例唯一的必要关系。",
+        "documents": [
+          {
+            "publication": "示例文献",
+            "status": "doc_defeating",
+            "known": "导流槽通至集水盒。",
+            "difference": "导流槽与集水盒的连接关系相同。",
+            "references": [
+              {
+                "label": "汇流入口",
+                "href": "#comparison-d1-f1"
+              }
+            ]
+          }
+        ]
+      },
+      "inventiveness": {
+        "status": "not_supported",
+        "reason": "同一方案的新颖性不成立。",
+        "routes": []
+      },
+      "advice": {
+        "lead": "补充接口说明。",
+        "items": []
+      }
+    }
+  ],
+  "search": {
+    "records": [],
+    "supplement": []
+  }
+}

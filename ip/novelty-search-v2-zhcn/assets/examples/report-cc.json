@@ -1,0 +1,31 @@
+{
+  "total": 1,
+  "results": [
+    {
+      "publication_number": "示例文献",
+      "result": {
+        "material": {
+          "assets": [],
+          "patent_images": []
+        },
+        "comparisons": [
+          {
+            "feature": "导流槽连接集水盒。",
+            "judgment": "disclosed",
+            "disclosure_type": "explicit",
+            "reason": "导流槽通至集水盒。",
+            "evidence": [
+              {
+                "location": "示例说明书",
+                "quote": "导流槽通至集水盒。",
+                "position": {
+                  "source_id": "paragraph1"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

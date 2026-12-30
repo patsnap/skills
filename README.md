@@ -40,7 +40,7 @@ skills/
 | Domain | Directory | Skill directories | Notes |
 |---|---:|---:|---|
 | Engineering / R&D | `engineering/` | 21 | R&D analysis, TRIZ innovation, patent case retrieval and cost reduction workflows. |
-| IP / Patent Intelligence | `ip/` | 17 | Bilingual patent search and IP Plugin workflows, plus Chinese telecom patent drafting. |
+| IP / Patent Intelligence | `ip/` | 20 | Patent search, IP Plugin workflows, design FTO, Chinese telecom drafting and prior art search V2. |
 | Life Sciences | `life-sciences/` | 32 | 16 pharmaceutical and biomedical intelligence skills in English and Chinese. |
 | Materials | `materials/` | 10 | Includes materials explanation, technology scouting, problem solving, product translation and alloy composition search skills. |
 | Open Platform | `open-platform/` | 181 | Skill Hub imported workflows for IP, R&D, engineering, life sciences, reports, FTO, patent operations, technology transfer and vertical intelligence. |
@@ -87,6 +87,7 @@ Free patent search and seven Patsnap IP Plugin workflows are available in Englis
 |---|---|
 | `free-patent-search` | Patent search powered by Patsnap's free MCP, covering novelty search, lightweight FTO triage, competitive intelligence, legal-status checks and portfolio research. |
 | [`sep-drafting-zhcn`](ip/sep-drafting-zhcn/SKILL.md) | Draft Chinese telecom patent applications from technical disclosures using a configured SEP service. |
+| [`novelty-search-v2-zhcn`](ip/novelty-search-v2-zhcn/SKILL.md) | Chinese prior art search V2 with evidence-based comparisons and HTML and Word reports. |
 
 ### Life Sciences
 
@@ -133,6 +134,7 @@ Some skills rely on external MCP servers for retrieval. Skills without MCP depen
 | Patsnap / Zhihuiya patent MCP | IP, Open Platform | Free patent search plus imported patent, FTO, portfolio, transfer and competitive-intelligence workflows | Patent retrieval, applicant/topic search, legal status, patent evidence collection and workflow-specific analysis. |
 | `patsnap-ip` | IP | Seven workflows from Patsnap IP Plugin | Professional patent and literature search, patent evidence retrieval, and workflow-specific screening and comparisons. |
 | `mace-mcp` | Materials | `alloy-composition-search` | Alloy composition extraction: `query_to_alloy` -> `alloy_to_substance` -> `substance_to_document` -> `document_to_alloy`. |
+| `novelty-search-v2` | IP | Prior art search V2 | Technical feature extraction, retrieval and evidence comparison. |
 
 ## Naming And Language
 

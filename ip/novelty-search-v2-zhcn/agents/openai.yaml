@@ -1,0 +1,4 @@
+interface:
+  display_name: "专利查新 V2"
+  short_description: "检索专利、论文和网页，按技术特征对比并生成可追溯的查新报告。"
+  default_prompt: "$novelty-search-v2-zhcn"
