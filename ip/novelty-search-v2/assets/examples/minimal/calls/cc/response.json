@@ -1,0 +1,39 @@
+{
+  "status": "complete",
+  "comparisons": [
+    {
+      "feature": "A base supports the tube.",
+      "judgment": "disclosed",
+      "reason": "The base supports the tube.",
+      "evidence": [
+        {
+          "location": "[0010]",
+          "quote": "The base supports the tube."
+        }
+      ],
+      "disclosure_type": "explicit"
+    },
+    {
+      "feature": "The cover also carries the tube.",
+      "judgment": "disclosed",
+      "reason": "The example explicitly states that the cover carries the tube.",
+      "evidence": [
+        {
+          "location": "[0010]",
+          "quote": "The cover also carries the tube."
+        }
+      ],
+      "disclosure_type": "explicit"
+    }
+  ],
+  "coverage": {
+    "text_scope": "Synthetic example paragraph [0010]; no real patent search.",
+    "images_read": [],
+    "limitations": []
+  },
+  "patent": {
+    "publication_number": "CN100A",
+    "publication_date": "2010-01-01",
+    "title": "Existing container"
+  }
+}

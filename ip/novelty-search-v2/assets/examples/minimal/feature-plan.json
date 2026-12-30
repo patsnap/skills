@@ -1,0 +1,43 @@
+{
+  "features": [
+    "A base supports the tube.",
+    "The cover also carries the tube."
+  ],
+  "feature_evidence": [
+    {
+      "feature": "A base supports the tube.",
+      "source_quote": "A base supports the tube.",
+      "image_labels": []
+    }
+  ],
+  "disclosure_sha256": "b88169569fac6c2d5efb50b2bf08ff30573531cf61a8645774b832f972e1bfbf",
+  "solutions": [
+    {
+      "name": "Complete container",
+      "description": "Both structural relationships.",
+      "feature_numbers": [
+        1,
+        2
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "quote": "A base supports the tube. The cover also carries the tube.",
+      "treatment": "evaluated",
+      "feature_numbers": [
+        1,
+        2
+      ],
+      "reason": "Complete source checked."
+    }
+  ],
+  "feature_labels": [
+    "Base support",
+    "Cover support"
+  ],
+  "feature_summaries": [
+    "A base supports the tube.",
+    "The cover also carries the tube."
+  ]
+}

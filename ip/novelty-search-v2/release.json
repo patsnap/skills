@@ -1,0 +1,12 @@
+{
+  "schema": "novelty.skill.release.v1",
+  "name": "novelty-search-v2",
+  "version": "1.8.179",
+  "minimum_version": "1.0.0",
+  "tool_minimum_versions": {
+    "get_patent_details": "1.8.19",
+    "extract_technical_features": "1.8.8",
+    "compare_technical_disclosure_to_solution": "1.8.22",
+    "review_patent_comparison": "1.8.19"
+  }
+}
