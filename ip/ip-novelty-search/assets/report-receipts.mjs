@@ -10,7 +10,7 @@ export async function readJson(dir, path) {
   try {
     return JSON.parse(raw);
   } catch {
-    throw Error('无法解析任务文件 ' + path);
+    throw Error('Could not parse task file ' + path);
   }
 }
 
@@ -20,7 +20,7 @@ export async function receipt(dir, path, allowError = false) {
   if (!('contract_version' in body)) return { data: body, status: body.status };
   if (body.contract_version !== 1 ||
       !['ok', 'partial', 'empty', ...(allowError ? ['error'] : [])].includes(body.status))
-    throw Error('工具回执版本或状态异常 ' + path);
+    throw Error('Unexpected tool receipt version or status in ' + path);
   return body;
 }
 
@@ -38,7 +38,7 @@ async function finalReceipt(dir, group) {
         !Array.isArray(indices) || new Set(indices).size !== indices.length ||
         indices.some(i => !Number.isInteger(i) || i < 0 || i >= before.length) ||
         before.length !== after.length)
-      throw Error('补证未接续指定的 CC 回执 ' + retry.receipt);
+      throw Error('Retry did not continue from the specified CC receipt ' + retry.receipt);
     // 紧凑表重新编码会改变列号，按解码后的身份和事实核对未重试的文献。
     for (const [i, old] of before.entries()) {
       const identity = row => {
@@ -48,10 +48,10 @@ async function finalReceipt(dir, group) {
       };
       const [pn, id] = identity(old), [newPn, newId] = identity(after[i]);
       if ((!pn && !id) || (pn && pn !== newPn) || (id && id !== newId))
-        throw Error('补证回执文献身份不符');
+        throw Error('Retry receipt identifies a different document');
       const cells = cc => cc.documents.find(d => publicationKey(d.publication) === pn)?.cells;
       if (!indices.includes(i) && !isDeepStrictEqual(cells(current), cells(next)))
-        throw Error('补证改变了未重试文献');
+        throw Error('A retry changed a document outside its scope');
     }
     current = next;
     path = retry.receipt;
@@ -65,12 +65,12 @@ function restore(cell, text, entries) {
     const { quote_preview, quote_sha256, ...rest } = ev;
     const { source_id, start, end } = ev.position;
     const p = entries[source_id];
-    if (p?.kind !== 'text') throw Error('引文缺少同版原文位置');
+    if (p?.kind !== 'text') throw Error('Quote needs a source location from the same edition');
     if ((start != null || end != null) && (!Number.isInteger(start) || !Number.isInteger(end) ||
-        start < 0 || start >= end || end > p.end - p.start)) throw Error('引文定位超出段落');
+        start < 0 || start >= end || end > p.end - p.start)) throw Error('Quote location exceeds the paragraph length');
     const quote = text.slice(p.start, p.end).slice(start ?? 0, end ?? undefined).join('');
     if (!quote_preview || !quote.startsWith(quote_preview) || digest(quote) !== quote_sha256)
-      throw Error('引文与原文指纹不符');
+      throw Error('Quote differs from its source fingerprint');
     return { ...rest, quote };
   });
   return { ...cell, evidence };
@@ -79,37 +79,37 @@ function restore(cell, text, entries) {
 async function materialFor(dir, doc, detail, reviews) {
   const { source, evidence_index } = detail;
   const { publication_number: pn, patent_id, publication_date, title, detail_url, sections } = source;
-  if (doc.patentId && doc.patentId !== patent_id) throw Error(pn + ' 专利 ID 冲突');
+  if (doc.patentId && doc.patentId !== patent_id) throw Error(pn + ' has conflicting patent IDs');
   const { material, coverage, language } = doc.document;
   const patent_text = Object.keys(sections).sort().map(k => '【' + k + '】\n' + sections[k]).join('\n\n');
   if ((material?.patent_text != null && material.patent_text !== patent_text) ||
       (material?.patent_text_sha256 && digest(patent_text) !== material.patent_text_sha256))
-    throw Error(pn + ' 取文与 CC 正文版本不符');
+    throw Error(pn + ' has different text editions in the read and comparison receipts');
   if (doc.cells.some(c => c.evidence.some(e => 'quote_preview' in e || 'quote_sha256' in e)) &&
       (!material?.patent_text_sha256 || doc.document.evidence_mode !== 'positions-v1' ||
        publicationKey(doc.document.evidence_publication_number) !== publicationKey(pn)))
-    throw Error(pn + ' 引文缺少同版定位或正文指纹');
+    throw Error(pn + ' needs a location or text fingerprint from the same edition');
   const source_index = evidence_index.entries;
   const text = Array.from(patent_text);
   const effective = new Map(), history = new Map();
   for (const cell of doc.cells) {
     const original = restore(cell, text, source_index);
     const feature = original.feature;
-    if (effective.has(feature)) throw Error(pn + ' 重复特征');
+    if (effective.has(feature)) throw Error(pn + ' has duplicate features');
     const path = reviews?.[feature];
     let fact = original;
     if (path) {
       const { data: review } = await receipt(dir, path);
       if (review.publication_number && publicationKey(review.publication_number) !== publicationKey(pn))
-        throw Error(pn + ' 复核文献不符');
+        throw Error(pn + ' has a review for a different document');
       history.set(feature, { ...review, original });
       if (['upheld', 'overturned', 'corrected'].includes(review.status)) fact = review.reviewed_comparison;
       else if (!review.resolution) fact = { ...original, judgment: null, disclosure_type: null, reason: review.reason };
     }
-    if (!fact?.reason?.trim()) throw Error(pn + ' 缺少生效理由');
+    if (!fact?.reason?.trim()) throw Error(pn + ' needs the effective rationale');
     effective.set(feature, fact);
   }
-  if (history.size !== Object.keys(reviews ?? {}).length) throw Error(pn + ' 复核特征不符');
+  if (history.size !== Object.keys(reviews ?? {}).length) throw Error(pn + ' has a review for a different feature');
   return { publication_number: pn, patent_id, publication_date, title, detail_url, patent_text,
     applicants: source.applicants,
     source_index, coverage, language, effective: Object.fromEntries(effective),
@@ -122,7 +122,7 @@ export async function collectMaterials(task, dir) {
     const { data } = await receipt(dir, file);
     for (const item of data.materials) {
       const key = publicationKey(item.source.publication_number);
-      if (details.has(key) && !isDeepStrictEqual(details.get(key), item)) throw Error('取文版本冲突 ' + key);
+      if (details.has(key) && !isDeepStrictEqual(details.get(key), item)) throw Error('Conflicting publication editions for ' + key);
       details.set(key, item);
     }
   }
@@ -137,14 +137,14 @@ export async function collectMaterials(task, dir) {
   const materials = [], selected = new Map();
   for (const pn of task.publications) {
     const key = publicationKey(pn), item = details.get(key);
-    if (selected.has(pn) || (!/^(paper|website):/u.test(pn) && item?.source.publication_number !== pn)) throw Error('取文缺失或重复 ' + pn);
+    if (selected.has(pn) || (!/^(paper|website):/u.test(pn) && item?.source.publication_number !== pn)) throw Error('Missing or duplicate read receipt for ' + pn);
     const explicit = task.ccByPublication?.[pn];
     const choices = (candidates.get(key) ?? []).filter(c => !explicit || c.path === explicit);
-    if (choices.length !== 1) throw Error(pn + ' 缺少唯一生效 CC 回执，请检查 ccByPublication 或逐项诊断');
+    if (choices.length !== 1) throw Error(pn + ' needs one effective CC receipt. Check ccByPublication or the document diagnostics.');
     const [{ doc, path }] = choices;
     selected.set(pn, path);
     if (doc.source) {
-      if (task.reviews?.[pn]) throw Error('非专利文献不能使用专利复核');
+      if (task.reviews?.[pn]) throw Error('Patent review applies only to patents');
       const material = literatureMaterial(doc);
       const text = Array.from(material.patent_text);
       const effective = Object.fromEntries(doc.cells.map(cell => [cell.feature, restore(cell, text, material.source_index)]));
@@ -154,7 +154,7 @@ export async function collectMaterials(task, dir) {
     }
   }
   for (const pn of [...Object.keys(task.ccByPublication ?? {}), ...Object.keys(task.reviews ?? {})])
-    if (!selected.has(pn)) throw Error('引用了范围外的文献 ' + pn);
+    if (!selected.has(pn)) throw Error('Out-of-scope document cited ' + pn);
   return { materials, ccReceipts: [...new Set(selected.values())], ccByPublication: Object.fromEntries(selected) };
 }
 
@@ -173,7 +173,7 @@ export async function searchRecords(task, dir, language, materials = []) {
   const records = [], seen = new Set();
   let returned = 0;
   for (const { input, receipt: file, purpose, search_type } of task.searches) {
-    if (!labels) throw Error('请按报告语言提供 searchLabels');
+    if (!labels) throw Error('Provide searchLabels in the report language');
     const request = await readJson(dir, input);
     const { data, status, error } = await receipt(dir, file, true);
     const query = request.text ?? request.query ?? request.publication_numbers?.join(', ');
@@ -184,11 +184,11 @@ export async function searchRecords(task, dir, language, materials = []) {
     if (!query || !labels[type] || !Array.isArray(items) || (field !== 'patents' && !request.text) ||
         (type === 'semantic' && !request.text) || (type === 'references' && !request.publication_numbers?.length) ||
         (type === 'boolean' && !request.query))
-      throw Error('检索输入或回执不完整 ' + file);
+      throw Error('Incomplete search request or receipt in ' + file);
     const previous = seen.size;
     for (const item of items) {
       const key = field === 'patents' ? publicationKey(item.publication_number) : literatureKey({ ...item, type });
-      if (!key) throw Error('检索结果缺少公开号 ' + file);
+      if (!key) throw Error('Missing publication number in search result ' + file);
       seen.add(key);
       const material = field === 'patents' && patents.get(key);
       if (!material || item.preview_verified !== true ||

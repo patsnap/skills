@@ -1,109 +1,71 @@
-# 报告写作、工作记录与交付
+# Writing the prior-art report
 
-起草读 RPT-1、25，生成读 RPT-9，核对与交付读 RPT-29、34。续跑用 RPT-33，定制用 RPT-12、22。判断以 HST-6 定稿为准，版式和交互见 [HTML 编写与核对](author-html.md)。
+### RPT-1 Audience and wording
 
-### RPT-1 写作与展示分工
+Write for an IP professional deciding what to file or investigate. Lead with the conclusion, its decisive technical basis and its impact. Describe concrete relationships, conditions and changes. Define abbreviations at first use. State the assessed relationships, date boundary and unevaluated alternatives. Tie each recommendation to a specific difference or effect and identify the drawings or tests needed. Keep novelty and inventive step separate. Use the report language for all editorial text, including explanations, scope, recommendations, matrix summaries and link labels. Preserve verbatim quotations, actual queries, publication identifiers and original figure labels.
 
-面向负责发明评审、申请决策和研发沟通的企业知识产权人员。每段回答一个问题，先给判断或发现，再用具体部件、位置、连接、动作或条件解释依据及影响。正文保留决定性论证，对照表保留完整事实。各处沿用定稿的适用范围、结论强度和实际缺口。
+For a CON-5 finding of `risk_identified`, use “Inventive step at risk” on the cover, in the assessment and in the delivery message. Name the documents and the reason to combine them in one sentence. Discuss compatibility and expected effects in the body.
 
-自拟文案用报告语言，保留新颖性、创造性、权利要求、现有技术、优先权等专业术语。缩写首次出现时写全称并括注缩写。按[完整查新](full.md)称呼用户输入，来源标题和入口用“原始技术方案”“原始方案依据”，实际收到交底书时可用真实文件名。引句保留原语言和原文，专利标识、检索式按实际记录填写。
+### RPT-25 Evidence binding
 
-| 读者要判断什么 | 必须写清的依据 |
-|---|---|
-| 评价范围 | 各方案纳入的具体关系、未单独评价的组合及日期边界。不限公开日时仅在范围中说明一次，逐篇核实实际公开日 |
-| 新颖性 | 逐篇写已公开内容、决定性区别或同一安排完整公开的依据及影响。明确不同写冲突事实，未提及写已核查范围，材料不足写具体缺口。结论限于实际检索和核读范围 |
-| 创造性 | 从最接近文献出发，逐步写各篇教导、改动、选择动机、必要配合、障碍和效果。区分文献记载与工程推断。每步引用教导时写完整公开号或非专利文献编号，并在该条理由附原文或对照入口 |
-| 申请建议 | 先给可执行行动，再写权利要求可关注的关系、需补的图纸、实现条件或测试材料及其要支持的区别或效果。逐项说明依据和适用条件，有证据时说明与常规替换的差异 |
-| 对照表和附录 | 固定状态下写事实、核查范围或缺口。用 D/F 编号定位证据。附录列检索条件、新增与复用记录、核读范围和材料缺口。内部字段与诊断留在工作记录 |
+Keep patents, papers and web pages in the same D sequence and feature matrix. Cite each paper or web page by number, title, publication date and journal, DOI or domain, with the original link when available. Quote the text actually compared. Identify abstracts, excerpts, extracted text and full text, including any truncation. Absence from a partial text cannot establish a difference for the entire work.
 
-CON-5 为 `risk_identified` 时，封面创造性判断、正文和交付简述统一写「存在创造性风险」。摘要用一句话点明文献与组合依据，正文解释改动后仍有争议的配合条件或效果。
+For insufficient material keep all other supported findings and evidence. Retain “Insufficient material to judge” and the existing localized detail for the affected cell. Use this sentence in the individual assessment in both HTML and Word. “The available source material is insufficient to determine whether this feature is disclosed.” Keep the selection rationale and actual reading scope in the appendix. If a limitation is needed there, use only “Insufficient source material”. Keep retrieval, missing image and processing details in working notes. Preserve verbatim quotations.
 
-### RPT-25 证据绑定
+Mention an unresolved feature in the overview, overall assessment or limitations only if it affects the finding. In that case identify the unresolved technical relationship and its impact under CON-6. Use equivalent wording in the report language.
 
-专利、论文和网页沿用同一套 D 编号、逐篇判断及特征矩阵。引用论文或网页时用文献编号、标题和公开日期，附期刊、DOI 或网站域名及可用的原始来源链接。逐字引用实际核读的原文，注明摘要、检索片段、提取正文或全文及截断情况。摘要或片段未提及某项时，只说明已读范围，不能据此认定整篇存在区别。
+For each scheme bind the decision to the effective comparison receipt, precise publication, feature and located quote or original figure. Preserve the original and effective review states. Text offsets, quotations and image hashes refer to the original language. Present an English interpretation separately from a Chinese quote. State the conflicting fact, actual reading coverage or specific missing material as applicable. Recheck locations after reversals. Record separately any figures read outside CC. Apply the same interpretation across documents and explain any consequential differences.
 
-材料不足时保留同篇其他已确认的判断和证据。未决格沿用“材料不足，无法判断”和现有详情短句。HTML 和 Word 的逐篇评价统一写“原文材料不足，暂无法确认该项技术特征。”附录保留纳入依据和实际核读范围，需注明限制时只写“原文材料不足”。取文、缺图和处理原因只留在工作记录，全文引句照录。
+### RPT-9 Generation and feedback
 
-仅当未决项影响最终判断时，才在总览、综合评价或局限说明中点明待确认的技术关系及其对结论的影响，按 CON-6 定稿。其他语言用报告语言表达同一含义。
+Follow the [shared report workflow](prepare-report.md) for every language. Apply RPT-22 to a customer template. Recheck affected decisions and links after an evidence change.
 
-1. 每条结论及每格证据绑定完整公开号或来源标识、公开日、特征、连续原句或图号、段落或权项、回执位置和所支持的事实。沿用已有证据编号。
-2. 保留完整取文回执和附件，逐图核对实际送入 CC 的原件。损坏时先恢复材料再比较。另行核读的图和发现单列。
-3. 方案、特征、复核、引文和结论使用同一版本。改判后核对同版原件及位置，用生效事实更新矩阵、论证和链接，保留原判断与变更依据。
-4. 同一限定按方案原句跨篇核对。各篇解释有差异时，写明采用的解释及其对逐篇判断和总体结论的影响。按 CMP-7 核对决定性事实。
+### RPT-29 Delivery check
 
-### RPT-9 生成与反馈
+Use the [shared generation and verification steps](prepare-report.md) for both editions, single-format exports and retries. The Word template is `assets/report-template.docx`. Check the actual files and report the verification performed.
 
-按 HST-6 确认判断和引用。所有语言执行[统一出稿流程](prepare-report.md)，证据变动时重新核对受影响的结论和链接。客户样版见 RPT-22。
+A full delivery covers every requested format, including a single format if specified. For the first full delivery, after verification run `node <skill>/assets/prepare-workspace.mjs task.json workspace-input.json` with the actual paths. List all rounds in search order in `searches` and the final comparison documents in `publications`. The script includes returned patents and papers in first-seen order, including uncited results, and skips websites. Keep exact `paper:<paper_id>` identifiers. Use one card even for papers alone. Skip the card for partial delivery, redelivery and ranking evaluations.
 
-### RPT-29 交付核对
+For first full delivery in CCH, keep plan step 5 in progress while sending the findings and handling the card.
 
-首次完整交付指用户要求的全部格式均已核验，用户仅指定一种格式时以该格式为准。此时在计划第 5 步内运行 `node <技能目录>/assets/prepare-workspace.mjs task.json workspace-input.json`（路径按本案实际位置替换）。任务清单的 `searches` 按实际检索顺序包含所有轮次，`publications` 取定稿对比文献。脚本保留各轮实际返回的专利和论文，含未引用文献，跳过网页。论文按原始 ID 匹配 `paper:<paper_id>`，保留与专利混排的位置。即使只有论文也使用同一张卡片。此时只备好参数。若输出数量大于零且宿主提供 `prepare_workspace_save`，按下方顺序交付。禁止手抄、改序、裁剪或代用户查询目录和提交保存。缺少清单、工具不可用或卡片失败时仍正常交付报告。部分交付、补发和排序评测跳过卡片。
+1. Send the RPT-34 text once in a visible progress message without report file links.
+2. Immediately call `prepare_workspace_save` once with the generated JSON unchanged for a positive count. Wait only for the tool result. Leave folder selection and saving to the user. For missing or empty inputs, an unavailable tool or a failed card, record the reason and continue.
+3. Once all requested reports are verified, mark step 5 complete and immediately send only the verified file markers in the final reply. For partial delivery, keep the actual progress and follow the fallback below.
 
-主评方案两项判断须符合 CON-6。若为「存在创造性风险」，核对封面和第 03 章的可见结论一致，并沿组合理由核对文献出处。决定性材料仍有缺口时按 CON-7 处理。
+Check both primary findings against CON-6. For “Inventive step at risk”, verify that the cover and chapter 03 show the same finding and trace the combination rationale to its sources. Apply CON-7 to any remaining decisive gap.
 
-各格式都要逐项核对判断、证据和附录 A 的引证记录或未执行原因。仅交付 Word 时按[统一出稿流程](prepare-report.md)核验 Word。交付 HTML 时打开本案的定稿 HTML。按 author-html.md 的“封面与结论”核对两项判断、风险等级和评价边界，再按 RPT-1 通读实际可见文案，确认读者能找到相关文献、具体区别、判断理由和下一步，缩写有释义，结论、范围和缺口与证据一致。按同一文档的“第 05 章弹卡验收”逐格核对状态、引文、CC 图号清单及生效的复核回执。有图的格须能打开原图，材料不足的格及两版正文、附录均按 RPT-25 核对。发现问题时修正并重新打开核对。有可用浏览器时记录实际预览结果；仅完成文件检查时，按[HTML 核对](author-html.md)说明核验范围。
+Check citation records or the reason for skipping citations in Appendix A for each format. For HTML apply [HTML checks](author-html.md) to the saved file. Check original quotations, figure labels and effective findings against their sources. With an HTML preview, follow a matrix link, inspect its evidence and return to the same feature. Review the print layout when available.
 
-**默认用同一份定稿生成两版。** 按[统一出稿流程](prepare-report.md)生成和核验单文件 HTML 和可编辑的 Word（`assets/report-template.docx`）。单格式导出、重试及局部失败按同一流程处理。
+Deliver each verified workspace file exactly once. When CCH requires a file citation, put each marker in its own paragraph outside code blocks. Use the actual relative paths printed by the generator. Put HTML first, e.g. `:codex-file-citation{path="output/report.html" purpose="output"}`, then Word below it, e.g. `:codex-file-citation{path="output/Example report · Word.docx" purpose="output"}`. If a requested format fails, repair the input and retry that format. If still blocked, deliver the verified files and explain the specific remaining failure and a feasible alternative.
 
-**结论与建议 → 工作空间卡片 → 报告文件。** 回读用户可查看的实际文件路径。CCH 首次完整交付按以下顺序执行：
+### RPT-33 Resume
 
-1. 保持计划第 5 步进行中。先用一条用户可见的中间消息交付 RPT-34 全部文字，保留专利引文链接，报告文件标记留到最终回复。
-2. 发出后立即将非空清单原样传给 `prepare_workspace_save` 一次。等工具回执，无需等用户选择目录或确认保存。无清单、清单为空、工具不可用或卡片失败时记录原因并继续。
-3. 确认应交付的报告均已核验后，将第 5 步标为完成，随即发送最终回复。只列下方的文件标记，每份一次，结论、建议、邀请及核验说明仅在中间消息发送。部分文件失败时保留实际进度，按下方规则交付可用文件并说明缺口。
+Restore the scope, language choices, input versions, receipts, ordered documents and features, effective judgments, material index, file path and whether the company R&D invitation has already been sent. Reuse an existing verified file of the requested version and format. Generate any missing formats from the saved report and evidence.
 
-没有可用卡片也要正常交付结论和报告。其他宿主按其声明的方式交付。
+### RPT-34 Chat conclusion summary
 
-- Eureka Checking 的 CCH 宿主声明使用文件交付标记时，在报告消息末尾、代码块外每个入口单独成段。先给 HTML 版（推荐），下一段给 Word 版。两个 `path` 分别用生成器打印的实际工作区相对路径，保留空格和扩展名。示例如下：
+After the RPT-29 check, use the working language for the chat summary, recommendation label and invitation, even when the report is in English. Aim for 120–180 English words or 200–300 Chinese characters across all schemes and recommendations. Leave detailed evidence tables in the report.
 
-  `:codex-file-citation{path="output/report.html" purpose="output"}`
+1. **One paragraph per assessed scheme.** Check the finalized list, including non-primary schemes. For a single scheme, write one paragraph. Bold the scheme name and key technical relationship, then bold the novelty and inventive-step findings. Name the decisive documents and briefly explain the complete disclosure, difference or reason to combine. Link publication numbers using the [chat citation rule](full.md). If no relevant document was found, state the scope and limitations.
+2. **Recommendations.** In one separate paragraph starting with “**Recommendations:**”, give the one or two most important actions from the report. Specify the scheme when advice differs.
+3. On first full delivery include the [company R&D invitation](company-focus.md) once if still due. In the same findings message write “See the report for details.” on a new line, state the verification actually performed and follow RPT-29 for file delivery.
 
-  `:codex-file-citation{path="output/集水结构示例报告 · Word 版.docx" purpose="output"}`
+Preserve each scheme's assessed scope, conditions, unresolved facts and strength of findings under CON-5 to CON-7, including “Inventive step at risk”, provisional support and inconclusive findings. Shorten evidence first and exceed the target length if necessary. If no report can be delivered, give only provisional findings, the failed step and the remaining gap. Omit the invitation and links.
 
-- 宿主使用工作区相对 Markdown 链接时，按实际格式标注各文件的链接，目标填对应的工作区相对路径。其他宿主按其声明提供链接或附件。
-
-仅交付已通过核验的文件。请求的格式缺失时说明失败环节，保留定稿和回执，按[统一出稿流程](prepare-report.md)重试。
-
-随报告交付完整比较记录，保留定稿 HTML、原始 PDF 和材料供续跑。排版变化不改判断，不覆盖已发布的报告。恢复先读已有范围、条件和评述，新一轮按 HST 规则核对，不复制旧结论。已选路线图另行实际生成并分别交付，不能混入本报告。
-
-### RPT-33 换会话续做凭哪些记录
-
-沿用任务目录的文件名和排布，按下表恢复。先核实原范围、条件、评述和版本，再按 HST 规则继续。原始回执另存，技术方案、材料、特征或规则变化时只更新受影响的比较和复核。
-
-| 记录 | 核对内容 |
-|---|---|
-| 输入与范围 | 可读性、主题、手段、已答事项、待答问题及影响，语言、日期、领域或 IPC、申请人及各轮实际条件 |
-| `disclosure.txt`、`feature-plan.json` | 方案原文及哈希、统一特征与原句、方案归类、逐段评价或列为可选和背景的理由 |
-| `candidate-selection.json` | 有序名单、入选理由、调整前版本和改排原因 |
-| 检索、取文、CC、复核 | 原始请求、完整回执及状态，含失败和超时。复用成功项，按 HST-5 恢复失败项 |
-| 生效判断与证据 | 每格所用回执、改判、待核项及原因，按 RPT-25 回溯每项判断，重算决定性区别 |
-| 交付件 | 定稿 HTML、各格式成品和实际路径、模板版本、素材及校验值、企业研发邀请发送状态 |
-
-字段结构示例见 `assets/examples/minimal/`。案件事实取自本任务原件。
-
-### RPT-34 会话结论简述
-
-RPT-29 核对后用工作语言写自然段。方案与建议合计约 200～300 字，英文约 120～180 词。按 CON-5～7 保留每个方案的范围、前提、未决事实和判断强度，包括「存在创造性风险」「阶段性支持」「暂无法确认」。多方案优先精简依据，必要时放宽篇幅。逐项证据表留在报告。
-
-1. 每个已评价方案一段，包括非主评方案。单方案写一段。加粗方案名称与核心技术关系，再加粗新颖性和创造性判断。点名关键文献，用一句话说明完整公开、决定性区别或组合依据。公开号按[完整查新](full.md)链接。无合适文献时说明已查范围及局限。
-2. 以「**建议：**」另起一段，提炼定稿中最重要的一两项行动，存在差异时注明适用方案。
-3. 首次完整交付且尚未邀请时按[企业研发建议](company-focus.md)另起一段。在同一条结论消息末尾另起一行写「详见报告。」及实际核验范围，文件入口按 RPT-29 交付。
-
-未能交付报告时只说明阶段性发现、失败环节和剩余缺口。
-
-虚构格式示例
+Fictional format example
 
 ```markdown
-**基础方案，盖板支脚与电路板胶接。** **不具备新颖性和创造性**。文献甲在同一实施例中公开支脚下端与电路板胶接，并由围环限制盖板横移。
+**Base scheme — bonding the cover feet to the circuit board.** The evidence **supports neither novelty nor inventive step**. Document A discloses both the adhesive joint at the foot of each support and the ring that limits lateral movement of the cover in the same embodiment.
 
-**优选方案，支脚与围环之间预留膨胀间隙。** 证据**支持新颖性**，但**存在创造性风险**。文献甲未公开间隙，文献乙给出留隙释放热应力的启示，结合后能否保持限位精度仍有争议。
+**Preferred scheme — leaving an expansion gap between the feet and the ring.** **Novelty supported. Inventive step at risk.** Document A lacks the gap. Document B teaches adding clearance to relieve thermal stress, but whether the combination would maintain positioning accuracy remains debatable.
 
-**建议：** 明确间隙与支脚热膨胀量的关系，对比不同间隙下热循环后的限位精度。
+**Recommendations:** Specify how the gap relates to thermal expansion of the feet. Compare positioning accuracy after thermal cycling across several gap sizes, including a control with no gap under the same conditions.
 ```
 
-### RPT-12 自定义正文与图片
+### RPT-12 Custom text and images
 
-自定义章节和插图限用任务目录内的文件，图片使用实际取得的原图。首页连贯说明方案，完整特征放在对照表。
+Apply presentation changes to a copy. Preserve scope, original figures, exact quotations, receipt bindings and effective findings. Translate editorial text and keep citations linked to the original.
 
-### RPT-22 客户模板
+### RPT-22 Customer template
 
-将客户样版复制到当前任务，按其栏目、顺序和品牌填入已核实材料。把判断范围、缺口和引证放在对应栏目，按同一证据标准核对实际成品。
+Use the supplied template and its ordering, expressing the same evidence and scoped conclusions in its fields. Note genuine missing material and unresolved conclusions. For an HTML delivery keep the offline file accessible and verify the delivered copy.

@@ -1,6 +1,4 @@
-# 回执保存 / Save receipts
-
-首次取文或比对前读取本页。在同一个 Code Mode `exec` 中原样使用下方函数。将当前 Skill 的 `assets/save-receipt.mjs` 绝对路径、当前任务根目录、唯一调用 ID、工具函数和完整入参传给 `callSaved`。首调、超限拆出的每个子批和业务重试各用新 ID。保存失败只用原 ID 和缓存原文重传，禁止为补文件重新取文或比对。
+# Save receipts
 
 Read before the first read or comparison. Use this function verbatim in the same Code Mode `exec`. Pass the absolute path of this Skill's `assets/save-receipt.mjs`, task root, unique call ID, tool function and complete arguments. Give each new call, split batch and business retry its own ID. On storage failure retry only the cached payload under the same ID. Never repeat a tool call to recover files.
 
@@ -39,13 +37,11 @@ async function callSaved(script, workdir, id, invoke, args) {
 }
 ```
 
-调用形式 / Usage
+Usage
 
 ```js
 const result = await callSaved(script, workdir, id, input => tools.ACTUAL_TOOL(input), args);
 const code = result.structuredContent?.error?.code;
 ```
-
-以宿主的真实工具名替换 `ACTUAL_TOOL`。只有 `PAYLOAD_TOO_LARGE` 触发 HST-4 拆批。保存仍失败时报告缺口，继续独立步骤。
 
 Replace `ACTUAL_TOOL` with the actual host tool. Only `PAYLOAD_TOO_LARGE` triggers HST-4 splitting. Report persistent storage gaps and continue independent steps.

@@ -31,42 +31,42 @@ export function publicationScope(task, analysis = {}) {
   const scope = task.publicationScope ?? {};
   const cutoff = scope.cutoff_date ?? analysis.cutoff_date;
   if (scope.cutoff_date && analysis.cutoff_date && scope.cutoff_date !== analysis.cutoff_date)
-    throw Error('任务与报告的公开日上限冲突');
-  if (cutoff && !day(cutoff)) throw Error('公开日上限无效');
+    throw Error('Task and report publication cutoffs differ');
+  if (cutoff && !day(cutoff)) throw Error('Invalid publication cutoff');
   if (scope.offices && (!Array.isArray(scope.offices) || scope.offices.some(o => !/^[A-Z]{2}$/.test(o))))
-    throw Error('公布局应为两位大写代码');
-  if (scope.inclusive != null && typeof scope.inclusive !== 'boolean') throw Error('请明确是否包含截止日');
+    throw Error('Use a two-letter uppercase publication authority code');
+  if (scope.inclusive != null && typeof scope.inclusive !== 'boolean') throw Error('Specify whether the cutoff date is inclusive');
   return { ...scope, cutoff_date: cutoff };
 }
 
 // 比较的是所引版本本身的日期。公告、未知日期和超期分别保留原因。
 export function exclusion(row, scope = {}, requireDate = true) {
   const pn = publicationKey(row.publication_number);
-  if (leadOnly(pn)) return '仅供追查';
+  if (leadOnly(pn)) return 'is a lead only';
   if (!patentNumber.test(pn)) return null;
-  if (scope.offices?.length && !scope.offices.includes(pn.slice(0, 2))) return '公布局超出范围';
+  if (scope.offices?.length && !scope.offices.includes(pn.slice(0, 2))) return 'is outside the selected authorities';
   const proof = scope.evidence?.[pn];
-  if (proof?.published === false) return '原件未公布';
+  if (proof?.published === false) return 'has not been published';
   const date = row.publication_date;
   const manual = manualKinds[pn.slice(0, 2)]?.some(kind => pn.endsWith(kind));
-  if ((requireDate || scope.cutoff_date || manual) && !day(date)) return '公开日缺失或无效';
+  if ((requireDate || scope.cutoff_date || manual) && !day(date)) return 'has a missing or invalid publication date';
   if (manual && !(proof?.published === true && proof.locator?.trim() && proof.date === date))
-    return '缺少同版公开记录或日期冲突';
+    return 'has a missing publication record or conflicting dates';
   const end = scope.cutoff_date;
-  if (end && (date > end || (date === end && scope.inclusive === false))) return '超期';
+  if (end && (date > end || (date === end && scope.inclusive === false))) return 'falls outside the cutoff';
   return null;
 }
 
 export function verifyPublication(row, scope, expected) {
   const pn = row.publication_number;
   const reason = exclusion(row, scope);
-  if (reason) throw Error(pn + ' ' + reason + '，请重新选版并比对');
+  if (reason) throw Error(pn + ' ' + reason + '. Select the edition again and repeat the comparison.');
   if (expected && (expected.patent_id !== row.patent_id || expected.publication_date !== row.publication_date))
-    throw Error(pn + ' 版本 ID 或公开日冲突');
+    throw Error(pn + ' has conflicting edition IDs or publication dates');
   if (row.detail_url && row.patent_id && (expected || patentNumber.test(publicationKey(pn)))) {
     const target = new URL(row.detail_url).searchParams.get('patentId');
-    if ((target || expected) && target !== row.patent_id) throw Error(pn + ' 链接与取文版本不符');
-  } else if (expected) throw Error(pn + ' 缺少正式版链接或专利 ID');
+    if ((target || expected) && target !== row.patent_id) throw Error(pn + ' links to a different edition from the read receipt');
+  } else if (expected) throw Error(pn + ' needs a link to the selected edition or a patent ID');
 }
 
 // 引证检索先扩展起点，再筛选结果。仅检查命中列表会漏掉已经影响排序的公告。
@@ -82,7 +82,7 @@ async function verifyCitationSeeds(searches, dir, scope, checks) {
   }
   for (const { search, data } of citations) {
     const fail = () => {
-      throw Error(search.receipt + ' 引证起点未通过核验，请只传合格正式版并设 include_source_family=false 重查，替换失效回执');
+      throw Error(search.receipt + ' has an invalid citation seed. Retry with verified editions and include_source_family=false, then replace the invalid receipt.');
     };
     const actual = data.source_family?.publication_numbers;
     if (!Array.isArray(actual) || !actual.length) fail();
@@ -114,7 +114,7 @@ function collectChecks(data, applications, identities) {
   for (const group of groups) {
     const members = group.versions;
     const first = publicationKey(members?.[0]?.publication_number);
-    if (!group.application_number || !first) throw Error('缺少同申请核验依据');
+    if (!group.application_number || !first) throw Error('Missing evidence of same-application verification');
     const key = first.slice(0, 2) + '/' + group.application_number;
     if (!applications.has(key)) applications.set(key, { application_number: group.application_number, members: new Map() });
     const { members: versions } = applications.get(key);
@@ -123,23 +123,23 @@ function collectChecks(data, applications, identities) {
       const pn = publicationKey(v.publication_number);
       const row = anchors.get(pn);
       if (!pn || !v.patent_id || pn.slice(0, 2) !== first.slice(0, 2) || membership.has(pn))
-        throw Error('同申请版本标识或公布局冲突');
-      if (!row && leadOnly(pn)) throw Error(pn + ' 缺少原始公告依据');
+        throw Error('Conflicting identifiers or authorities for editions of the same application');
+      if (!row && leadOnly(pn)) throw Error(pn + ' needs evidence of the original grant');
       if (row) {
         if (row.patent_id !== v.patent_id || (row.publication_date && row.publication_date !== v.publication_date))
-          throw Error(pn + ' 原始回执与核验记录冲突');
+          throw Error(pn + ' has a receipt that conflicts with the verification record');
         anchored = true;
       }
       const old = versions.get(pn);
       if ((identities.has(pn) && identities.get(pn) !== key) ||
           (old && (old.patent_id !== v.patent_id || old.kind_code !== v.kind_code ||
           (old.publication_date && v.publication_date && old.publication_date !== v.publication_date))))
-        throw Error(pn + ' 版本查询结果冲突');
+        throw Error(pn + ' has conflicting edition lookup results');
       identities.set(pn, key);
       if (!old || v.publication_date) versions.set(pn, v);
       membership.set(pn, group);
     }
-    if (!anchored) throw Error(first + ' 缺少原始命中或取文依据');
+    if (!anchored) throw Error(first + ' needs the original search or read receipt');
   }
   for (const row of data.version_selection?.supplements ?? []) {
     const source = publicationKey(row.via_publication_number), pn = publicationKey(row.publication_number);
@@ -147,7 +147,7 @@ function collectChecks(data, applications, identities) {
     if (!anchors.has(source) || !leadOnly(source) || !group || group !== membership.get(pn) ||
         !group.versions.some(v => publicationKey(v.publication_number) === pn &&
           v.patent_id === row.patent_id && v.publication_date === row.publication_date))
-      throw Error(pn + ' 缺少同申请补查依据');
+      throw Error(pn + ' needs evidence of a follow-up search for the same application');
   }
 }
 
@@ -157,10 +157,10 @@ export async function versionSelections(task, dir, scope) {
   const allowed = new Map();
   for (const path of task.scopeReceipts ?? []) {
     const { data } = await receipt(dir, path);
-    if (data?.search_type !== 'boolean' || !Array.isArray(data.patents)) throw Error('缺少范围核验检索回执');
+    if (data?.search_type !== 'boolean' || !Array.isArray(data.patents)) throw Error('Missing search receipt for scope verification');
     for (const row of data.patents) {
       const key = publicationKey(row.publication_number);
-      if (allowed.has(key) && allowed.get(key) !== row.patent_id) throw Error(key + ' 范围核验 ID 冲突');
+      if (allowed.has(key) && allowed.get(key) !== row.patent_id) throw Error(key + ' has conflicting scope verification IDs');
       allowed.set(key, row.patent_id);
     }
   }
@@ -168,8 +168,8 @@ export async function versionSelections(task, dir, scope) {
     const key = publicationKey(check.source);
     const versions = (item?.versions ?? []).map(v => {
       const number = publicationKey(v.publication_number);
-      let reason = number.slice(0, 2) !== key.slice(0, 2) ? '不同公布局' : exclusion(v, scope);
-      if (!reason && task.scopeReceipts && allowed.get(number) !== v.patent_id) reason = '未核实申请人或分类等限制';
+      let reason = number.slice(0, 2) !== key.slice(0, 2) ? 'has a different publication authority' : exclusion(v, scope);
+      if (!reason && task.scopeReceipts && allowed.get(number) !== v.patent_id) reason = 'has unverified applicant or classification constraints';
       return { ...v, reason };
     });
     checks.push({ source: key, versions, errors });
@@ -180,12 +180,12 @@ export async function versionSelections(task, dir, scope) {
     if (!item?.application_number || !version?.patent_id || key.slice(0, 2) !== choice.slice(0, 2) ||
         !item.versions.some(v => publicationKey(v.publication_number) === key) ||
         (key.startsWith('GB') && leadOnly(key) && (!['A', 'B'].includes(kind) || !choice.endsWith(kind))))
-      throw Error(check.source + ' 缺少同申请正式版依据');
+      throw Error(check.source + ' needs evidence for the selected edition of the same application');
     if (version.reason) throw Error(check.selected + ' ' + version.reason);
-    if (replacements.has(key) && replacements.get(key) !== choice) throw Error(check.source + ' 重复选版');
+    if (replacements.has(key) && replacements.get(key) !== choice) throw Error(check.source + ' has duplicate edition selections');
     const old = selected.get(choice);
     if (old && (old.patent_id !== version.patent_id || old.publication_date !== version.publication_date))
-      throw Error(check.selected + ' 版本查询结果冲突');
+      throw Error(check.selected + ' has conflicting edition lookup results');
     replacements.set(key, choice);
     selected.set(choice, version);
   }
@@ -207,7 +207,7 @@ export async function versionSelections(task, dir, scope) {
       (a.publication_date ?? '9999-99-99').localeCompare(b.publication_date ?? '9999-99-99'));
     const notices = [...members.keys()].filter(leadOnly);
     const choices = [...members.keys()].filter(pn => final.has(pn));
-    if (choices.length > 1) throw Error(choices.join(' / ') + ' 同一申请重复选版');
+    if (choices.length > 1) throw Error(choices.join(' / ') + ' select multiple editions of the same application');
     const [choice] = choices;
     const source = notices[0] ?? choice ?? versions[0].publication_number;
     evaluate({ source, selected: choice }, { application_number, versions }, []);
@@ -221,18 +221,18 @@ export async function versionSelections(task, dir, scope) {
     const response = cache.get(check.receipt);
     const item = response?.items?.find(v => publicationKey(v.publication_number) === key);
     const errors = response?.errors?.filter(e => !e.publication_number || publicationKey(e.publication_number) === key);
-    if (!item && !errors?.length) throw Error(check.source + ' 缺少版本查询记录');
+    if (!item && !errors?.length) throw Error(check.source + ' needs an edition lookup record');
     evaluate(check, item, errors);
   }
   for (const { data } of searches) {
     for (const row of data.version_selection?.supplements ?? []) {
       const pn = publicationKey(row.publication_number);
-      if (final.has(pn) && !selected.has(pn)) throw Error(pn + ' 缺少同申请补查依据');
+      if (final.has(pn) && !selected.has(pn)) throw Error(pn + ' needs evidence of a follow-up search for the same application');
     }
   }
   for (const pn of task.publications ?? []) {
     const key = publicationKey(pn);
-    if (replacements.has(key) && replacements.get(key) !== key) throw Error(pn + ' 定稿仍引用被替换的版本');
+    if (replacements.has(key) && replacements.get(key) !== key) throw Error(pn + ' still refers to a superseded edition');
   }
   await verifyCitationSeeds(searches, dir, scope, checks);
   return { replacements, selected, checks };
@@ -251,7 +251,7 @@ export function verifyReport(data) {
   for (const [office, kinds] of Object.entries(leadKinds)) {
     const pattern = new RegExp('\\b' + office + '[ -]*[A-Z]*\\d[\\d -]*(?:' + kinds.join('|') + ')\\b', 'i');
     const match = prose.match(pattern);
-    if (match) throw Error('结论或建议仍引用公告 ' + match[0]);
+    if (match) throw Error('Findings or recommendations still cite the grant ' + match[0]);
   }
 }
 

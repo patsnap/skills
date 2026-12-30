@@ -1,3 +1,3 @@
-# Minimal synthetic example
+# Minimal example (fictional)
 
-One design, two features and one receipt without drawings. CN100A is a test identifier. Practice with the template and task records. Never use these sample judgments for real cases. See calls/cc/response.json for the comparison text, feature-plan.json for the design and report-draft.json for the assessment.
+This fixture contains one scheme, two features and one comparison without images. CN100A is a test identifier. Use the files to learn the field structure. For a live report use the current task's facts and evidence. See `calls/cc/response.json` for the quoted text, `feature-plan.json` for scope and `report-draft.json` for example findings.

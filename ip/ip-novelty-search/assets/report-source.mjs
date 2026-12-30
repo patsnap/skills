@@ -12,7 +12,7 @@ const formats = {
   sourceCharacters: '原文字符{n}', paragraphNumber: '第{n}段', claimNumber: '权利要求{n}', evidenceImage: '图{n}',
 };
 
-function locators(language = 'zh-CN') {
+function locators(language = 'en-US') {
   return evidenceFormatter((key, { n, label } = {}) => {
     if (sectionNames[key]) return staticText(sectionNames[key], language);
     if (key === 'imageOccurrence') {
@@ -129,29 +129,29 @@ export function patentTitle(publication, source, language, translation, required
   const [tag] = Intl.getCanonicalLocales(language?.language ?? language);
   const key = publication + ' titleTranslation';
   if (!source?.trim()) {
-    if (translation != null) throw Error(key + ' 缺少来源标题，不能补造译题');
+    if (translation != null) throw Error(key + ' has no source title to translate');
     return source;
   }
   if (translation != null) {
-    if (translation.source !== source) throw Error(key + ' 原题与当前取文回执不符');
+    if (translation.source !== source) throw Error(key + ' has a source title that differs from the current receipt');
     if (translation.language !== tag || typeof translation.text !== 'string' || !translation.text.trim())
-      throw Error(key + ' 请填写 ' + tag + ' 的完整标题');
+      throw Error(key + ' requires the ' + tag + ' title in full');
   } else if (required) {
-    throw Error(key + ' 请核对原题并填写 ' + tag + ' 的报告标题');
+    throw Error(key + ' requires verification of the original title and a translated ' + tag + ' report title');
   }
   // 旧底稿可能没有逐篇译题。拦截明确的文字混用，同文字语种由作者核对。
   const text = translation?.text.trim() ?? source;
   const eastAsian = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
   if (new Intl.Locale(tag).maximize().script === 'Latn' && eastAsian.test(text) &&
       (text === source.trim() || !/\p{Script=Latin}/u.test(text)))
-    throw Error(key + ' 标题仍含中日韩文字，请核对 ' + tag + ' 译题');
+    throw Error(key + ' still contains CJK characters. Check the ' + tag + ' title translation');
   return text;
 }
 
 export function reportDocument(doc, language, printedFigures, translations) {
   const display = reportReasons(localizeSavedDrawings(doc, language, printedFigures), translations, language);
   if (Array.isArray(doc.applicants) && doc.applicants.length && !doc.scope) {
-    const tag = language?.language ?? language ?? 'zh-CN';
+    const tag = language?.language ?? language ?? 'en-US';
     display.applicantText = doc.applicants.join(/^(zh|ja)\b/i.test(tag) ? '、' : '; ');
   }
   // 稿件只给出简短的未决说明，完整理由保留在已经核验的工作记录中。
@@ -211,25 +211,25 @@ export function indexedDocument(plan, source, summaries, index, language, printe
         sourceId = ev.position?.source_id;
       if (ev.image_label) {
         const fig = figures.find((f) => f.sourceId === sourceId);
-        if (!fig) throw new Error(doc.publication + ' ' + id + ' 缺少引用的原图');
+        if (!fig) throw new Error(doc.publication + ' ' + id + ' is missing a cited original figure');
         fig.anchor ??= id;
         const label = catalogPage(fig.sourceLabel) ? fig.label : imageLabel(ev.image_label);
         fig.citedLabels.add(label);
         return { id, sourceId, label, sha256: fig.sha256, missingReason: fig.missingReason, observation: ev.observation };
       }
       const p = positions.get(sourceId);
-      if (!p || !ev.quote) throw new Error(doc.publication + ' ' + id + ' 缺少带定位的引文');
+      if (!p || !ev.quote) throw new Error(doc.publication + ' ' + id + ' needs a quotation with a location');
       const length = Array.from(ev.quote).length,
         chars = Array.from(p.passage);
       let start = ev.position.start;
       if (start == null) {
         const offset = p.passage.indexOf(ev.quote);
-        if (offset < 0 || offset !== p.passage.lastIndexOf(ev.quote)) throw new Error(id + ' 引文定位不唯一');
+        if (offset < 0 || offset !== p.passage.lastIndexOf(ev.quote)) throw new Error(id + ' has an ambiguous quotation location');
         start = Array.from(p.passage.slice(0, offset)).length;
       }
       const end = ev.position.end ?? start + length;
       if (start < 0 || end > chars.length || chars.slice(start, end).join('') !== ev.quote)
-        throw new Error(id + ' 引文与同版原文不符');
+        throw new Error(id + ' has a quote that differs from the cited edition');
       if (!original) p.ranges.push({ start, end, n, match: n + '-' + i });
       const context = offset => {
         const line = p.rows[p.i + offset]?.segments[0];
@@ -251,15 +251,15 @@ export function indexedDocument(plan, source, summaries, index, language, printe
   const keyed = !Array.isArray(summaries);
   if (!summaries || Object.keys(summaries).length !== plan.features.length ||
       new Set(plan.features).size !== plan.features.length)
-    throw new Error(doc.publication + ' 矩阵摘要与定稿特征数量不符');
+    throw new Error(doc.publication + ' has a different number of summaries and final features');
   doc.features = plan.features.map((feature, i) => {
     const fact = source.effective[feature],
       review = source.reviews?.[feature];
-    if (fact?.feature !== feature) throw new Error(doc.publication + ' 缺少生效判断 F' + (i + 1));
+    if (fact?.feature !== feature) throw new Error(doc.publication + ' needs an effective judgment for F' + (i + 1));
     const note = keyed ? summaries[feature] : null;
     if (keyed && (!Object.hasOwn(summaries, feature) || !note?.text?.trim() ||
         note.fact_sha256 !== factHash(doc.publication, fact)))
-      throw new Error(doc.publication + ' F' + (i + 1) + ' 摘要缺失、错位或已过期');
+      throw new Error(doc.publication + ' F' + (i + 1) + ' has a missing, misplaced or outdated summary');
     const entry = {
       fact,
       title: plan.feature_labels?.[i] || feature,

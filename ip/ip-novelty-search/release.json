@@ -1,7 +1,7 @@
 {
   "schema": "novelty.skill.release.v1",
   "name": "ip-novelty-search",
-  "version": "1.8.179",
+  "version": "1.8.180",
   "minimum_version": "1.0.0",
   "tool_minimum_versions": {
     "get_patent_details": "1.8.19",

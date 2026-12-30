@@ -1,113 +1,43 @@
-# 核对单文件查新报告
+# English report and HTML checks
 
-## 生效事实与复核
+Follow the [shared report workflow](prepare-report.md) with `language` set to `en-US` in `task.json`. Check [display translations](report-localization.md#display-text-and-evidence) before assembly, including `plan.feature_texts`, `plan.feature_labels` and each applicable `reasonTranslations` entry. The same commands, document order, figures and recovery rules apply to every report language.
 
-每个格以正式 CC 为起点。仅对已发起独立复核的格，在 `materials[].reviews[原特征]` 保存完整业务回执及 `comparison_sha256`，`original` 取展开表格并复原引文的原判断。Agent 核读记录另存。
+For each patent with a title, add `documentAnalysis[publication].titleTranslation` to the analysis. Use `{"source":"Exemple de titre original","language":"en-US","text":"Example of an original title"}` as the shape. Copy the exact title from the material into `source`. Reuse the title in the report language for that publication if available, otherwise translate it faithfully. Leave untitled publications untitled. Check the same titles in HTML and Word, keeping evidence, applicants and actual queries intact.
 
-| 复核结果 | 报告采用的事实和证据 |
-|---|---|
-| 维持或改判 | `effective` 取匹配的 `reviewed_comparison`。按 `coverage.limitations` 核对未清条件，改判须有有效复核 |
-| 失败或材料不足 | 保留实际状态，`judgment`、`disclosure_type` 置 `null`。仅在核读同版原件足以沿用 CC 时附 `resolution: {source_id, reason, impact}`，引用本格证据并说明理由和影响 |
+Use [English report writing](report-writing.md) for the wording of findings, risks and limitations. Translate editorial text and labels only. Keep quotations, source IDs, original feature keys and printed captions intact. Display paragraph identifiers as `Description [0038]`, index ordinals as `Description · paragraph 24` and claims as `Claim 1`.
 
-`MaterialInsufficient` 的原回执留在 `ccReceipts`，按 `diagnostics.comparisons` 绑定实际返回的逐项证据，未判定项保留空值。注明受影响文献、关系及判断范围。
+For verified figure designators use `Fig. 4, Fig. 5` or `Fig. 1–3` when all three are visible. For a catalog sheet with only an ordinal use `Drawing sheet N`. Keep the label consistent on the thumbnail, evidence tab and reader.
 
-准备默认报告或客户样版前，按 report-writing.md 的 RPT-1 撰写全部自拟文案。交付前用同一规则核对 HTML 实际显示的文字。
+## Evidence and review
 
-## 封面与结论
+Start every cell from its formal comparison. For independently reviewed cells keep the full receipt and `comparison_sha256` in `materials[].reviews[originalFeature]` and retain the original comparison with restored quotes. Keep the agent's own reading notes separate.
 
-默认封面用报告名称作标题。标题下直接展示综合新创性、新颖性和创造性三项风险。方案总览表只展示主评方案的新颖性、创造性和对应入口。表后一段概述主评方案的改进建议，并链接到第 04 章对应方案。评价边界及已有的检索或材料限制（`notice`）写入附录的「评价范围」，第 01 章分别标注「主评方案」和「次要评价方案」。工作记录中的 `report.headline` 可按下表选用 `assets/report-cover-labels.json` 中对应语言的结论文案。客户样版按其现有栏目表达同样的两项判断。
+- For a valid upheld or changed result use the matching `reviewed_comparison` in `effective` and check `coverage.limitations`. For failed or insufficient reviews retain the actual state and null judgment and disclosure type. To retain a comparison verified against the same original, record `resolution` with the cell's `source_id`, `reason` and `impact`.
+- For `MaterialInsufficient` preserve the receipt and bind actual `diagnostics.comparisons` evidence. Leave unjudged cells null. Apply RPT-25 to affected decisions, matrix entries and appendices. Keep supported cells intact. Distinguish a failed or unperformed comparison from missing disclosure.
+- Check the same effective status on screen, in print and in the evidence dialog. Use the packaged labels for explicit, necessarily implicit, mixed or unspecified disclosure, explicit difference, non-mention and insufficient material. Derive the label from `judgment` and `disclosure_type`. Explain facts and scope in the reason.
+- For `provisional_support` and `inconclusive` under CON-6 provide nonempty `summary`, `reason` with verified locations, `limitation` and `impact`. Use neutral badges and unknown risk. Preserve `doc_pending` and `unresolved`. For unfinished `pending` or `not_assessed` decisions apply CON-7. If the completed search has no eligible sources retain search records, use empty materials, receipts, document lists and routes and mark both findings inconclusive.
 
-| 新颖性 | 创造性 | 文案键 | 简体中文标题 |
-|---|---|---|---|
-| `supported` | `supported` | `primary_both_supported` | 本轮证据支持新颖性与创造性 |
-| `supported` | `risk_identified` | `inventiveness_risk_identified` | 存在创造性风险 |
-| `supported` | `not_supported` | `primary_novel_only` | 具备新颖性，不具备创造性 |
-| `not_supported` | `not_supported` | `primary_not_novel_or_inventive` | 主方案不具备新颖性和创造性 |
+## Cover and chapters
 
-`risk_identified` 只用于创造性。综合风险卡写「存在风险」，创造性卡、方案总览和第 03 章统一写「存在创造性风险」，两张风险卡用 `attention`。用 `summary` 概括组合依据，`routes` 中用 `origin` 引用起点文献，`steps` 或 `reasoning` 的 `sources` 引用组合依据，在 `reasoning` 中写明组合理由。主评方案仍为 `pending` 或 `not_assessed` 时按 CON-7 处理，保留工作稿。
+Check the actual saved file against the same-version template, at matching width when possible. The default `main` has `data-report-part` sections in order: `overview`, `novelty`, `inventiveness`, `recommendations`, `comparison` and `search`. Check the chapter content, type sizes, line spacing, inline styles, logo bytes, reader scripts, CSP hashes and resolved placeholders. Restore missing template files from the active package and regenerate from the final data. For a customer template verify the agreed fields under RPT-22.
 
-## 技术关系对照表状态文案
+- **Cover.** Check the report title, `.report-brand img` and three `.report-risk-card` elements in `#report-cover`. Show overall, novelty and inventive-step risks for the full primary scheme. Align `data-report-risk`, visible wording and the highest applicable risk. Supported and unsupported findings correspond to low and high risk. For `risk_identified` on inventive step use attention styling on both impacted cards, “Risk identified” overall and “Inventive step at risk” consistently in the assessment and overview. Check the primary scheme's feature links and recommendation link even when it is not first. Put scope and `notice` in the appendix.
+- **01 Technical proposal.** Match the primary scope to the cover and matrix. Label primary and secondary schemes and state their limits. Show each F number, short name, full relationship and source link together. Store complete original passages under `passages[source_id]` with `text` and `label`. Verify each `source_positions` range as Unicode code points, start inclusive and end exclusive. Two null offsets mean the whole passage. Label quotation-only material accordingly. Open every original from the hidden `.report-disclosure-library`.
+- **02 Novelty.** Match `data-solution`, `data-novelty` and `data-inventiveness` to each scheme. For each document describe disclosure, then the decisive difference or basis for complete coverage. Use `doc_not_defeating` for a verified necessary difference, `doc_defeating` for complete disclosure, `direct_substitution` for direct substitution, `doc_outside` for date exclusion and `doc_pending` for open issues. Check `data-document-decision` and the closing statement against all rows. Link each publication to its single reader and each decisive relationship to its own evidence. Keep detailed reasoning in chapter 05.
+- **03 Inventive step.** Verify each `report-analysis-route`, its starting reference and every numbered change against paragraphs, claims or figures. Distinguish teachings, common knowledge and engineering inferences. Link each inference to verified facts and explain the complete route once. For risk findings check `summary`, `origin`, step or reasoning `sources` and the combination rationale under CON-3 through CON-5.
+- **04 Recommendations.** Identify the scheme for each recommendation and check the cover link.
+- **05 Comparison.** Show all selected sources together in final order with title, publication or source and date. Check `data-scheme-ids` against each scheme's `feature_numbers`, including shared features. Switch schemes and verify the selected F numbers, both findings and dimmed out-of-scope rows. Compare grouped print rows with the screen matrix.
+- **Appendices.** In A distinguish routes, returns, unique candidates and compared documents. Check actual queries, constraints, citation seeds and returned, removed and new counts or the reason for skipping citations. In B verify selection, reading depth, gaps and source links. Keep detail records in `.report-comparison-depot[hidden]`. Check that chapter 02 and the appendices end at their visible lists when dialogs are closed.
 
-混合文献按[回执组装](prepare-report.md)填写，保持原顺序。逐格核对论文、网页的标题、来源、日期、核读范围与引文位置，点击来源核对外链，点击原文核对离线高亮。所有文献的材料不足说明均按 RPT-25 处理，适用于逐篇判定、对照表和附录。保留其他已判断的格子。
+## Chapter 05 evidence checks
 
-状态标签按当前生效的 CC 或复核回执取值，逐字沿用工具界面的对应文案。简体中文映射如下，其他报告语言沿用工具的同语言文案。客户样版同样适用。
+1. Check each `#comparison [data-unified-matrix]` cell by `data-publication-number`, `data-feature-number` and `data-status`. Open its unique detail row. Match the full scheme requirement to the left column, the short heading to the feature label and facts, effective reason, summary and review record to the selected receipt. Keep superseded evidence labeled with the original decision and the reason for change.
+2. Match each quotation to the exact edition and location. Switch between all cited passages and figures. Check highlights, neighboring paragraphs within section boundaries and the link into the same full-text location. Match the reader's abstract, claims and description in order to `source.sections` after normalizing layout whitespace. Include uncited passages. For partial material state actual coverage. Verify paper and page source links and offline highlights.
+3. Inventory each original comparison's publication, feature, figure and resource before review. Verify bytes under HST-8. Record unavailable originals by full URI in `missingImages`. For each readable printed number use `printedFigures[sha256]` with entries such as `{"text":"FIG. 4","box":[0.38,0.02,0.55,0.06]}` in normalized left, top, right, bottom coordinates. Verify every box visually. Use an empty array for unreadable marks.
+4. Before opening the dialog check every cited thumbnail in `a.report-atomic-thumbnail`, even alongside textual evidence. Match `img[data-report-image]` to the original hash in `report-image-assets`. Check the visible label and target, open the same original, enter full text and return to that feature. Confirm actual image loading. Keep missing-image limits with the affected cell.
 
-| 回执事实 | 固定状态文案 |
-|---|---|
-| `judgment=disclosed`，`disclosure_type=explicit` | 明确公开 |
-| `judgment=disclosed`，`disclosure_type=implicit` | 必要隐含公开 |
-| `judgment=disclosed`，`disclosure_type=mixed` | 明确及必要隐含公开 |
-| `judgment=disclosed`，无 `disclosure_type` | 已公开 |
-| `judgment=not_disclosed` | 未公开 · 明确不同 |
-| `judgment=not_mentioned` | 未提及 |
-| 因材料不足无法确定该格事实 | 材料不足，无法判断 |
-| 比较调用失败，未取得该格结果 | 本次比较失败，未取得结果 |
-| 尚未执行比较 | 尚未比较 |
+## Final file
 
-屏幕矩阵、打印表和证据弹卡使用同一判断及固定文案。公开内容、差异及核查范围写入理由。不以这些说明替换状态标签，也不从理由中的词语补推状态。复核改判时采用生效的 `reviewed_comparison`，原回执单独保存。调用失败或尚未比较时，保留相应的执行状态，人工阅读摘要可作为补查记录。人工阅读摘要不能当作工具判断，调用失败不能记成未提及或材料不足。
+Use the verified display data as the expected plan, solutions, documents, search records and primary scheme name. In a browser parse the complete template with `new DOMParser().parseFromString(source, "text/html")`. Run `checkReportLayout(document, {plan, solutions, documents, search, primarySolution}, template)` on the default output and investigate every issue. For the expected data use the [shared display preparation](prepare-report.md#draft-and-verify).
 
-## 统一生成与核对
-
-默认 HTML 和 Word 按[统一出稿流程](prepare-report.md)生成。本文说明如何检查成品，文中的组件、属性和示例仅供核对。模板缺失、不可读或版本不符时，从当前挂载的同版 Skill 恢复完整文件，用定稿数据重新运行生成器。只看到部分预览时，不要把截断内容写回文件。客户明确指定样版时按 RPT-22 核对其约定栏目。
-
-保留原始 evidence 和独立复核记录。v2 底稿以相对路径保存正式文献的 `ccReceipts`，每篇只选一份生效回执。按 HST-8 从任务目录的 `assets/` 核实原图。确认缺图时，在 `missingImages` 中以完整资源 URI 为键记录原因。旧稿续做只使用有出处的文本、状态、引文定位和原图。翻译见[多语言出稿](report-localization.md)。
-
-**技术方案引文。** 有原始技术方案段落时，在工作记录的 `passages` 中按 `source_id` 保存同版完整段落的 `text` 和位置说明 `label`。原句由定稿特征的 `source_positions` 定位，起止偏移按 Unicode 字符计，左闭右开；两者为空表示引用整段。只有引句时保留已取得的引句，弹卡标为“方案引句”。示例含引文前后文。
-
-**验收实际交付文件。** 将真实任务的定稿特征、方案和逐格证据清单作为预期值，用宿主读取同包完整模板文本，通过浏览器的 `new DOMParser().parseFromString(模板文本, "text/html")` 得到 `template`。在默认版成品中调用 `checkReportLayout(document, {plan, solutions, documents, search, primarySolution}, template)`，其中 `primarySolution` 取定稿的主评方案名称。用 Node 整理预期清单时，先调用 `assets/report-images.mjs` 的 `await prepareReportImages(工作记录, 输入文件所在目录)`，取得已对过回执的 materials，再将其中每篇 material 传给 `assets/report-source.mjs` 的 `indexedDocument(plan, material, 该篇.summaryByFeature ?? 该篇.summaries, 文献序号, reportLanguage(工作记录.language, 工作记录.locale), 工作记录.printedFigures, 该篇.reasonTranslations)`。文献序号从 1 起，`reportLanguage` 取自 `assets/report-language.mjs`。展示理由和证据位置按入口所列的多语言出稿说明填写和核对。返回的问题须逐项核对。客户样版按约定栏目核对。打开一个真实矩阵格，切到原图再进入全文，返回该特征；逐行打开方案原句。
-
-**回读将要交付的文件。** 按实际产物链接对应的路径打开 `report.html`，在其 `<main>` 内检查 HTML 元素。默认版先比对成品与同版模板的内联样式和品牌图片，确认两份文件中的样式文本与 Logo 图像数据分别一致。再核对正文。`#report-cover` 里应有 `.report-brand img` 和三张 `.report-risk-card`；`#comparison [data-unified-matrix]` 中的判断格应逐一对应定稿的文献与特征，带附图引用的格还要有能定位原图的缩略图。版本号、CSS 或阅读器源码都可能在正文被整段替换后继续存在，只检查它们会漏掉白底简稿。若缺组件，核查定稿与同版生成器，重新生成后回读。局部定制只检查保留的组件，客户样版按其本身的结构核对。
-
-**封面与章节。** 确认没有遗留的模板占位符。封面只填主评方案一行，每项特征链接到矩阵。所有评价方案在正文保留，逐方案在第 02 章写入 `data-solution`、`data-novelty` 与 `data-inventiveness`。主评方案不是第一项时，封面两项判断和完整建议链接仍指向它在正文中的实际序号。新颖性与创造性分别写判断、理由和出处，支持 / 不支持分别对应 supported / not_supported、低 / 高风险。综合风险取两项中较高者，未核实的状态如实标记。同步卡片的 data-report-risk 及可见文字。其他报告语言的固定文案在 assets/report-cover-labels.json。正文五章依次写实际技术关系、新颖性、创造性、改进建议和对比矩阵。附录 A 填检索策略与逐次记录，附录 B 填对比文献及核读范围。章内复杂组件可参考 assets/report-parts/ 的 HTML 结构。每个可见结论、条件、矩阵格都须与当前有效复核一致。
-
-**出处和原图。** 引文由正文指向唯一页内目标，例如 `<a href="#ev-1">公开号 · 段号</a>` 对应 `<blockquote id="ev-1" data-publication-number="公开号">连续原句</blockquote>`。按真实公开号、版次、段落或权利要求定位，转义 HTML 特殊字符。矩阵逐格同时标 data-publication-number、data-feature-number、data-status 并写对应的可见状态。对已有材料包沿用有效 evidence_id 和 position。原图按 HST-8 取得并校验。从已验文件读取字节并内嵌到 HTML。默认阅读器在 `report-image-assets` 中按原图哈希保存 data URL，格内缩略图和弹卡通过 `data-report-image` 复用同一份数据。保留模板内嵌的阅读器和 CSP 哈希。客户样版也可用内嵌 img 与页内锚点展示原图。
-
-**主评范围与复核记录。** 封面方案总览、第 01 章的范围和对比矩阵使用同一组主评关系。以餐具收纳方案为例，可写「本次评估的餐具收纳方案包含浮动液位提醒和可更换活性炭模块。液位提醒可通过机械指示窗口或无线通信实现。省略这些模块的基础方案未单独评价。」独立复核按有效回执记录在对比详情。当前 Agent 自行核读原文的记录单列，未完成项注明受影响文献、关系和判断范围。
-
-有可用浏览器时，在交付前分别打开所用模板和实际交付文件，同宽逐章对照。默认版在 `main` 中按序保留 `data-report-part` 为 overview、novelty、inventiveness、recommendations、comparison、search 的六个容器。核对 01 的方案范围、技术关系列表和方案原文弹卡、02 的逐篇对照栏、03 的路径分析、04 的分方案建议、05 的屏幕矩阵与打印分组，以及 search 下 A 的检索记录和 B 的文献核读行。核对实际布局和本案内容，空壳标记不算完成。章节缺失或被替换时，从同一份定稿重新生成后再验。比较成品与所用模板的实际内嵌样式及阅读器文本，并核对下文所列原图。局部定制仅对照客户保留的布局和指定变更，客户样版与其自身对照。
-
-**附图印号。** 打开原图核读印号，按原件 SHA-256 在 `analysis.json` 的 `printedFigures` 中记录实际可见的图号和边界框。坐标依次为左、上、右、下，相对于原图宽高归一化。核对每个框内的印号。看不清时保留空数组，不用图页次序、部件号、文字提及或图形相似性推断印号。多个编号分别列出，只有全部可见才用连续范围。保留每格的原始观察和证据位置。没有可用印号时保留已有图标识，仅有目录页序的按原页序显示。
-
-```json
-{"printedFigures": {"<原图 SHA-256>": [{"text": "FIG. 4", "box": [0.38, 0.02, 0.55, 0.06]}]}}
-```
-
-**05 章格内附图。** 以原始 CC 回执建立「公开号、特征编号、图号与资源引用」清单，先于摘要和复核取图。逐格对照这份清单，即使同格有足够的文字依据也保留附图。复核改判时保留仍支持新判断的图；仅供对照或已被推翻的原图在详情里标明原 CC 的引用及改判原因。对每格实际引用且已取得的附图，在可见矩阵中核对 `a.report-atomic-thumbnail` 的图号、证据目标和内层 `img[data-report-image]` 的原图 SHA-256。格内缩略图和弹卡原图共用同一份内嵌数据。多图逐张展示，同篇其他格子只展示各自引用的图。缺图时按 HST-8 补取，并在对应格说明实际结果。交付前离线打开 HTML，在打开弹卡前逐格核对缩略图和图号，再点击核对同一篇、同一张原图。只有“图1”文字或图片替代文字，均不能算作缩略图已显示。
-
-**05 章矩阵与弹卡取值。** 从定稿 plan.solutions 的 feature_numbers 生成方案选项、判断摘要和逐行归属。默认选中主评方案；切换到其他方案时标明它实际包含的 F 编号和两项定稿判断。共同特征同时归入相应方案，范围外的行保留证据并淡化，打印表逐行标明归属。核对每行的 data-scheme-ids 包含所有适用方案的编号。屏幕矩阵沿用 CC 卡片的读法：公开状态（含明确、必要隐含或两者兼有）、一句话说明对应或缺少什么、格内缩略图、详情入口。完整的生效理由、逐条引文及复核说明放在对应详情行。有复核回执的格展示复核记录。从同一份定稿特征清单取完整技术关系，同时填写矩阵左列和各文献详情行的表头。每个「查看完整对照与依据」链接按该格的公开号和特征编号指向唯一的详情行。「本方案要求」用完整关系，简称留给卡片标题。
-
-**02 逐篇判定。** 每篇一行。先写文献已经公开什么，再用一两句写决定性区别或构成完整公开的依据。公开号打开同篇全文，区别旁的链接直接打开决定性特征的判断或引文。完整 CC 和复核理由留在 05 的详情格。 每篇文献行的 `data-document-decision` 按真实结果填写：已核实必要区别用 `doc_not_defeating`；单篇完整公开、直接置换、日期不合格、待核实分别用 `doc_defeating`、`direct_substitution`、`doc_outside`、`doc_pending`，同时写明状态和依据。只有每一篇都逐篇核实后，才写“下列每篇均存在已核实的必要区别”。某篇构成完整反例时，写清它如何公开整体安排，并相应改写章末提示。公开号链接到该篇唯一的原文阅读器，每篇一份，已有同篇阅读器时共用目标；按实际材料填摘要、权项、说明书和已取得的原图，特征按钮、判断面板、段落位置与原句高亮须成对，材料不足的逐篇判定只写“原文材料不足，暂无法确认该项技术特征。”
-
-逐篇判定行的「关键区别」栏只放对应技术关系或直接引文的入口。指向特征判断格的链接统一写「查看逐项证据」，沿用该篇文献、该项特征的链接目标。直接引用原文或附图时保留段号、权项或图号。整篇专利原文由该行公开号进入。
-
-核对每篇文献的全文阅读器。附录的逐次检索回执与逐篇核读记录放入 `.report-comparison-depot[hidden]`。交付前关闭所有弹卡，检查第二章最后一行和附录列表的结尾，继续滚动应到下一节；再从每篇公开号和记录链接打开对应详情。
-
-从完整对照弹窗的“在报告内查看原文与附图”打开该篇的全文阅读器。对照同版取文回执的 `source.sections`，按原顺序核对全部摘要、权利要求及说明书，按原件段号排版。证据弹卡可显示节选；全文入口应能继续读到未被引用的段落。同篇图文共用位置标识，选中特征或从引文进入时定位到对应段落或附图。交付前按篇对照全文阅读区和取文回执三节正文，忽略排版空白后应逐字相符，再从矩阵点开一条引文验证定位。材料确实只有节选时，入口标明实际可读范围。详情里的公开、未公开、未提及及公开类型沿用该格生效判断和矩阵标签。
-
-**03 创造性路线。** 每条实际路线对应一块 `report-analysis-route`，起点和每项改动分别附自己的段落、权利要求或图号，有几项改动就保留几个编号块。局部路径写“局部改动的判断依据”，方案的完整理由只出现一次。对决定性前提写明来源类型（文献教导、公知常识或工程推断）、证据出处、推导和成立状态，工程推断链接到支持它的已核实事实。论证要求见 comparison.md 的 CON-3 至 CON-5。
-
-- 01 核对方案范围与技术关系行。每项 F 编号、简称、完整关系和方案原文入口同行出现一次；多方案在范围说明中用文字点明各自的限定。逐项引文放入带 `hidden` 的 `.report-disclosure-library`，保留独立目标和原文上下文。打开成品时确认方案名可横排阅读，再点原句核对对应特征。02 保留方案判断、范围和逐篇区别。03 给出最近文献、具体改动、出处和整条路径的判断。04 的建议标明适用方案。
-- 05 的列头列出标题、公开号、日期。每格的弹卡列齐生效的引文与附图，可逐一切换。引文显示同一文献、同一部分实际存在的前后段；在首末段按实际边界结束。完整原文入口定位同一段。标清每格是否独立复核。核对分组打印表的状态和理由与屏幕表一致。
-- 附录 A 区分各路线、回执返回量、去重候选与正式文献。引证检索单列起点公开号、返回数、滤除数和新增数；未执行时写明原因。检索记录展开后能核对实际输入、条件与返回。附录 B 的核对记录说明纳入原因、实际阅读范围及材料缺口。只为实取材料提供原文分区、附图入口和来源链接；未决项按 RPT-25 简述。
-
-## 交付核对
-
-逐方案核对可见标题、理由、建议、矩阵与有效回执。核对每个页内链接：成品中每个片段链接都应命中唯一元素。检查实际原件、遗留模板字段及离线资源。浏览器打开交付文件，从目录进入各章；对默认版核对章节编号、正文与弹卡的实际字号及行高。再从附录 A 打开实际检索输入，从 B 打开核对记录和同版原文。用窄屏和打印预览检查长表与阅读器。只对已执行的核对作说明，保存案件记录、输入版本及交付文件指纹。
-
-### 第 05 章弹卡验收
-
-用最终交付的 HTML 逐格核对，结果按公开号和特征编号记录。可用浏览器批量打开证据卡并读取实际显示的内容。
-
-- 每个对照格都能打开对应文献与特征的卡片。卡片的「本方案要求」有可见正文，并与矩阵左列的完整技术关系一致。「文献事实与判断」与该格生效的 CC 或复核回执一致。按“技术关系对照表状态文案”逐字核对屏幕、打印表和弹卡中的状态标签，具体事实写入理由。
-- 有引用时切换对应的原文和附图，核对同版公开号、引用位置、原句高亮，以及附图能否加载。材料不足的格子沿用固定标签和详情短句。
-- 发现字段为空、内容不符、链接错位或证据打不开时，用原任务数据修复，并重新打开最终文件核对受影响的卡片，再交付。
-
-无浏览器时，逐格追踪目标行，核对完整要求、判断和证据目标。客户样版按其提供的证据入口和具体栏目进行对应检查。
-
-没有可用浏览器时的做法见 [完整查新](full.md)的“环境能力与降级”。有浏览器时，记录实际打开过的交付文件和检查过的交互。
-
-### 有证据局限的判断
-
-按 CON-6 在报告使用 `provisional_support`（阶段性支持）或 `inconclusive`（暂无法确认）。对应判断必须用报告语言提供四个非空字符串。`summary` 写本轮判断，`reason` 写已核实依据和位置，`limitation` 写仍缺什么，`impact` 写它可能怎样改变结论。封面及正文使用对应词表、`neutral` 徽标与 `unknown` 风险状态，不能标低风险。逐篇 `doc_pending`、路线 `unresolved` 原样保留。`pending`、`not_assessed` 仍表示尚未完成工作。
-
-遇到 `MaterialInsufficient`，在 `ccReceipts` 保留原回执，按 `diagnostics.comparisons` 绑定有效证据，未判定项保留空值。没有逐项诊断时不得虚造比较。完成检索后确无合格文献时保留真实检索记录，`materials`、`ccReceipts`、逐篇文献和组合路线用空数组，两项均标为暂无法确认。
+Check every internal link for one target, navigate chapters, inspect narrow and print views, and open the appendix records. Repair mismatches using the current task data, regenerate and retest affected cells. Without a browser trace each target, requirement, judgment and evidence link structurally. Record actual checks by document and feature, input versions and delivered file fingerprints.

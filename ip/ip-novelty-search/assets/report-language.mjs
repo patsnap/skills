@@ -18,7 +18,7 @@ export function localeDraft(tag) {
   return { language, words };
 }
 
-export function reportLanguage(tag = 'zh-CN', locale) {
+export function reportLanguage(tag = 'en-US', locale) {
   const [language] = Intl.getCanonicalLocales(tag);
   if (language === 'zh-CN' || language === 'en-US') return language;
   if (!locale && new Intl.Locale(language).language === 'ja') locale = { language, words: japanese };
@@ -44,7 +44,7 @@ export function reportLanguage(tag = 'zh-CN', locale) {
   return { language, words };
 }
 
-export function labelsFor(language = 'zh-CN') {
+export function labelsFor(language = 'en-US') {
   if (typeof language !== 'object') return coverLabels[language];
   return Object.fromEntries(Object.entries(coverLabels['zh-CN']).map(([key, text]) => [key, language.words[text]]));
 }

@@ -88,25 +88,25 @@ def check_html(path, docs, count, keys, language):
     # 所有语言的样式和交互脚本均以同一个结构模板为准。
     template = Page.read(Path(__file__).with_name("report-template.html"))
     if language and language.lower() != (page.language or "").lower():
-        yield "报告语言与定稿不符"
+        yield "Report language differs from the final data"
     if not page.styles or page.styles != template.styles:
-        yield "内嵌样式与随包模板不符"
+        yield "Embedded styles differ from the bundled template"
     if not page.logo or page.logo != template.logo:
-        yield "封面品牌图与随包模板不符"
+        yield "Cover logo differs from the bundled template"
     parts = "overview novelty inventiveness recommendations comparison search search-strategy search-results"
     if page.sections != parts.split():
-        yield "正文五章及两个附录缺失或顺序不符"
+        yield "Missing or misplaced chapters or appendices"
     if not page.main or page.ids["report-cover"] != 1 or page.cards != 3:
-        yield "缺少默认报告容器、封面或三张风险卡"
+        yield "Missing report container, cover or risk cards"
     if not page.scripts or page.scripts != template.scripts or page.ids["report-image-assets"] != 1:
-        yield "离线交互脚本与模板不符或缺少图片库"
+        yield "Offline reader scripts differ from the template or the image library is missing"
     targets = {f"#comparison-d{d}-f{f}" for d in range(1, len(docs) + 1) for f in range(1, count + 1)}
     if not page.matrix or page.notes != len(targets) or page.targets != Counter(targets):
-        yield "对照表、逐格短句或证据入口与定稿不符"
+        yield "Comparison table, cell summaries or evidence links differ from the final data"
     elif any(page.ids[target[1:]] != 1 for target in targets):
-        yield "逐格证据目标缺失或重复"
+        yield "Missing or duplicate cell evidence targets"
     if any(key in text for text in page.text for key in keys):
-        yield "正文出现非专利内部标识"
+        yield "Internal non-patent identifiers found in the report"
 
 
 def content(node):
@@ -174,50 +174,50 @@ def check_word(path, docs, count, keys):
         body = ET.fromstring(doc.read("word/document.xml"))
         rels = ET.fromstring(doc.read("word/_rels/document.xml.rels"))
         if not numbered_footers(doc, body, rels):
-            yield "正文页脚缺少页码域"
+            yield "Missing page number field in the body footer"
         if "word/header1.xml" not in doc.namelist():
-            yield "缺少模板页眉或页脚"
+            yield "Missing template header or footer"
         for name in doc.namelist():
             if re.fullmatch(r"word/(?:header|footer)\d+\.xml", name):
                 part = ET.fromstring(doc.read(name))
                 if re.search(r"\{\{\w+\}\}", content(part)):
-                    yield f"{name} 残留模板占位符"
+                    yield f"{name} still contains template placeholders"
     text = content(body)
     if any(key in text for key in keys):
-        yield "正文出现非专利内部标识"
+        yield "Internal non-patent identifiers found in the report"
     names = [node.get(W + "name") for node in body.iter(W + "bookmarkStart")]
     embeds = {node.get(R + "embed", "") for node in body.findall(".//{*}blip")}
     # 附录 C 随正文实际嵌入的附图生成。目录项数与文档中的一级标题逐一核对。
     headings = [p for p in body.iter(W + "p") if p.find(f"{W}pPr/{W}pStyle[@{W}val='Heading1']") is not None]
     if len(headings) != (8 if any(key.startswith("ccImage") for key in embeds) else 7):
-        yield "正文或附录不完整"
+        yield "Incomplete report body or appendices"
     targets = {a.get(W + "anchor") for a in body.iter(W + "hyperlink") if W + "anchor" in a.attrib}
     if len(names) != len(set(names)) or targets != set(names):
-        yield "内部链接目标缺失或书签重复"
+        yield "Missing internal link target or duplicate bookmark"
     entries = [p for p in body.iter(W + "p") if p.find(f"{W}pPr/{W}pStyle[@{W}val='TOC1']") is not None]
     if len(entries) != len(headings) or any(
         node.tag in {W + "hyperlink", W + "fldChar", W + "instrText", W + "fldSimple", W + "tab"}
         for entry in entries
         for node in entry.iter()
     ):
-        yield "目录应仅列出纯文本的章节和附录标题"
+        yield "The contents must list only plain chapter and appendix titles"
     for i, (entry, heading) in enumerate(zip(entries, headings)):
         # 前五章显示编号和标题，附录省略本地化的“附录”前缀。
         title = content(heading).split()
         if i >= 5:
             title = title[1:]
         if len(title) < 2 or content(entry).split() != title:
-            yield "目录文字与章节不匹配"
+            yield "Contents do not match the chapter titles"
             break
     images = {rel.get("Id") for rel in rels if rel.get("Target") == "media/eureka.png"}
     if not images.intersection(embeds) or "{{block." in text:
-        yield "缺少模板封面图或正文未填完"
+        yield "Missing cover image or incomplete report body"
     urls = {rel.get("Id"): rel.get("Target") for rel in rels if rel.get("TargetMode") == "External"}
     links = {(content(a), urls.get(a.get(R + "id"))) for a in body.iter(W + "hyperlink")}
     for i, source in enumerate(docs, 1):
         if not source.get("literature") and source.get("detail_url"):
             if (source["publication_number"], source["detail_url"]) not in links:
-                yield f"D{i} 缺少同版公开号链接"
+                yield f"D{i} needs a link to the same publication edition"
     groups = []
     for table in body.iter(W + "tbl"):
         rows = table.findall(W + "tr")
@@ -234,10 +234,10 @@ def check_word(path, docs, count, keys):
             or any(len(cell.findall(W + "p")) < 2 for cell in row.findall(W + "tc")[1:])
             for row in rows[1:]
         ):
-            yield "对照表缺少特征行、判断或短句"
+            yield "Missing feature rows, judgments or summaries in the comparison table"
     expected = list(range(1, len(docs) + 1))
     if groups != [expected[i : i + 3] for i in range(0, len(expected), 3)]:
-        yield "对照表文献分组或顺序不符"
+        yield "Comparison documents are grouped or ordered incorrectly"
 
 
 def main():
@@ -265,11 +265,11 @@ def main():
         elif path.suffix.lower() == ".docx":
             issues = check_word(path, docs, count, keys)
         else:
-            parser.error("只支持 HTML 或 DOCX")
+            parser.error("Only HTML and DOCX files are supported")
         errors.extend(f"{path.suffix} {error}" for error in issues)
     if errors:
         raise SystemExit("\n".join(errors))
-    print(f"结构核对通过，{len(args.files)} 个文件，{len(docs)} 篇文献，{count} 项特征")
+    print(f"Structure verified for {len(args.files)} file(s), {len(docs)} document(s) and {count} feature(s).")
 
 
 if __name__ == "__main__":

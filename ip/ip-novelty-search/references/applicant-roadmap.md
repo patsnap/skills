@@ -1,35 +1,22 @@
-# 申请人技术路线图
+# Applicant technology roadmap
 
-按 [INT-6](intake.md#int-6-可选路线图) 记录用户的明确选择。沿用 INT-5、14 确认的申请人口径、领域、IPC 和日期边界，续跑从记录恢复。单独交付《申请人技术路线图报告》。
+Record explicit selection under [INT-6](intake.md#int-6-optional-roadmap) and preserve the applicant scope, field, IPC and dates under INT-5 and INT-14. Restore them on resume. Deliver a separate Applicant Technology Roadmap.
 
-## 取材
+## Evidence and matrix
 
-主任务检索和取文时同步核实主体、公开日期、技术方案和代表图。可选本轮全部相关文献，正式对比名单仍由主任务确定。正式 CC 后与主任务共用 [HST-1](host-protocol.md) 的轮次和各类调用额度。定稿后只整理已有材料。
+Verify applicants, dates, implementations and figures alongside the search. Draw from all relevant results while keeping the main comparison list unchanged. After formal comparison share the [HST-1 budget](host-protocol.md) with the main task. Use saved material only after finalization.
 
-## 矩阵
+Follow the requested layout. By default retain all selected applicant columns in the requested order or by priority and one row per comparable problem, mechanism or contribution. Verify entities before grouping. Label additional applicants only when in scope and directly supported.
 
-用户指定布局优先。默认保留全部选定申请人列，按指定顺序或关注度排列。按已核实主体归组。范围允许且有直接证据时，可另列并注明补充主体。每行比较同一技术问题、实现路径或独立技术点，同方向的不同实现并列说明。
+- List each publication separately with its kind code, verified date, short title, mechanism, cited claim, paragraph or abstract, reading depth and labeled thumbnail. Limit abstract-based findings to that abstract. Merge equivalent arrangements with all identifiers. Dates establish publication order. Technical progression requires direct evidence.
+- For empty cells state that this search included no representative publication for that direction. Record gaps. Keep unverified applicants or dates in the work record and treat gaps that could change a comparison as decisive.
+- Inspect one original figure from the exact edition, or two to compare states. Verify labels and relationships against the text. Use the text for parameters, performance and mechanisms. Label thumbnails with publication and figure numbers. Save originals, file references and available `image_id`, `asset_ref` or `image_ref`. Explain missing figures and verify dependent findings before inclusion.
 
-| 单元格情况 | 填写内容 |
-|---|---|
-| 有代表文献 | 按篇列含种类代码的公开号、核实的公开日、方案短标题、结构或步骤及配合、图号和缩略图、原文位置及阅读深度。多篇分条列出 |
-| 仅核读摘要 | 标明阅读范围，只描述摘要支持的关系 |
-| 检索后未纳入文献 | 写“本轮未纳入该方向代表文献”，注明已知缺口 |
-| 主体或日期待核实 | 文献留工作记录，若缺口可改变主体或方向的比较结果，按决定性材料缺失处理 |
+## Delivery
 
-归类与技术关系均须定位到实际读过的权项、说明书段落或摘要。相同技术安排可合并，保留各版公开号。日期表示公开先后，技术演进须有直接证据。
+Save a separate HTML matrix with embedded figures, horizontal scrolling, original or current applicant scope, field, IPC, dates, sources and limits. Optional Markdown retains the same cells. Check all rows, columns, citations, images and local paths. Save updates in separate roadmap files and source lists. Keep the main report unchanged.
 
-### 代表图
+Record scope and verified sources in `roadmap-result.json`.
 
-1. 每格通常选同版原图一张，对照状态可选两张。打开原图，对照正文核实图号、标号和配合关系。参数、性能和机理以正文为据。
-2. 缩略图标公开号和实际图号。保存原件、文件引用和可用的 `image_id`、`asset_ref` 或 `image_ref`。
-3. 缺图时写“未取得可用代表附图”及原因，保留文字支持的关系。依赖该图的关系补核后再纳入。
-
-## 独立交付
-
-单独生成内嵌原图的 HTML，说明原始或当前申请人口径、范围、来源和覆盖限制。默认宽表横向滚动，保留格内附图。可另存同行列的 Markdown 编辑稿。核对主体、方向、各格依据和缺图说明，检查列数、图号、图片路径和本地文件。更新仅写入路线图自己的新文件和来源清单，保留查新报告及其判断。
-
-将范围、核实来源及以下结果写入 `roadmap-result.json`。
-
-- `complete`：全部主体和方向已处理，文献与关系有依据，导出检查通过。注明无代表文献或缺少辅助图的格子。保存文件路径，提供普通链接，用户要求时再打开。
-- `failed`：决定性材料未核实或导出失败。保留原范围，记录原因并说明路线图未交付。主报告照常交付。用户要求补做时另立关联任务，保留原文件和原任务已用额度。
+- `complete` with paths when all selected rows and columns are covered, entries supported and export verified. Explained empty cells and missing auxiliary images are acceptable. Provide a link and open only on request.
+- `failed` with reasons if decisive evidence is unverified or export fails. Retain the scope, explain the missing roadmap and deliver the main report independently. Handle a later retry as a linked task, preserving prior files and budget usage.

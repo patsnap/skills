@@ -162,7 +162,7 @@ def table(weights, rows, headers=None, *, layout="list", inset=0):
         ]
     for i, row in enumerate(rows):
         if len(row) != len(widths):
-            raise ValueError("表格列数与表头不符")
+            raise ValueError("Table column count differs from the header")
         head = headers and i == 0
         contents = [c[0] if isinstance(c, tuple) else c for c in row]
         compact = all(len(re.sub(r"<[^>]*>", "", c)) < 150 for c in contents)
@@ -280,7 +280,7 @@ class Report:
         if not re.fullmatch(r"https?://[^\s]+", href) or (
             not original_url and not href.startswith("https://")
         ):
-            raise ValueError("来源链接格式错误")
+            raise ValueError("Invalid source link")
         key = self.links.setdefault(href, f"refLink{len(self.links)}")
         return f'<w:hyperlink r:id="{key}">{run(label, BLUE, size)}</w:hyperlink>'
 
@@ -805,7 +805,7 @@ class Report:
         }
         self.chapters = list(self.data["chapters"])
         if len(self.chapters) != len(slots):
-            raise ValueError("报告章节与 Word 模板不匹配")
+            raise ValueError("Report sections differ from the Word template")
         blocks = {}
         for slot, (_, title) in zip(slots, self.chapters):
             values[slot] = title
@@ -858,6 +858,9 @@ class Report:
 
         for name in ("word/document.xml", "word/header1.xml", "word/footer1.xml", "docProps/core.xml"):
             xml = files[name].decode()
+            if name == "docProps/core.xml":
+                # 作者和最后修改者共用本次报告的本地化名称。
+                xml = xml.replace("Eureka 专利查新", "Eureka {{caption}}")
             if name == "word/document.xml":
                 # 模板横幅改为约 3:1，右侧标志的外框和图片同步等比缩放。
                 xml = xml.replace('w:w="5852"', 'w:w="7314"').replace('w:w="3900"', 'w:w="2438"')
@@ -869,7 +872,7 @@ class Report:
                 )
             xml = re.sub(r"<w:p><w:r><w:t>\{\{block\.(\w+)\}\}</w:t></w:r></w:p>|\{\{(\w+)\}\}", fill, xml)
             if name == "word/document.xml" and used != blocks.keys():
-                raise ValueError("Word 模板缺少正文段落")
+                raise ValueError("The Word template has no body paragraph")
             files[name] = xml.encode()
         name = "word/_rels/document.xml.rels"
         files[name] = files[name].replace(b"</Relationships>", ("".join(rels) + "</Relationships>").encode())
@@ -885,7 +888,7 @@ class Report:
                 node.get(W + "anchor") for node in body.iter(W + "hyperlink") if W + "anchor" in node.attrib
             }
             if check.testzip() or len(set(anchors)) != len(anchors) or targets != set(anchors):
-                raise ValueError("Word 文件或内部跳转校验失败")
+                raise ValueError("Word file or internal link validation failed")
 
 
 if __name__ == "__main__":

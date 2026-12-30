@@ -1,36 +1,47 @@
 {
   "schema": "novelty.report-data.v2",
-  "ccReceipts": ["report-cc.json"],
-  "language": "zh-CN",
-  "title": "集水结构示例报告",
-  "scope": "格式示例",
+  "ccReceipts": [
+    "report-cc.json"
+  ],
+  "language": "en-US",
+  "title": "Controlled test report",
+  "scope": "Fictional test fixture",
   "overview": {
-    "title": "集水结构",
-    "lead": "导流槽连接集水盒。",
-    "problem": "集中收集滴水。"
+    "title": "Water collection",
+    "lead": "The channel feeds the collector.",
+    "problem": "Collect drips."
   },
   "passages": {
-    "intake-1": { "text": "本例用于收集滴水。导流槽连接集水盒。集水盒可以抽出。", "label": "方案第 1 段" }
+    "intake-1": {
+      "text": "Example. The channel feeds the collector.The collector slides out.",
+      "label": "Example paragraph 1"
+    }
   },
   "plan": {
     "features": [
-      "导流槽连接集水盒。"
+      "The channel feeds the collector."
     ],
     "feature_labels": [
-      "汇流入口"
+      "Inlet"
     ],
     "feature_evidence": [
       {
-        "feature": "导流槽连接集水盒。",
-        "source_quote": "导流槽连接集水盒。",
-        "source_positions": [{ "source_id": "intake-1", "start": 9, "end": 18 }]
+        "feature": "The channel feeds the collector.",
+        "source_quote": "The channel feeds the collector.",
+        "source_positions": [
+          {
+            "source_id": "intake-1",
+            "start": 9,
+            "end": 41
+          }
+        ]
       }
     ],
     "solutions": [
       {
-        "name": "集水结构",
+        "name": "Water collection",
         "kind": "primary",
-        "description": "导流槽连接集水盒。",
+        "description": "The channel feeds the collector.",
         "feature_numbers": [
           1
         ]
@@ -39,30 +50,30 @@
   },
   "materials": [
     {
-      "publication_number": "示例文献",
-      "title": "沥水架示例",
+      "publication_number": "CONTROLLED",
+      "title": "Controlled drying rack",
       "publication_date": "",
-      "patent_text": "导流槽通至集水盒。",
+      "patent_text": "The channel drains into the collector.",
       "source_index": {
         "paragraph1": {
           "kind": "text",
           "section": "DESC",
-          "location": "示例说明书",
+          "location": "Description [0001]",
           "start": 0,
-          "end": 9
+          "end": 38
         }
       },
       "images": [],
       "effective": {
-        "导流槽连接集水盒。": {
-          "feature": "导流槽连接集水盒。",
+        "The channel feeds the collector.": {
+          "feature": "The channel feeds the collector.",
           "judgment": "disclosed",
           "disclosure_type": "explicit",
-          "reason": "导流槽通至集水盒。",
+          "reason": "The channel drains into the collector.",
           "evidence": [
             {
-              "location": "示例说明书",
-              "quote": "导流槽通至集水盒。",
+              "location": "Description [0001]",
+              "quote": "The channel drains into the collector.",
               "position": {
                 "source_id": "paragraph1"
               }
@@ -73,29 +84,34 @@
     }
   ],
   "documentAnalysis": {
-    "示例文献": {
+    "CONTROLLED": {
       "summaries": [
-        "导流槽通至集水盒。"
+        "The channel drains into the collector."
       ],
-      "relevance": "导流路径对应。"
+      "relevance": "The drainage paths match.",
+      "titleTranslation": {
+        "source": "Controlled drying rack",
+        "text": "Controlled drying rack",
+        "language": "en-US"
+      }
     }
   },
   "images": {},
   "solutions": [
     {
-      "name": "集水结构",
+      "name": "Water collection",
       "novelty": {
         "status": "not_supported",
-        "reason": "示例文献公开了本例唯一的必要关系。",
+        "reason": "CONTROLLED discloses the sole required relationship.",
         "documents": [
           {
-            "publication": "示例文献",
+            "publication": "CONTROLLED",
             "status": "doc_defeating",
-            "known": "导流槽通至集水盒。",
-            "difference": "导流槽与集水盒的连接关系相同。",
+            "known": "The channel drains into the collector.",
+            "difference": "The connection is identical.",
             "references": [
               {
-                "label": "汇流入口",
+                "label": "Inlet",
                 "href": "#comparison-d1-f1"
               }
             ]
@@ -104,11 +120,11 @@
       },
       "inventiveness": {
         "status": "not_supported",
-        "reason": "同一方案的新颖性不成立。",
+        "reason": "The same scheme lacks novelty.",
         "routes": []
       },
       "advice": {
-        "lead": "补充接口说明。",
+        "lead": "Describe the interface.",
         "items": []
       }
     }

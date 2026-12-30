@@ -21,7 +21,7 @@ function acceptsImageUri(uri, receiptAsset) {
 }
 
 function at(items, index) {
-  if (!Number.isInteger(index) || index < 0 || index >= items.length) throw Error('无效的 CC 回执索引');
+  if (!Number.isInteger(index) || index < 0 || index >= items.length) throw Error('Invalid CC receipt index');
   return items[index];
 }
 
@@ -48,10 +48,10 @@ function imagePositions(publication, images) {
 function receiptDocuments(payload) {
   const rows = payload?.results;
   if (!Array.isArray(rows) && !['cc-table-v1', 'cc-table-v2'].includes(rows?.format))
-    throw Error('需要完整 CC 表或已展开的 CC 回执');
+    throw Error('Provide a complete CC table or an expanded CC receipt');
   function unpack(row) {
     const keys = at(rows.headers, row[0]);
-    if (row.length !== keys.length + 1) throw Error('CC 行与表头不符');
+    if (row.length !== keys.length + 1) throw Error('CC row does not match the header');
     return Object.fromEntries(keys.map((key, i) => [key, row[i + 1]]));
   }
   return (Array.isArray(rows) ? rows : rows.documents)
@@ -84,14 +84,14 @@ function receiptDocuments(payload) {
         return { ...cell, feature: at(rows.features, cell.feature), evidence };
       });
       if (!d.result && !cells.some(cell => cell.judgment === null))
-        throw Error('未决文献诊断缺少待核特征');
+        throw Error('Pending document diagnostics must identify the unresolved features');
       const patent = document.patent;
       if ((patent?.publication_number && d.publication_number &&
            publicationKey(patent.publication_number) !== publicationKey(d.publication_number)) ||
           (patent?.patent_id && d.patent_id && patent.patent_id !== d.patent_id))
-        throw Error('CC 回执中的文献标识冲突');
+        throw Error('Conflicting document identifiers in the CC receipt');
       if (d.source && (patent?.publication_number || d.publication_number || d.patent_id || patent?.patent_id))
-        throw Error('文献来源与专利标识冲突');
+        throw Error('Document source conflicts with the patent identifier');
       const publication = d.source ? literatureKey(d.source) : patent?.publication_number || d.publication_number;
       const positions = imagePositions(document.evidence_publication_number || publication, images);
       return { publication, source: d.source, document, unresolved: !d.result, patentId: patent?.patent_id || d.patent_id, assets, labels, cells, positions };
@@ -123,7 +123,7 @@ function originalHash(cell, original, fail) {
 function checkVerdict(cell, fact, original, review, publication) {
   const same = (a, b) => a.feature === b.feature &&
     (a.judgment ?? null) === (b.judgment ?? null) && (a.disclosure_type ?? null) === (b.disclosure_type ?? null);
-  const fail = () => { throw Error(publication + ' ' + cell.feature + ' 的判断、证据或复核关联与回执不符'); };
+  const fail = () => { throw Error(publication + ' ' + cell.feature + ' has a judgment, evidence or review link that differs from the receipt'); };
   if (original && !same(cell, original)) fail();
   if (!review) {
     if (!same(cell, fact)) fail();
@@ -157,7 +157,7 @@ function checkVerdict(cell, fact, original, review, publication) {
 export function verifyOriginal(bytes, asset) {
   if ((asset.size_bytes != null && bytes.length !== asset.size_bytes) ||
       'image:' + createHash('sha256').update(bytes).digest('hex') !== asset.ref)
-    throw Error('原图长度或 SHA-256 与回执不符 ' + asset.uri);
+    throw Error('Figure size or SHA-256 differs from the receipt for ' + asset.uri);
   return bytes;
 }
 
@@ -175,12 +175,12 @@ export async function readComparisonReceipt(directory, path) {
       payload.data?.status === 'failed';
     if (payload.contract_version !== 1 || typeof payload.correlation_id !== 'string' ||
         (!failedComparison && !['ok', 'partial', 'empty'].includes(payload.status)) || !payload.data)
-      throw Error('CC 回执版本、状态或数据无效');
+      throw Error('Invalid CC receipt version, status or data');
     business = payload.data;
   }
   const documents = receiptDocuments(business);
   if (payload.status === 'error' && documents.some(d => !d.unresolved))
-    throw Error('失败回执不能作为已完成的比较');
+    throw Error('A failed receipt cannot establish a completed comparison');
   return { business, documents };
 }
 
@@ -190,16 +190,16 @@ export function factHash(publication, fact) {
 
 export async function collectReportImages(data, directory) {
   if (!data.ccReceipts?.length) {
-    if (data.schema === 'novelty.report-data.v2' && data.materials?.length !== 0) throw Error('缺少定稿 CC 回执 ccReceipts');
+    if (data.schema === 'novelty.report-data.v2' && data.materials?.length !== 0) throw Error('Specify final CC receipts in ccReceipts');
     return { required: [], materials: data.materials };
   }
   if (!['novelty.report-data.v1', 'novelty.report-data.v2'].includes(data.schema))
-    throw Error('不支持的报告记录版本');
-  if (!Array.isArray(data.materials)) throw Error('ccReceipts 需要逐篇 materials');
+    throw Error('Unsupported report data version');
+  if (!Array.isArray(data.materials)) throw Error('ccReceipts requires materials for each document');
   const required = new Map();
   const seen = new Set();
   const sources = new Map(data.materials.map((source) => [publicationKey(source.publication_number), { ...source }]));
-  if (sources.size !== data.materials.length) throw Error('重复文献');
+  if (sources.size !== data.materials.length) throw Error('Duplicate document');
   for (const path of data.ccReceipts) {
     const { documents } = await readComparisonReceipt(directory, path);
     for (const doc of documents) {
@@ -207,20 +207,20 @@ export async function collectReportImages(data, directory) {
       if (!source) continue;
       if (data.ccByPublication && data.ccByPublication[source.publication_number] !== path) continue;
       if (doc.source || source.literature) {
-        if (!doc.source || !source.literature || source.reviews) throw Error('文献来源不符');
+        if (!doc.source || !source.literature || source.reviews) throw Error('Document source mismatch');
         const verified = literatureMaterial(doc);
         for (const key of Object.keys(verified))
-          if (fingerprint([verified[key]]) !== fingerprint([source[key]])) throw Error('核读材料与比对回执不符 ' + key);
+          if (fingerprint([verified[key]]) !== fingerprint([source[key]])) throw Error('Reviewed material differs from the comparison receipt for ' + key);
       }
       if (doc.unresolved) source.comparisonState = 'failed';
       if (doc.patentId && source.patent_id && doc.patentId !== source.patent_id)
-        throw Error('CC 与报告的专利 ID 冲突 ' + doc.publication);
+        throw Error('CC and report patent IDs differ for ' + doc.publication);
       const compared = doc.document.patent;
       if ((compared?.publication_date && compared.publication_date !== source.publication_date) ||
           (doc.document.evidence_publication_number &&
            publicationKey(doc.document.evidence_publication_number) !== publicationKey(doc.publication)))
-        throw Error(doc.publication + ' 比对与取文的公开日或引文版本冲突');
-      if (seen.has(source)) throw Error('请选择唯一生效 CC 回执 ' + doc.publication);
+        throw Error(doc.publication + ' has conflicting publication dates or citation editions in the comparison and read receipts');
+      if (seen.has(source)) throw Error('Select one effective CC receipt for ' + doc.publication);
       seen.add(source);
       const assets = new Map(doc.assets.map((a) => [a.uri, a]));
       const savedFigures = new Map((source.images || []).map((f) => [f.uri, f]));
@@ -231,17 +231,17 @@ export async function collectReportImages(data, directory) {
         features.size !== data.plan.features.length ||
         data.plan.features.some((f) => !features.has(f))
       )
-        throw Error('CC 与报告特征清单不符 ' + doc.publication);
+        throw Error('CC and report feature lists differ for ' + doc.publication);
       for (const cell of doc.cells) {
         const { feature } = cell;
         const fact = source.effective[feature];
-        if (!fact) throw Error('CC 特征与报告不符 ' + doc.publication + ' ' + feature);
+        if (!fact) throw Error('CC and report features differ for ' + doc.publication + ' ' + feature);
         const review = source.reviews?.[feature];
         const original = review?.original || source.original_comparisons?.find((c) => c.feature === feature);
         checkVerdict(cell, fact, original, review, doc.publication);
         // 新底稿逐格核对完整理由、引文及定位，历史底稿保留原校验口径。
         if (data.ccByPublication || data.documentAnalysis?.[doc.publication]?.summaryByFeature) {
-          const fail = () => { throw Error(doc.publication + ' 的生效事实与回执不符'); };
+          const fail = () => { throw Error(doc.publication + ' has effective facts that differ from the receipt'); };
           const baselineFact = review ? original : fact;
           if (!baselineFact || originalHash(cell, baselineFact, fail) !== fingerprint(baselineFact)) fail();
           if (review?.reviewed_comparison && fingerprint(review.reviewed_comparison) !== fingerprint(fact)) fail();
@@ -252,14 +252,14 @@ export async function collectReportImages(data, directory) {
         const originalIds = cited(cell);
         const saved = new Set(cited(baseline));
         for (const id of originalIds) {
-          if (!saved.has(id)) throw Error(doc.publication + ' ' + feature + ' 遗漏原始 CC 附图 ' + id);
+          if (!saved.has(id)) throw Error(doc.publication + ' ' + feature + ' omits the original CC figure ' + id);
         }
         for (const sourceId of new Set([...originalIds, ...cited(fact), ...cited(original)])) {
           const image = doc.positions.get(sourceId);
           const uri = image?.uri ?? sourceId;
           const owner = /^patent:\/\/patent_id\/([^/]+)\//.exec(uri)?.[1];
           if (owner && source.patent_id && owner !== source.patent_id)
-            throw Error(doc.publication + ' 引用的附图或 PDF 页与取文版本不符');
+            throw Error(doc.publication + ' cites a figure or PDF page from a different edition');
           const previous = savedFigures.get(uri);
           const receiptAsset = assets.get(uri);
           const asset = receiptAsset || previous;
@@ -269,18 +269,18 @@ export async function collectReportImages(data, directory) {
             !/^image:[a-f0-9]{64}$/.test(ref) ||
             !Object.hasOwn(extensions, asset?.mime_type)
           )
-            throw Error('缺少有效的原图回执 ' + uri);
+            throw Error('Missing valid receipt for original figure ' + uri);
           if ((image && (image.asset_ref || image.ref) !== ref) ||
               (previous?.ref && previous.ref !== ref) || (previous?.sha256 && 'image:' + previous.sha256 !== ref))
-            throw Error('原图哈希冲突 ' + uri);
+            throw Error('Conflicting original figure hashes for ' + uri);
           const label = image?.label || doc.labels.get(uri) || previous?.label;
-          if (!label) throw Error('缺少附图标识 ' + uri);
+          if (!label) throw Error('Missing figure identifier for ' + uri);
           figures.set(sourceId, { sourceId, uri, ref, label, mime_type: asset.mime_type });
           const existing = required.get(uri);
           if (existing && (
             existing.ref !== ref || existing.mime_type !== asset.mime_type ||
             (existing.size_bytes != null && asset.size_bytes != null && existing.size_bytes !== asset.size_bytes)
-          )) throw Error('原图回执冲突 ' + uri);
+          )) throw Error('Conflicting original figure receipts for ' + uri);
           required.set(uri, { ...asset, uri, ref, size_bytes: asset.size_bytes ?? existing?.size_bytes });
         }
       }
@@ -288,7 +288,7 @@ export async function collectReportImages(data, directory) {
     }
   }
   for (const source of sources.values())
-    if (!seen.has(source)) throw Error('缺少正式比较回执 ' + source.publication_number);
+    if (!seen.has(source)) throw Error('Missing formal comparison receipt for ' + source.publication_number);
   return { required: [...required.values()], materials: [...sources.values()] };
 }
 
@@ -306,7 +306,7 @@ export async function prepareReportImages(data, directory) {
       if (error.code !== 'ENOENT') throw error;
       const reason = data.missingImages?.[asset.uri];
       if (typeof reason !== 'string' || !reason.trim())
-        throw Error('尚未下载引用原图 ' + file + '（' + asset.uri + '）');
+        throw Error('Download the cited original figure ' + file + ' (' + asset.uri + ')');
       missing.set(asset.uri, reason.trim());
       continue;
     }

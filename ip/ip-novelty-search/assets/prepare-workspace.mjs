@@ -10,12 +10,14 @@ import { exclusion, leadOnly, publicationScope, verifyPublication, versionSelect
 export async function prepareWorkspace(input) {
   const dir = dirname(resolve(input));
   const task = await readJson(dir, resolve(input));
+  const language = task.working_language ?? task.language ?? 'en-US';
+  const message = (cn, en) => /^en(?:[-_]|$)/i.test(language) ? en : cn;
   const cited = new Set(task.publications.map(publicationKey));
   const scope = publicationScope(task, task.analysis ? await readJson(dir, task.analysis) : {});
   const { replacements, selected } = await versionSelections(task, dir, scope);
   const details = new Map(), applicants = new Map();
   for (const pn of cited) {
-    if (leadOnly(pn)) throw Error(pn + ' 仅供追查，请更正定稿清单');
+    if (leadOnly(pn)) throw Error(pn + message(' 仅供追查，请更正定稿清单', ' is a lead only. Correct the final selection.'));
   }
   for (const path of task.details ?? []) {
     let detail;
@@ -32,12 +34,12 @@ export async function prepareWorkspace(input) {
         applicants.set(source.patent_id, { pn, names: source.applicants });
       if (!selected.has(pn) && !cited.has(pn)) continue;
       verifyPublication(source, scope, selected.get(pn));
-      if (details.has(pn) && details.get(pn).patent_id !== source.patent_id) throw Error(pn + ' 取文 ID 冲突');
+      if (details.has(pn) && details.get(pn).patent_id !== source.patent_id) throw Error(pn + message(' 取文 ID 冲突', ' has conflicting IDs in the material receipts.'));
       details.set(pn, source);
     }
   }
   for (const pn of selected.keys()) {
-    if (!details.has(pn)) throw Error(pn + ' 缺少所选正式版的取文回执');
+    if (!details.has(pn)) throw Error(pn + message(' 缺少所选正式版的取文回执', ' is missing the selected publication receipt.'));
   }
   const rows = new Map();
   const papers = new Map();
@@ -46,10 +48,10 @@ export async function prepareWorkspace(input) {
     const type = data?.search_type ?? search.search_type;
     if (status === 'error' || status === 'empty' || type === 'website') continue;
     if (type === 'paper') {
-      if (!Array.isArray(data?.papers)) throw Error('论文检索回执不完整，请核对任务清单');
+      if (!Array.isArray(data?.papers)) throw Error(message('论文检索回执不完整，请核对任务清单', 'Incomplete paper search receipt. Check the task manifest.'));
       for (const row of data.papers) {
         const { paper_id, title, journal, publication_date } = row;
-        if (!paper_id?.trim()) throw Error('检索回执缺少论文标识');
+        if (!paper_id?.trim()) throw Error(message('检索回执缺少论文标识', 'Missing paper ID in the search receipt.'));
         if (!papers.has(paper_id)) {
           papers.set(paper_id, {
             paper_id,
@@ -64,7 +66,7 @@ export async function prepareWorkspace(input) {
       }
       continue;
     }
-    if (!Array.isArray(data?.patents)) throw Error('检索回执不完整，请核对任务清单');
+    if (!Array.isArray(data?.patents)) throw Error(message('检索回执不完整，请核对任务清单', 'Incomplete search receipt. Check the task manifest.'));
     for (const hit of data.patents) {
       const original = publicationKey(hit.publication_number);
       const replacement = replacements.get(original);
@@ -72,13 +74,13 @@ export async function prepareWorkspace(input) {
       const row = replacement ? details.get(replacement) : hit;
       const { patent_id, publication_number } = row;
       const key = publicationKey(publication_number);
-      if (!key || !patent_id) throw Error('检索回执缺少专利标识');
+      if (!key || !patent_id) throw Error(message('检索回执缺少专利标识', 'Missing patent ID in the search receipt.'));
       const detail = details.get(key);
       if (detail && (detail.patent_id !== patent_id ||
           (row.publication_date && row.publication_date !== detail.publication_date)))
-        throw Error(key + ' 工作空间与取文版本冲突');
+        throw Error(key + message(' 工作空间与取文版本冲突', ' differs between the workspace selection and the material receipt.'));
       if (exclusion(detail ?? row, scope, cited.has(key))) {
-        if (cited.has(key)) throw Error(key + ' 不符合定稿范围');
+        if (cited.has(key)) throw Error(key + message(' 不符合定稿范围', ' falls outside the final scope.'));
         continue;
       }
       // 旧任务可能有同号异 ID 的预览，保持首条身份。已选版本的冲突由上方取文核验拦截。
@@ -98,7 +100,7 @@ export async function prepareWorkspace(input) {
   for (const [key, source] of details) {
     if (!cited.has(key) && !selected.has(key)) continue;
     const { patent_id, publication_number, publication_date, title } = source;
-    if (!patent_id) throw Error(key + ' 缺少正式版 ID');
+    if (!patent_id) throw Error(key + message(' 缺少正式版 ID', ' has no ID for the selected edition.'));
     if (!rows.has(key)) rows.set(key, { patent_id, publication_number, cited: cited.has(key) });
     const item = rows.get(key);
     if (publication_date) item.publication_date = publication_date;
@@ -109,7 +111,7 @@ export async function prepareWorkspace(input) {
     if (match?.pn === key) row.applicants ??= match.names;
   }
   return {
-    language: task.working_language ?? task.language ?? 'zh-CN',
+    language,
     patents: [...rows.values()],
     ...(papers.size ? { papers: [...papers.values()] } : {}),
   };
@@ -117,7 +119,7 @@ export async function prepareWorkspace(input) {
 
 if (process.argv[1] && pathToFileURL(realpathSync(process.argv[1])).href === import.meta.url) {
   const [input, output] = process.argv.slice(2);
-  if (!input || !output) throw Error('用法：node prepare-workspace.mjs task.json workspace-input.json');
+  if (!input || !output) throw Error('Usage: node prepare-workspace.mjs task.json workspace-input.json');
   const args = await prepareWorkspace(input);
   await writeFile(output, JSON.stringify(args) + '\n', { flag: 'wx', mode: 0o600 });
   console.log(args.patents.length + (args.papers?.length ?? 0));

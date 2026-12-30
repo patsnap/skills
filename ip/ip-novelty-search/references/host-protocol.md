@@ -1,123 +1,68 @@
-# 调用、记录与续跑
+# Keeping and recovering evidence
 
-### HST-1 补证与定稿预算
+### HST-1 Follow-up budget
 
-**默认零次补证、零次独立复核。** 读完整批 CC，逐篇核对未决项的影响。已有日期合格的单篇完整反例时，直接给出对应否定结论。某篇已有足以排除完整公开的有效区别时，其余疑点只在可能影响创造性等独立判断时核查。
+Read the entire CC batch. Default to zero follow-up calls. First check the saved publication, citations, operating conditions and images. Reconcile conflicting values against the same object, units, context and original table. Keep any unresolved conflict.
 
-1. **先回读**。核对已有请求和回执，回读同版正文、引文与图。证据编号或工况缺失时校对原引用。数值冲突核对对象、单位、上下文及原表，仍矛盾时保留冲突。
-2. **确定范围**。仅当能指出公开版本、特征、缺哪段原文或哪张图页、可能改变哪项结论时，做最多一轮定点核查。限于相关版本和位置，记录缺口、已查位置、发现及结论影响。
-3. **沿用额度**。每批首次发出即计数，含失败。HST-4 超限拆出的子批共用原批额度。换关联号、入口及续跑均沿用已耗轮次和各类次数。沿用工具超时，补证不另设总时限。
+Only pursue a specific publication, feature and missing passage or figure that could change a finding. Allow **one targeted round** at most.
 
-| 同一轮内的操作 | 上限与条件 |
-|---|---|
-| 定点取文 | 1 批，仅补缺的同版材料 |
-| 补做 CC | 共 1 批。失败项按 HST-5 恢复，已成功篇仅在新增材料或输入修正影响判断时更新 |
-| 独立复核 | 5 条，仅限同时满足 CMP-7 两项条件的格 |
+- One batch of reads limited to the missing material.
+- One batch of affected comparisons including HST-5 retries. Revisit successful items only with new evidence or corrected inputs affecting the finding.
+- Five individual reviews meeting both CMP-7 conditions.
 
-没有明确核查方向、没有新增有效证据、疑点已解决或本轮完成，任一成立即结束补证，按 CON-6、7 定稿交付。
+Count each request on dispatch, including failures. Only size-related splits under HST-4 share the original batch allowance. Carry usage across IDs, entry points and resumes. Keep tool timeouts without an overall deadline. Stop when the issue is resolved, there is no precise lead or new evidence, or the round ends. Record locations, findings and impact. Deliver under CON-6 and CON-7.
 
-### HST-2 判断职责
+### HST-2 Responsibilities
 
-Agent 决定路线、阅读深度和综合判断。使用当前连接的原生 MCP 取材、逐篇 CC 和按 CMP-7 复核。按同一限定和原文解决冲突，区分固有能力、实际操作和改造后能力。缺少能力时按[环境能力与降级](full.md#环境能力与降级)处理，版本不兼容时记录所需能力和实际错误。
+The agent selects routes, reading depth and conclusions. Use native tools for evidence, CC and targeted review. Apply the [shared web search criteria](retrieval.md#search-routes) only before formal CC. After CC use HST-1. Keep web patent leads as publication numbers, relationships and verified findings. Apply the [chat citation rule](full.md#search-and-ranking) to report links. Cite non-patent sources directly.
 
-**来源选择**。正式 CC 前按[共享检索策略](retrieval.md#organize-retrieval)的“公网补查”判断是否查网及何时停止。正式 CC 后只按 HST-1 补证。
+Native paper and web search and CC retrieval of their originals are part of the normal workflow. Apply the external lookup limits to additional public searches. Use patent review only for patents.
 
-公网专利线索只记完整公开号、待核关系和核实结果。报告沿用[对话中的专利引用](full.md#检索与排序)的同版智慧芽链接规则。非专利资料保留原始出处。
+### HST-3 Task files
 
-原生论文和网页检索、CC 内部取文属于常规流程。公网补查规则适用于额外检索。单条复核工具仅用于专利。
+Keep original inputs, scope, working and report languages, ordered feature plan and candidates, evidence index, review outcomes and final findings with their versions. Save the verified deliverables in the user-visible workspace under RPT-29.
 
-### HST-3 工作文件
+Save complete inputs, raw receipts and attachments separately for each call. Follow HST-4 for reads and comparisons. Record the call ID, time and status. Read the original JSON and images from these files for analysis, retries, resumption and reporting.
 
-沿用本次任务目录，保存原始交底、范围、语言、日期边界、统一特征、正文及图、候选排序、检索、CC、复核、草稿和报告。按 RPT-33 将同一方案的 CC、复核和报告绑定到同一输入、材料和特征版本。配置和诊断留作审计。
+### HST-4 Native results
 
-每次调用分别保存完整入参、原始回执和附件，记录调用 ID、时刻与状态。取文和技术比对按 HST-4 存档。核读、重试、续跑和出稿均从文件读取原始 JSON 和图片。
+**Reading and comparison.** Always use Code Mode for `get_patent_details` and `compare_technical_disclosure_to_solution`, including follow-ups, continuations and retries. If Code Mode is unavailable, defer these calls, report gaps and continue independent work.
 
-只有默认取文正文和目录时，批量 CC 按编号提交，由工具根据固定特征选图并下载。已有原图时保存并复用原件和图号。
+1. Use [callSaved](save-receipt.md) for each tool call in the same `exec`. The bundled `assets/save-receipt.mjs` writes the full input and raw result including errors and attachment descriptors to `calls/<ID>/request.json` and `response.json` in the task workspace. Only `RECEIPT_OK` confirms both files were reopened, parsed and matched byte for byte.
+2. Give each actual call a new ID. On storage failure rewrite only the cached request and receipt with their original ID. Use verified files as evidence. Reject text marked `chars truncated`. If storage still fails, report the affected documents and gaps and continue independent work.
+3. **Oversized receipt.** Split only when a verified receipt contains `structuredContent.error.code=PAYLOAD_TOO_LARGE`. Halve a multi-item `requests` (reading) or `patents` (comparison) array in order. Keep other inputs except for the `retry_from` update in step 4. Automatically retry both halves and recurse only on batches returning the same code. Stop on an oversized single document, check saved same-edition material, record a reading gap or comparison failure and continue with the other documents.
+4. Keep successful batches and match exact editions in original candidate order. Interpret CC `index` within each independent batch and list its receipt separately in `ccReceipts`. For split same-group retries with `retry_from`, proceed sequentially using the latest complete merged receipt under HST-5. Handle per-document failures under HST-5.
 
-### HST-4 原生结果与用户记录
+If a card is unavailable or fails to display, explain the display gap, summarize what was checked and continue from the successful receipt.
 
-**取文和技术比对**。`get_patent_details` 和 `compare_technical_disclosure_to_solution` 的首调、补取、续读和重试一律用 Code Mode。缺少 Code Mode 时暂停这些调用，说明缺口并继续独立步骤。
+Write each `purpose` in up to 500 characters. Save submitted and executed queries, constraints, pagination and preview gaps. Distinguish Boolean matches, semantic returns and documents actually read. Follow [shared progress guidance](retrieval.md#progress-updates).
 
-1. 每次调用按[固定保存函数](save-receipt.md)在同一 `exec` 内用 `callSaved` 调用工具。由 `assets/save-receipt.mjs` 将完整入参和原始返回对象（含错误和附件描述）写入任务工作区 `calls/<ID>/request.json` 和 `response.json`。脚本从磁盘回读、解析并逐字节核对两份文件，收到 `RECEIPT_OK` 才算保存成功。
-2. 每次实际调用使用新 ID。保存失败只用原 ID 重写同一份缓存请求和回执。只用通过校验的文件作为依据。带 `chars truncated` 的文本不可用。保存仍失败时说明受影响的篇目和缺口，继续独立步骤。
-3. **回执超限**。仅在已校验回执中读到 `structuredContent.error.code=PAYLOAD_TOO_LARGE` 时拆批。将多篇的 `requests`（取文）或 `patents`（比对）按原顺序对半拆分，除第 4 步的 `retry_from` 外保留其余参数，自动重试两半。仅对再次返回该错误码的子批递归处理。单篇仍超限时停止该篇，核对已有同版材料，记录取文缺口或比对失败，继续其余篇目。
-4. 保留成功子批，按原候选顺序和精确版本归并。各独立 CC 子批的 `index` 仅在本批内有效，出稿逐批列入 `ccReceipts`。带 `retry_from` 的同组重试拆批时，按 HST-5 串行接续最新完整合并回执。逐篇失败按 HST-5 处理。
+Read 1–5 publications per `get_patent_details` call. Match batches to candidates and exact editions, check omissions and rank under CMP-3. Follow HST-1 for reads after formal comparison.
 
-宿主按当前连接的声明展示卡片。卡片未声明或显示失败时，说明显示情况，概括查证目标、发现和范围，沿用成功回执和附件继续。
+### HST-5 Resume and reuse
 
-每次查询的 `purpose` 用最多 500 字说明查证目标，检索条件写入实际参数。并行查询也逐次留存目的、提交式、执行式、范围、分页和预览缺口供附录复用。区分布尔命中数、语义返回数、实际已读数。每轮按[过程汇报](retrieval.md#communicate-progress)概括实际发现、缺口和下一步。
+Check remaining HST-1 limits first. Resume from saved inputs and receipts. Preserve successful work and distinguish execution errors from missing material.
 
-`get_patent_details` 每批 1～5 篇，按原候选和精确版本归并，核对遗漏后按 CMP-3 统一排序。正式 CC 后的取文计入 HST-1。
+#### Pending work and reuse
 
-### HST-5 恢复与复用
+While a call with a cell ID is running, wait 10–30 seconds at a time within the original deadline. Once a receipt requests further reading, follow PDF continuation below. Reuse verified originals by publication and fingerprint. Keep all retrieved figures, numbers and locations. When inputs, evidence, rules or model configuration affect a decision, retain history and update affected work only.
 
-按当前状态选读。正式 CC 后先核对 HST-1 剩余额度，名单及追加条件按 CMP-3。
+#### Partial CC failure
 
-#### 等待与续跑
+1. Check each `results[i].error`. For transient `retryable=true` failures reuse the original single identifier. For material errors supply missing or corrected same-edition evidence. Check invalid identifiers and exact-version misses before correcting them. After access or quota recovery, compare separately.
+2. After formal CC, charge the retry against the single HST-1 comparison batch on dispatch and record the remaining budget. Retry within the group only with a `retry_token` and a unique match to a recoverable failed column. For papers and pages reuse the exact source metadata and text matching the returned hash. For eligible recovery without a token, unmatched corrections, changed sources or affected successes, use a separate batch within HST-1. For a group retry pass the latest complete business object containing `retry_token` unchanged as `retry_from`. Use `structuredContent.data` or legacy `structuredContent`, preserving signatures, defaults and table encoding. Keep the disclosure, features, languages and evidence mode.
+3. Retain the request and receipt chain. Use `retried_indices` for original columns. For legacy dual identifiers without indices count a separate publication-number retry only if that column changed. Use the original request and receipt for successes and the actual retry request with the merged original `index` for retries.
 
-- **请求在途**。同篇等待原请求返回或超时。有 cell ID 时每次 `wait` 10～30 秒，保持原工具期限。已返回含 `reading` 的待续读回执时，按下方 PDF 续读步骤处理。
-- **超时或部分失败**。立即说明影响及下一步，保留成功项，只恢复失败项。分开记录执行错误和材料缺口。MCP 重启后从任务文件恢复未完成项。
-- **已有材料**。按公开号与原件指纹复用，保留全部已取图片、图号及定位。选图时记录已选、未选和理由，缺页定点补取。交底、证据、规则或模型配置发生影响判断的变化时，旧回执留档，仅更新受影响的比较和复核。
+#### Figures and PDF continuation
 
-#### 同组 CC 重试
+For supplied patent material obtain the same publication’s complete directory. Select `image_ids` by textual references. For known physical pages alone send `image_ids=[]` and `pdf_pages`. Verify actual originals, labels, views and hashes. Recover missing or invalid assets from the same publication.
 
-1. 留存首批及每轮真实请求和完整回执。逐篇检查 `results[i].error`，`retry_token` 只表示组内有可恢复项。
+When tool-assisted reading is necessary, fetch with `image_ids=[]` and `include_pdf=true`. For single CC or review send the same text and `original_reading={pdf_uri,pdf_ref}` with optional physical `pages`. Read top-level `reading` on the CC envelope or directly on the review receipt. When both CC statuses are `pending`, inspect the returned `reading.status` for the next step. On `continue` or `ready_to_compare` use the latest `reading.checkpoint` and original evaluation inputs. Finish CC from `results[0]` as `complete` or `failed`. Report gateway denials separately and leave affected cells open.
 
-   | 失败项 | 下一步 |
-   |---|---|
-   | `retryable=true` 的暂时故障 | 仅重试该篇，优先沿用原单一标识。多个失败项可合批 |
-   | `retryable=false` 且需补证 | 查已有原文、引用和证据冲突，取得新增同版材料后带入恢复 |
-   | 编号无效或精确版本零命中 | 先核实标识，发现错误时修正 |
-   | 鉴权或额度被拒 | 恢复服务条件后单独发起比较 |
+### HST-6 Finalize
 
-2. 正式 CC 后，重试请求发出即计入 HST-1 的一批 CC，记录扣减后的剩余额度。仅在有 `retry_token` 且目标唯一匹配原组可恢复失败列时做同组重试。非专利沿用该列的来源元数据和同一哈希对应的原文。缺少凭据且满足恢复条件、更正后无法匹配原列、来源已变或需更新成功篇时，在 HST-1 额度内另批提交受影响项。同组重试把上轮带 `retry_token` 的**完整业务对象原样**传入 `retry_from`。标准回执取 `structuredContent.data`，历史回执取 `structuredContent`。保留签名、缺省字段、原始表格编码，沿用交底、特征、语言和依据模式。每轮接续最新完整回执。
-3. 按返回的原顺序完整矩阵和 `retried_indices` 记录实际重试的原始列。旧回执缺列号且同时提交 ID 和公开号时，仅当公开号列结果变化才另记一次重试。报告中沿用成功篇原请求和原回执，重试篇用本次真实请求与合并回执里的原始 `index`。
+Prefer complete successful receipts for the same publication and features. For equal completeness use the latest, logging replacements. Bind the chosen receipts and matching reviews in the [task manifest](prepare-report.md#effective-receipts). Check material versions and relocate changed citations. Verify date eligibility, decisive differences, implications, effective findings under CMP-7 and remaining gaps per scheme. A verified complete counterexample settles its scope despite unrelated gaps. Apply CON-2 through CON-7 before writing the report.
 
-#### 自带图文与缺页
+### HST-8 Hand off original figures
 
-- 自带专利图文送 CC 前，按原公开号用 `get_patent_details` 取得完整目录。沿权项、说明书和图表引用选 `image_ids`。只需 PDF 原页时同时传 `image_ids=[]`、`pdf_pages`。保留目录，按实际线路上限核对目标图和候选图总量。恢复失败篇时只提交所需资源引用、原正文、公开号和固定特征。
-- 决定性图须核对实际图像的图号、对象、视图和资源哈希。目录只有公式或表格、缺所需绘图时，补读同一公开版本的 PDF 原页，保留补图前后的材料回执及版本。
-- 附件为空、格式不符、指纹不一致或决定性图页未读时记材料缺口。重新获取同版原件，核验并实际读过后引用。仅卡片显示失败按 HST-4 继续。
-
-#### 工具定位与 PDF 续读
-
-已知图号或物理页时优先直接定点取回核读。确需工具定位补读时，取文传 `image_ids=[]`、`include_pdf=true`。单篇 CC 或复核传同版正文和 `original_reading={pdf_uri,pdf_ref}`，可加已知物理 `pages`。
-
-- **单篇 CC**。`reading` 在 `results` 外壳顶层。外壳及 `results[0]` 均为 `pending` 时尚无 `result`，按 `reading.status` 续跑。结束后按 `results[0]` 的 `complete` 或 `failed` 处理。
-- **复核**。从回执顶层直接取 `reading`。
-- **继续**。`continue` 或 `ready_to_compare` 时，用完整回执中最新的 `reading.checkpoint` 和原评价输入继续，已提交页无需重填。待补页和缺口用于恢复，图页观察仅作核查线索。正式事实按 CMP-5～7 验收。网关策略拒绝时单独上报，相关格留空。
-
-### HST-6 定稿操作
-
-1. **选有效回执**。同版重复取文保留原图。相同公开版本和特征的 CC 优先选完整成功结果，同等完整度选最后一次并记录替换。将选用的回执和匹配的逐格复核按[生效依据](prepare-report.md#确定逐篇生效依据)写入清单。材料版本不同时核对选用依据，重新定位受影响的引证。失败、超期和取消回执留档。
-2. **逐方案核对**。逐篇列出日期合格文献的决定性区别、隐含公开、实际核读位置及剩余缺口。按 CMP-7 记录每个复核疑点、处理结果和影响。清单生成失败或关键原图未交接时按受影响方案补齐。仍可能翻转结论的疑点标待复核。
-3. **分项定稿**。按 CON-2～7 核对单篇反例、比较完成情况及各自证据边界。其他缺口保留具体影响。确认有效判断后由 Agent 编写报告，核对材料关联并按 RPT-29 验收。
-
-诊断评测中，整权核对、必要复核或决定性图片有缺口时，按各项结论自己的证据范围判断，材料不足可保留未知，执行故障单列。
-
-### HST-8 材料交接
-
-**确定范围**。按有效证据逐格列出公开号、图号、原图 `uri`、`ref` 和 `mime_type`，保留格与图的对应关系。图号按原图识别，目录序号用于定位，目录 `url` 仅标记来源。只有目录、描述缺字段或旧 URI 已失效时，按同版 `image_ids` 用 `get_patent_details` 补取文件描述，使用回执的资源 URI，核对原有长度和 SHA-256。
-
-比对与复核优先交接已取得的候选原图全集。超预算时按文献均衡分配，优先决定性关系和可能的反证。保存完整目录、未交接清单和取舍原因，按需定点补读。
-
-**按宿主保存**。优先复用当前工作区中已按回执校验的原图。
-
-- **CCH** 按实际引用的资源 URI 去重，用当前任务的 `worker.save_mcp_resource` 逐项取原件写入工作区。普通调用和 Code Mode 的 `exec` 使用以下四个字段。
-
-   ```js
-   text(await tools.worker__save_mcp_resource({
-     server: serverName,                   // 返回这张图的实际 MCP 服务名
-     uri: asset.uri,                       // 取图回执中的完整资源 URI
-     expected_size_bytes: asset.size_bytes,
-     expected_sha256: asset.ref.slice("image:".length)
-   }))
-   ```
-
-   `asset` 取自匹配 URI 的原图描述，`ref` 格式为 `image:<64位十六进制 SHA-256>`。数据出稿时把 `report-data.json` 放在工作区根目录，`ccReceipts` 用相对路径。可在该目录用 Node 运行 `assets/worker-image-requests.mjs`，按实际服务名生成参数清单。缺工具时记录能力缺口。
-- **Codex Code Mode** 按[原图交接示例](codex-images.md)运行 `assets/codex-image.mjs`。先列待取原图，再在同一代码块将 `read_mcp_resource` 完整结果经标准输入交给脚本，只返回文件校验摘要。
-- **其他宿主或自定义出稿** 沿用已有连接和交接方式，将完整资源保存为同样的本地文件。
-
-**核验与缺图**。核对回执相对路径 `path`（`assets/<sha256>.<图片扩展名>`）、`size_bytes` 和 `sha256` 与原图 MIME、字节数和哈希匹配后嵌图。每格保留原公开号、图号和证据位置，同一原件可复用。保留已验文件，仅补取受影响的图。
-
-仍缺可核验原图时，保留回执和引用，对应格写明公开号、图号和原因。已有记录证明确实读过该图时写「比对已核读，报告未嵌入原图」。判断依赖缺图且缺乏其他充分证据时标待核实，按 HST-6 定稿。非决定性缺图按影响范围记录，正文已充分证明的事实仍可用。
+For each effective image citation bind the publication, figure label, URI, MIME, size and SHA-256. Reuse verified originals. In CCH call worker.save_mcp_resource with server, uri, expected_size_bytes and expected_sha256 from the file descriptor. In Codex Code Mode, follow [Save original figures](codex-images.md) to pipe full resource results to `assets/codex-image.mjs` before any chat output. Verify the saved relative path, size and digest. Share identical bytes across references. Fetch missing descriptors by image_ids on the same publication. For a missing original, identify the publication, figure and reason. Distinguish an image read during comparison but unavailable for embedding from an unread figure. Qualify only findings that depend on the missing evidence.

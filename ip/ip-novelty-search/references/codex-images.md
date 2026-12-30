@@ -1,11 +1,9 @@
-# Codex Code Mode 原图交接 / Save original figures
-
-在同时提供 `read_mcp_resource`、`exec_command` 和 `write_stdin` 的 Codex Code Mode 中使用。任务根目录的 `report-data.json` 按相对路径指向定稿 CC 回执。将示例前三项替换为当前服务名、任务根目录和本包脚本路径。原件由代码直接送入接收脚本的标准输入，对话只输出保存摘要。
+# Save original figures
 
 In Codex Code Mode, set the active server, task directory and bundled script below. Resolve the final CC receipts relative to `report-data.json`. Stream originals directly to the receiver via stdin. Emit only save summaries.
 
 ```js
-// 替换为当前任务的实际值 / Use actual task values.
+// Use actual task values.
 const server = 'SERVER';
 const workdir = '/TASK';
 const script = '/SKILL/assets/codex-image.mjs';
@@ -36,7 +34,5 @@ for (const uri of JSON.parse(list.output)) {
   catch { text({uri, saved: false}); }
 }
 ```
-
-重跑 `--missing` 只补未通过校验的图。清单为空后用同目录生成报告，核对最终 HTML 的嵌图字节与原回执。若运行时不提供完整结果或仍有缺图，按 HST-8 记录受影响的格和结论范围。
 
 Rerun `--missing` to retry only unresolved figures. When empty, generate the report in the same workspace and verify embedded bytes against receipts. Apply HST-8 to any remaining gap.
