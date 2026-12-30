@@ -1,6 +1,6 @@
 # Patsnap IP Skills
 
-This directory contains free patent search and seven professional workflows from the Patsnap IP Plugin, each available in English and Simplified Chinese. Telecom patent drafting is available in Simplified Chinese. Workflows imported from Skill Hub remain in [`open-platform/`](../open-platform/).
+This directory contains free patent search, novelty search and six professional workflows from the Patsnap IP Plugin, each available in English and Simplified Chinese. Telecom patent drafting is available in Simplified Chinese. Workflows imported from Skill Hub remain in [`open-platform/`](../open-platform/).
 
 Install all IP skills:
 
@@ -13,11 +13,11 @@ npx skills add patsnap/skills/tree/main/ip --all
 | Type | Count | Notes |
 |---|---:|---|
 | Free patent search | 2 | English and Simplified Chinese. |
-| Patsnap IP Plugin workflows | 14 | Seven workflows in two languages. |
+| Patsnap IP Plugin workflows | 12 | Six workflows in two languages. |
 | Telecom patent drafting | 1 | Simplified Chinese. |
 | Design FTO search | 2 | English and Simplified Chinese. |
-| Prior art search V2 | 2 | English and Simplified Chinese. |
-| Total skill directories | 21 | |
+| Novelty Search | 2 | English and Simplified Chinese. |
+| Total skill directories | 19 | |
 
 ## Available Skills
 
@@ -25,18 +25,21 @@ npx skills add patsnap/skills/tree/main/ip --all
 |---|---|---|
 | `free-patent-search` | `free-patent-search-zhcn` | Patent search powered by Patsnap's free MCP, covering novelty search, FTO analysis, invalidation search, competitive intelligence, legal-status checks, and portfolio research. |
 | [`ip-innovation-harvesting`](ip-innovation-harvesting/SKILL.md) | [`ip-innovation-harvesting-zhcn`](ip-innovation-harvesting-zhcn/SKILL.md) | Identify candidate inventions from R&D materials and recommend how to validate them. |
-| [`ip-novelty-search`](ip-novelty-search/SKILL.md) | [`ip-novelty-search-zhcn`](ip-novelty-search-zhcn/SKILL.md) | Find and compare prior art; assess novelty and inventive step separately. |
+| [`ip-novelty-search`](ip-novelty-search/SKILL.md) | [`ip-novelty-search-zhcn`](ip-novelty-search-zhcn/SKILL.md) | Search patents, papers and web pages with the novelty-search-v2 MCP and compare evidence for novelty and inventive step. |
 | [`ip-fto-search`](ip-fto-search/SKILL.md) | [`ip-fto-search-zhcn`](ip-fto-search-zhcn/SKILL.md) | Screen patent risks for a defined product and jurisdiction and produce claim charts. |
 | [`ip-eou-investigation`](ip-eou-investigation/SKILL.md) | [`ip-eou-investigation-zhcn`](ip-eou-investigation-zhcn/SKILL.md) | Investigate evidence that third-party products may use the user's own patents. |
 | [`competitive-patent-analysis`](competitive-patent-analysis/SKILL.md) | [`competitive-patent-analysis-zhcn`](competitive-patent-analysis-zhcn/SKILL.md) | Explain one company's strongest technology directions and representative patents. |
 | [`ip-portfolio-analysis`](ip-portfolio-analysis/SKILL.md) | [`ip-portfolio-analysis-zhcn`](ip-portfolio-analysis-zhcn/SKILL.md) | Plan filing priorities, technical directions and jurisdictions. |
 | [`patent-search-report-reviewer`](patent-search-report-reviewer/SKILL.md) | [`patent-search-report-reviewer-zhcn`](patent-search-report-reviewer-zhcn/SKILL.md) | Review the search strategy, evidence and conclusions of an existing report. |
 | — | [`sep-drafting-zhcn`](sep-drafting-zhcn/SKILL.md) | Draft claims, descriptions, abstracts and figures for Chinese telecom patent applications. Requires a configured SEP service. |
-| [`novelty-search-v2`](novelty-search-v2/SKILL.md) | [`novelty-search-v2-zhcn`](novelty-search-v2-zhcn/SKILL.md) | Search patents, papers and web pages with the novelty-search-v2 MCP and compare evidence for novelty and inventive step. |
+
+## Novelty Search
+
+The `ip-novelty-search` and `ip-novelty-search-zhcn` skills require the `novelty-search-v2` MCP service for the full workflow. Configure it separately from the IP Plugin connector.
 
 ## Patsnap IP Plugin Workflows
 
-These seven workflows come from [Patsnap IP Plugin v1.0.3 (English)](https://github.com/patsnap/ip-plugin/tree/v1.0.3-en/plugins/patsnap-ip/skills) and [v1.0.3 (Simplified Chinese)](https://github.com/patsnap/ip-plugin/tree/v1.0.3-cn/plugins/patsnap-ip/skills), under the Apache License 2.0. The license accompanies each directory. Chinese copies use a `-zhcn` skill identifier here so both editions can be installed together.
+These six workflows come from [Patsnap IP Plugin v1.0.3 (English)](https://github.com/patsnap/ip-plugin/tree/v1.0.3-en/plugins/patsnap-ip/skills) and [v1.0.3 (Simplified Chinese)](https://github.com/patsnap/ip-plugin/tree/v1.0.3-cn/plugins/patsnap-ip/skills), under the Apache License 2.0. The license accompanies each directory. Chinese copies use a `-zhcn` skill identifier here so both editions can be installed together.
 
 Installing these directories as standalone skills does not configure their MCP server. If you already use the plugin, reuse its authorized `patsnap-ip` connection. Otherwise, add the corresponding MCP endpoint in your host and complete the Patsnap sign-in when prompted:
 

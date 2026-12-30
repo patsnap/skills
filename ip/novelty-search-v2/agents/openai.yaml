@@ -1,4 +1,0 @@
-interface:
-  display_name: "Prior Art Search V2"
-  short_description: "Search patents, papers and web pages and compare evidence."
-  default_prompt: "$novelty-search-v2"
