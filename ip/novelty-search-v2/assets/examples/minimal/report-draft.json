@@ -1,0 +1,52 @@
+{
+  "title": "Fictional report format example",
+  "language": "en-US",
+  "report": {
+    "feature_plan_file": "feature-plan.json",
+    "primary_solution": "Complete container",
+    "status": "complete",
+    "publication_date": "2020-01-01",
+    "headline": "Fictional example — not an investigation result",
+    "findings": [
+      {
+        "solution": "Complete container",
+        "novelty": {
+          "status": "not_supported",
+          "reason": "Both relationships are explicitly disclosed in the synthetic paragraph [0010].",
+          "whole_disclosure": "CN100A",
+          "arrangement_reason": "The same example paragraph states both support relationships in one container.",
+          "presentation": {
+            "headline": "Both relationships are explicitly disclosed in the synthetic paragraph [0010].",
+            "verdict_summary": "Both relationships are explicitly disclosed in the synthetic paragraph [0010]."
+          }
+        },
+        "inventiveness": {
+          "status": "not_supported",
+          "reason": "The same solution lacks novelty and therefore also lacks inventiveness; no separate combination analysis is needed.",
+          "presentation": {
+            "headline": "The disclosed solution lacks inventiveness.",
+            "verdict_summary": "The same solution lacks novelty and therefore also lacks inventiveness; no separate combination analysis is needed."
+          }
+        },
+        "recommendation": "This is a fictional schema example. Replace all materials and findings before using it for an actual investigation."
+      }
+    ],
+    "documents": [
+      {
+        "label": "D1",
+        "request_file": "calls/cc/request.json",
+        "comparison_file": "calls/cc/response.json",
+        "reviews": []
+      }
+    ],
+    "searches": [],
+    "candidate_selection_file": "candidate-selection.json",
+    "comparison_calls": [
+      "calls/cc/response.json"
+    ],
+    "technical_overview": {
+      "title": "Container example",
+      "technical_solution": "A base supports the tube. The cover also carries the tube."
+    }
+  }
+}

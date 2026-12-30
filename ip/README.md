@@ -16,8 +16,8 @@ npx skills add patsnap/skills/tree/main/ip --all
 | Patsnap IP Plugin workflows | 14 | Seven workflows in two languages. |
 | Telecom patent drafting | 1 | Simplified Chinese. |
 | Design FTO search | 2 | English and Simplified Chinese. |
-| Prior art search V2 | 1 | Simplified Chinese. |
-| Total skill directories | 20 | |
+| Prior art search V2 | 2 | English and Simplified Chinese. |
+| Total skill directories | 21 | |
 
 ## Available Skills
 
@@ -32,7 +32,7 @@ npx skills add patsnap/skills/tree/main/ip --all
 | [`ip-portfolio-analysis`](ip-portfolio-analysis/SKILL.md) | [`ip-portfolio-analysis-zhcn`](ip-portfolio-analysis-zhcn/SKILL.md) | Plan filing priorities, technical directions and jurisdictions. |
 | [`patent-search-report-reviewer`](patent-search-report-reviewer/SKILL.md) | [`patent-search-report-reviewer-zhcn`](patent-search-report-reviewer-zhcn/SKILL.md) | Review the search strategy, evidence and conclusions of an existing report. |
 | — | [`sep-drafting-zhcn`](sep-drafting-zhcn/SKILL.md) | Draft claims, descriptions, abstracts and figures for Chinese telecom patent applications. Requires a configured SEP service. |
-| — | [`novelty-search-v2-zhcn`](novelty-search-v2-zhcn/SKILL.md) | Search patents, papers and web pages with the novelty-search-v2 MCP and compare evidence for novelty and inventive step. |
+| [`novelty-search-v2`](novelty-search-v2/SKILL.md) | [`novelty-search-v2-zhcn`](novelty-search-v2-zhcn/SKILL.md) | Search patents, papers and web pages with the novelty-search-v2 MCP and compare evidence for novelty and inventive step. |
 
 ## Patsnap IP Plugin Workflows
 

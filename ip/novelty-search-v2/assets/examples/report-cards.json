@@ -1,0 +1,10 @@
+{
+  "steps": [
+    {"title":"汇流至可拆盒","body":"核对导流槽出口与盒入口的位置。","sources":[{"label":"说明书 [0023]","href":"#E-d1-f1-1"}]}
+  ],
+  "document": {
+    "anchor":"patent-comparison-d1","publication":"示例文献","title":"沥水架示例","date":"",
+    "features":[{"title":"汇流入口","fact":{"feature":"导流槽连接集水盒。","judgment":"disclosed","disclosure_type":"explicit","reason":"导流槽通至集水盒。"},"sources":[{"label":"说明书 [0023]","href":"#E-d1-f1-1"}]}],
+    "sections":[{"id":"description","label":"说明书","rows":[{"label":"[0023]","sourceId":"example-paragraph","segments":["在该实施例中，",{"text":"导流槽通至集水盒。","features":[1],"matches":["1-0"]}]}]}]
+  }
+}

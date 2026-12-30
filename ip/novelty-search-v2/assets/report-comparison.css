@@ -1,0 +1,84 @@
+.novelty-report #comparison .report-section-heading { margin-bottom:24px; }
+.novelty-report #comparison .report-section-heading::after { display:none; }
+.novelty-report .report-comparison-meta { margin-left:auto; color:var(--ps-fg-3); font-size:14px; font-weight:400; }
+.novelty-report .report-comparison-intro { padding:4px 0 24px; border-bottom:1px solid var(--ps-border); }
+.novelty-report .report-comparison-intro h3 { font-size:28px; line-height:1.6; font-weight:600; color:var(--ps-fg); }
+.novelty-report .report-comparison-intro h3 span { color:var(--ps-brand); }
+.novelty-report .report-comparison-intro p { margin:8px 0 0; color:var(--ps-fg-2); font-size:16px; line-height:1.9; }
+.novelty-report .report-comparison-legend { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; margin-bottom:24px; font-size:14px; color:var(--ps-fg-3); }
+.novelty-report .report-comparison-legend strong { font-size:14px; color:var(--ps-fg-2); font-weight:500; }
+/* 图例只展示圆点与文字，避免外层状态类带入表格标签的底色。 */
+.novelty-report .report-comparison-key { display:inline-flex; align-items:center; gap:8px; background:transparent; }
+.novelty-report .report-comparison-key::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--ps-info); }
+.novelty-report .report-comparison-key.disclosed::before { background:var(--ps-success-ink); }
+.novelty-report .report-comparison-key.not_disclosed::before { background:var(--ps-warning); }
+.novelty-report .report-comparison-key.not_mentioned::before { background:var(--ps-fg-disabled); }
+.novelty-report .report-comparison-legend .report-comparison-secondary { padding-left:16px; border-left:1px solid var(--ps-border); }
+.novelty-report .report-comparison-after { margin-top:32px; }
+.novelty-report .report-comparison-block { display:grid; grid-template-columns:208px minmax(0,1fr); gap:40px; padding:32px 0; border-top:1px solid var(--ps-border); }
+.novelty-report .report-comparison-label h3 { margin:0; font-size:20px; font-weight:600; color:var(--ps-fg); }
+.novelty-report .report-comparison-label p { margin:8px 0 0; color:var(--ps-fg-3); font-size:14px; line-height:1.85; }
+.novelty-report .report-comparison-item + .report-comparison-item { border-top:1px solid var(--ps-border); margin-top:20px; padding-top:20px; }
+.novelty-report .report-comparison-item h4 { display:flex; gap:16px; align-items:baseline; flex-wrap:wrap; margin:0; font-size:16px; line-height:1.8; font-weight:600; color:var(--ps-fg); }
+.novelty-report .report-comparison-item p { margin:8px 0 0; color:var(--ps-fg-2); font-size:16px; line-height:1.95; }
+.novelty-report .report-comparison-item a { font-size:14px; font-weight:400; color:var(--ps-brand); }
+.novelty-report .report-comparison-result { margin-left:auto; white-space:nowrap; font-size:14px; font-weight:400; color:var(--ps-fg-3); }
+.novelty-report .report-comparison-links { margin-top:8px; display:flex; flex-wrap:wrap; gap:8px 20px; }
+.novelty-report .report-comparison-end { border-top:1px solid var(--ps-border); padding-top:20px; display:flex; align-items:center; justify-content:space-between; gap:16px; color:var(--ps-fg-3); font-size:14px; }
+.novelty-report .report-comparison-end a { color:var(--ps-brand); }
+.novelty-report .report-comparison-depot { display:none!important; }
+@media(max-width:800px) {
+ .novelty-report .report-comparison-meta { display:none; }
+ .novelty-report .report-comparison-intro h3 { font-size:24px; }
+ .novelty-report .report-comparison-block { grid-template-columns:1fr; gap:20px; }
+ .novelty-report .report-comparison-result { margin-left:0; white-space:normal; }
+ .novelty-report .report-comparison-legend .report-comparison-secondary { border:0; padding:0; }
+ .novelty-report .report-comparison-end { flex-direction:column; align-items:flex-start; }
+}
+
+.novelty-report [data-status-rules][hidden]{display:none!important;}
+.novelty-report .report-comparison-legend .report-state{font-weight:400;background:transparent;padding:0;}
+.novelty-report .report-comparison-key.material_gap::before { background:var(--ps-fg-disabled); }
+.novelty-report .report-comparison-legend { margin-top:20px; }
+.novelty-report .report-comparison-result .report-state { color:inherit; background:none; padding:0; font-weight:400; }
+.novelty-report .report-comparison-item .report-comparison-review-point { color:var(--ps-fg-3); font-size:14px; margin-top:4px; }
+@media print { .novelty-report .report-comparison-item { break-inside:avoid; } }
+
+.novelty-report .report-comparison-block > div > h4 { margin:0 0 8px; font-size:16px; font-weight:600; color:var(--ps-fg); }
+.novelty-report .report-comparison-block > div > p { margin:8px 0; font-size:16px; line-height:1.95; color:var(--ps-fg-2); }
+.novelty-report .report-comparison-block > div > h4:not(:first-child) { border-top:1px solid var(--ps-border); padding-top:20px; margin-top:20px; }
+.novelty-report .report-comparison-block > div > p a { color:var(--ps-brand); font-size:14px; }
+
+.novelty-report .report-comparison-analysis-note { margin:-12px 0 24px; font-size:14px; line-height:1.85; color:var(--ps-fg-3); }
+.novelty-report .report-cell-substitution { margin:16px 0; padding:12px 0; border-top:1px solid var(--ps-border); border-bottom:1px solid var(--ps-border); }
+.novelty-report .report-state.report-substitution-tag { color:var(--ps-warning-ink); background:var(--ps-warning-bg); }
+.novelty-report .report-cell-substitution p { margin:8px 0 0; font-size:14px; line-height:1.85; overflow-wrap:anywhere; }
+.novelty-report .report-substitution-effect { color:var(--ps-fg); font-weight:600; }
+.novelty-report .report-substitution-scope { color:var(--ps-fg-3); }
+.novelty-report .report-substitution-open { display:inline-block; margin-top:8px; font-size:14px; }
+.novelty-report .report-substitution-evidence { max-width:880px; margin:0 auto; padding:8px 0; }
+.novelty-report :is(.report-substitution-evidence,.report-substitution-detail) section { margin-top:20px; padding-top:16px; border-top:1px solid var(--ps-border); }
+.novelty-report :is(.report-substitution-evidence,.report-substitution-detail) h4 { margin-bottom:8px; font-size:16px; color:var(--ps-fg); }
+.novelty-report .report-substitution-evidence p { font-size:16px; line-height:1.85; }
+.novelty-report .report-substitution-evidence .report-substitution-scope { margin:8px 0 16px; font-size:14px; }
+.novelty-report .report-substitution-limit { margin-top:20px; padding-top:16px; border-top:1px solid var(--ps-border); color:var(--ps-fg-3); }
+@media print {
+ .novelty-report .report-cell-substitution { break-inside:avoid; }
+ .novelty-report .report-substitution-open { display:none; }
+}
+
+.novelty-report .report-matrix-scopes { margin-bottom: 16px; }
+.novelty-report .report-matrix-scopes [hidden] { display: none; }
+.novelty-report .report-feature-scopes { display: block; font-weight: 400; }
+.novelty-report .report-atomic-matrix th .report-doc-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.novelty-report .report-atomic-matrix th .report-doc-title ~ small { display: block; }
+.novelty-report .report-atomic-matrix td[data-cell-state="material_gap"] .report-map-facts p {
+  display: block;
+  max-height: none;
+}
