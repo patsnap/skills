@@ -1,0 +1,295 @@
+/* Shared reading scale, based on the original stateless report preview. */
+.report-standalone {
+  background: #fff;
+}
+.novelty-report {
+  font-variant-numeric: tabular-nums;
+}
+@media screen {
+  .novelty-report dialog.report-reader-dialog {
+    animation: none;
+    opacity: 1;
+  }
+  .novelty-report :is(a, button, summary):focus-visible {
+    outline: 2px solid var(--ps-brand);
+    outline-offset: 3px;
+  }
+  .novelty-report[data-report-reading] .report-section {
+    padding: 32px;
+    margin-top: 24px;
+    border-radius: 10px;
+  }
+  .novelty-report[data-report-reading] .report-section-heading h2 {
+    font-size: 24px;
+    line-height: 1.5;
+    color: var(--ps-fg);
+  }
+  .novelty-report .report-editorial-cover:has(+ #overview) {
+    margin-bottom: 12px;
+  }
+  .novelty-report[data-report-reading] .report-editorial-cover + #overview {
+    margin-top: 12px;
+    padding-top: 20px;
+    --overview-heading-inset: 8px;
+  }
+  .novelty-report #overview > .report-section-heading,
+  .novelty-report #overview .report-tech-intro {
+    margin-inline: var(--overview-heading-inset, 0px);
+  }
+  .novelty-report #overview > .report-section-heading {
+    flex-wrap: wrap;
+    row-gap: 4px;
+    margin-bottom: 16px;
+  }
+  .novelty-report #overview .report-section-heading > .report-tech-meta {
+    order: 1;
+    margin: 0;
+  }
+  .novelty-report :is(.report-prose, .report-tech-lead, .report-analysis-explanation, .report-advice) {
+    font-size: 16px;
+    line-height: 1.95;
+    color: var(--ps-fg-2);
+  }
+  .novelty-report .report-analysis-index {
+    flex: none;
+    min-width: 24px;
+    white-space: nowrap;
+  }
+  .novelty-report .report-tech-relation-sources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  .novelty-report .report-tech-intro {
+    align-items: start;
+    padding-bottom: 16px;
+  }
+  .novelty-report .report-technical-overview :is(h3, h4) { margin: 0; }
+  .novelty-report .report-technical-overview .report-tech-intro h3 { margin-top: 8px; }
+  .novelty-report .report-tech-logic { padding-block: 16px; }
+  .novelty-report .report-tech-logic h4 { margin-bottom: 4px; }
+  .novelty-report .report-tech-scopes { margin-top: 20px; }
+  .novelty-report .report-technical-overview section > h3 { margin-bottom: 12px; }
+  .novelty-report .report-tech-features { margin-top: 16px; }
+  .novelty-report .report-tech-intro h3 {
+    text-wrap: balance;
+  }
+  .novelty-report .report-scheme-overview:has(.report-scheme-points li:nth-child(7)) th:first-child { width: 18%; }
+  .novelty-report .report-scheme-overview:has(.report-scheme-points li:nth-child(7)) th:nth-child(2) { width: 38%; }
+  .novelty-report .report-scheme-overview:has(.report-scheme-points li:nth-child(7)) th:nth-child(n+3) { width: 22%; }
+  .novelty-report .report-scheme-overview .report-point {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  /* Long paths use the same start/change hierarchy without a tall empty left rail. */
+  .novelty-report .report-analysis-path-many {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .novelty-report .report-analysis-path-many .report-analysis-path-start {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 8px 40px;
+    align-items: start;
+  }
+  .novelty-report .report-analysis-path-many .report-analysis-path-start > :is(small, h4) { grid-column: 1; }
+  .novelty-report .report-analysis-path-many .report-analysis-path-start > h4 { margin: 0; }
+  .novelty-report .report-analysis-path-many .report-analysis-path-start > p { grid-column: 2; grid-row: 1 / 3; font-size: 16px; }
+  .novelty-report .report-analysis-path-many .report-analysis-path-source { grid-column: 1 / -1; margin: 8px 0 0; }
+  .novelty-report .report-analysis-path-many .report-analysis-path-connect { justify-content: start; padding: 24px 0 16px; }
+  .novelty-report .report-analysis-path-many .report-analysis-changes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 32px;
+    border: 0;
+    padding: 0;
+  }
+  .novelty-report .report-analysis-path-many .report-analysis-change {
+    border-top: 1px solid var(--ps-border);
+    padding-top: 20px;
+    margin-top: 0;
+  }
+  .novelty-report .report-analysis-path-many .report-analysis-shared-source { grid-column: 1 / -1; margin: 0; }
+  .novelty-report .report-atomic-matrix :is(.report-map-facts p, .report-map-location, .report-map-open, .report-atomic-review) {
+    font-size: 14px;
+    line-height: 1.9;
+  }
+  .novelty-report .report-atomic-matrix .report-map-facts p {
+    color: var(--ps-fg-2);
+    margin: 12px 0;
+  }
+  .novelty-report .report-atomic-matrix .report-state {
+    font-size: 14px;
+    border-radius: 4px;
+    padding: 3px 6px;
+  }
+  .novelty-report .report-atomic-matrix .report-relation-map :is(thead th, tbody th) {
+    background: var(--ps-bg-2);
+    color: var(--ps-fg-2);
+    font-size: 14px;
+  }
+  .novelty-report .report-atomic-matrix thead th strong {
+    color: var(--ps-brand);
+    font-size: 14px;
+  }
+  .novelty-report .report-atomic-matrix thead th small {
+    font-size: 14px;
+    color: var(--ps-fg-hint);
+  }
+  .novelty-report #comparison .report-comparison-intro h3 {
+    font-size: 28px;
+    color: var(--ps-fg);
+  }
+  .novelty-report #comparison .report-comparison-intro h3 span {
+    color: var(--ps-brand);
+  }
+  .novelty-report #comparison .report-comparison-intro p {
+    font-size: 16px;
+  }
+  .novelty-report .report-matrix-controls {
+    background: var(--ps-bg-2);
+    border-color: var(--ps-border);
+  }
+  .novelty-report .report-matrix-controls :is(button, input) {
+    color: var(--ps-brand);
+    accent-color: var(--ps-brand);
+  }
+  .novelty-report .report-matrix-controls :is(button, label, legend),
+  .novelty-report .report-matrix-screen-hint {
+    font-size: 14px;
+  }
+}
+@media screen and (max-width: 600px) {
+  .novelty-report[data-report-reading] .report-editorial-cover + #overview {
+    padding-top: 16px;
+    --overview-heading-inset: 4px;
+  }
+  .novelty-report #overview .report-section-heading > .report-tech-meta {
+    flex-basis: 100%;
+    text-align: left;
+  }
+  .novelty-report .report-analysis-path-many :is(.report-analysis-path-start, .report-analysis-changes) {
+    display: block;
+  }
+  .novelty-report .report-analysis-path-many .report-analysis-path-start > h4 { margin: 12px 0; }
+  .novelty-report .report-analysis-path-many .report-analysis-change { margin-bottom: 20px; }
+  .novelty-report[data-report-reading] .report-section {
+    padding: 20px 16px;
+  }
+  .novelty-report #comparison .report-comparison-intro h3 {
+    font-size: 22px;
+  }
+}
+
+@media screen {
+  .novelty-report .report-scheme-overview .report-table-wrap { container: scheme-summary / inline-size; }
+  @container scheme-summary (max-width: 43rem) {
+    /* A cover has one primary scheme. Pair each real column heading with its value. */
+    .novelty-report .report-editorial-cover .report-scheme-overview table:has(tbody > tr:only-child) {
+      display: grid;
+      min-width: 0;
+      grid-template-columns: minmax(5em, 26%) minmax(0, 1fr);
+      grid-template-rows: repeat(4, auto);
+      grid-auto-flow: column;
+      gap: 16px 12px;
+    }
+    .novelty-report .report-solution-overview:has(tbody > tr:only-child) :is(thead, tbody, tr) { display: contents; }
+    .novelty-report .report-editorial-cover .report-scheme-overview table:has(tbody > tr:only-child) tr > :is(th, td) {
+      width: auto;
+      min-width: 0;
+      border: 0;
+      padding: 0;
+      overflow-wrap: anywhere;
+    }
+  }
+}
+
+/* A chapter list stays readable at the same scale as the report toolbar. */
+.report-contents {
+  position: relative;
+  min-width: 0;
+}
+.report-contents summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--ps-border);
+  border-radius: 6px;
+  background: var(--ps-bg-1);
+  color: var(--ps-fg);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.report-contents summary::-webkit-details-marker { display: none; }
+.report-contents summary { white-space: nowrap; }
+.report-contents [data-current-chapter] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 18ch;
+  color: var(--ps-fg-2);
+  font-weight: 400;
+}
+.standalone-toolbar select {
+  margin-left: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--ps-border);
+  border-radius: 5px;
+  background: white;
+  color: var(--ps-brand);
+  font: inherit;
+}
+.novelty-report h3#search-results { scroll-margin-top: 90px; }
+@media (max-width: 600px) {
+  .standalone-toolbar label { font-size: 0; }
+  .standalone-toolbar select { font-size: 14px; margin-left: 0; max-width: 200px; }
+}
+.report-contents:not([open]) > ul { display: none; }
+.report-contents summary::after {
+  content: "";
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border: solid var(--ps-fg-3);
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.report-contents[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.report-contents summary:hover, .report-contents[open] summary { border-color: var(--ps-border-strong); }
+.report-contents ul {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: min(16rem, calc(100vw - 24px));
+  max-width: min(24rem, calc(100vw - 24px));
+  max-height: min(65vh, 30rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 5px;
+  border: 1px solid var(--ps-border);
+  border-radius: 10px;
+  background: var(--ps-bg-1);
+  box-shadow: 0 8px 24px rgb(23 43 77 / 14%);
+}
+.report-contents a {
+  display: block;
+  padding: 9px 14px;
+  border-radius: 5px;
+  color: var(--ps-fg-2);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.report-contents a:hover { background: var(--ps-bg-3); color: var(--ps-fg); }
+.report-contents a[aria-current="location"] {
+  background: var(--ps-info-bg);
+  color: var(--ps-brand-selected);
+  font-weight: 600;
+}
+.report-contents :is(summary, a):focus-visible { outline: 2px solid var(--ps-brand); outline-offset: -2px; }

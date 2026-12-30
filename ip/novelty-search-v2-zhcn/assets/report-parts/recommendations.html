@@ -1,0 +1,46 @@
+<!-- 仅复制所需 template 中的子节点。detail 放在方案的 report-advice-content 内。 -->
+<template id="advice-detail">
+  <div class="report-brief-row"><strong>〔风险、优化方向或技术价值〕</strong><p>〔对应的定稿说明〕</p></div>
+</template>
+
+<!-- 其余片段供已有 recommendation_presentation 的案件选用。 -->
+<!-- chapter_note 放在章标题 h2 后；emphasis 以 span 标记标题中的原文。 -->
+<template id="advice-chapter-note">
+  <p class="report-advice-chapter-note">〔章注〕</p>
+</template>
+<template id="advice-hero">
+  <div class="report-advice-hero"><div><p class="report-advice-eyebrow">〔可选眉题〕</p><h3>〔标题〕</h3></div>
+    <aside><strong>〔摘要标题〕</strong><p>〔摘要〕</p></aside>
+  </div>
+</template>
+<template id="advice-group">
+  <section class="report-advice-section">
+    <span class="report-advice-anchor" id="recommendations-solution-1"></span>
+    <header class="report-advice-label"><span class="report-advice-number">01</span><h3>〔组标题〕</h3><p>〔本组方案名〕</p></header>
+    <div class="report-advice-content"><h4 class="report-advice-lead">〔引导句〕</h4><p>〔说明〕</p></div>
+  </section>
+</template>
+<template id="advice-structure">
+  <div class="report-advice-dimensions"><div class="report-advice-dimension"><strong>〔要点〕</strong><div class="report-advice-copy"><p>〔依据和行动〕</p></div></div></div>
+</template>
+<template id="advice-process">
+  <!-- 仅当阶段标有 highlight 时，在对应 li 上加 class="report-advice-stage-focus"。 -->
+  <ol class="report-advice-process"><li><small>〔可选阶段标签〕</small><h4>〔阶段标题〕</h4><p>〔具体行动〕</p></li></ol>
+</template>
+<template id="advice-note">
+  <div class="report-advice-note"><strong>〔方案独有的变化〕</strong><div class="report-advice-copy"><p>〔说明〕</p></div></div>
+</template>
+<template id="advice-focus">
+  <div class="report-advice-focus"><strong>〔关注点〕</strong><div class="report-advice-copy"><p>〔说明〕</p></div></div>
+</template>
+<template id="advice-materials">
+  <section class="report-advice-section">
+    <header class="report-advice-label"><span class="report-advice-number">〔组序号〕</span><h3>〔材料组标题〕</h3><p>〔可选副标题〕</p></header>
+    <div class="report-advice-content"><div class="report-advice-materials"><div class="report-advice-material">
+      <strong>〔材料名称〕</strong><div class="report-advice-copy"><p>〔需核实的问题或用途〕</p></div>
+    </div></div></div>
+  </section>
+</template>
+<template id="advice-closing">
+  <div class="report-advice-closing"><strong>〔结语标题〕</strong><div class="report-advice-copy"><p>〔结语〕</p></div></div>
+</template>
