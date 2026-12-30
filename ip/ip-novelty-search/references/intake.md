@@ -1,51 +1,87 @@
-# Intake and assessment subjects
+# 输入、范围与补问
 
-## When to clarify
+首次检索前按 INT-1～4 检查。收到补充或续跑时先读 INT-8。用户提供或咨询范围时读 INT-14、5，明确申请人时读 INT-6。边界示例见 INT-7。
 
-Read all actually accessible disclosure first; do not ask for information already supplied. Understand the concrete implementation and either the problem or effect. Continue with stated boundaries when missing information does not affect scope or decisive technical relationships.
+### INT-1 输入应包含什么
 
-| Situation | Action |
-| --- | --- |
-| Only a name, use or “improved efficiency” | Ask how components interact or the method operates; wait before retrieval |
-| An essential attachment is unreadable | Identify the missing content and request readable material |
-| Concrete solution but no dimensions, experiments or background | Do not block for that reason or invent quantitative benefits |
-| Concept only, with an explicit request to explore first | Conduct technical research, without a novelty/inventive-step conclusion for a complete solution |
-| Alternatives change the assessment subject | Clarify only ambiguities that change the subject; organize the rest independently |
-| Inventive-step conclusion requested without a target jurisdiction | Ask for the target jurisdiction and assessment cutoff together; if the user asks to test first, identify the test jurisdiction and limit conclusions |
+先读本轮及历史消息，实际打开相关附件或链接。纯文字可独立作为技术方案，称呼按[完整查新](full.md)的“输入称呼”。
 
-Ask necessary questions together, normally at most three. Wait for an actual response; silence is not confirmation. Once the solution is understood, proceed without another “shall I start?” question.
+从用户材料中确认评价对象和两项信息。
 
-## Natural-law check
+1. **技术目的**。要解决的问题或预期技术效果，任一项的定性描述即可。
+2. **技术手段**。实现该目的的具体结构及连接、配合关系，或方法步骤、顺序与条件。
 
-Assess the overall solution using operating conditions, inputs, outputs and asserted effects. Continue without a concrete inevitable conflict; clarify missing decisive conditions when there is a specific concern. Explain and stop for an inevitable conflict, then recheck a revised solution. Missing experiments, parameters, low efficiency or implementation difficulty do not establish a natural-law violation. Patent retrieval does not replace this check.
+两项齐全且评价对象明确，直接进入 INT-3。产品和方法的关系已明确时，按原文分别整理。
 
-## Which solution to assess
+### INT-2 缺项、歧义与检查记录
 
-Follow an explicitly selected subject. Otherwise reconstruct the complete combination supported by the original disclosure; patent input does not automatically mean assessing claim 1 only.
+先解决材料读取问题，再按实际缺口补问。每次只问会改变评价对象或影响必要判断的内容。
 
-- Separate the base solution, optional improvements and alternatives; the word “may” and section position are not the only criteria.
-- When an optional implementation becomes a concrete additional subject, retain the base solution and explain the value of that assessment.
-- Treat alternatives in parallel. Assess products and methods separately, without assuming a broad/narrow dependency.
-- Account for every technical statement as a necessary relationship, background/effect, optional implementation not separately assessed, or ambiguity awaiting clarification.
-- Complete the primary solution first. Add subjects only for independent value, an effect on conclusions or a user request; do not exhaust parameter combinations.
-- Follow requests for every claim or variant and disclose actual completion scope.
+| 已知情况 | 下一步 |
+|---|---|
+| 缺少可读的技术内容 | 尝试读取已有材料。仍无法读取时，说明原因，请用户补传可读材料或粘贴关键文字 |
+| 手段明确，目的缺失 | 问主要解决什么问题或希望实现什么效果 |
+| 只有名称、用途或目标 | 按方案类型询问必要部件及配合，或步骤、顺序和触发条件 |
+| 应用场景会改变技术方案 | 只澄清该场景。方案明确且可跨领域应用时，领域偏好按 INT-4 处理 |
+| 不同解释或冲突会改变评价对象 | 指出冲突及影响，列出有原文依据的解释，请用户选择 |
 
-Do not remove necessary limitations to manufacture a broad solution or add undisclosed requirements to manufacture differences. Disclose optional implementations not separately compared; do not hide counterexamples by narrowing scope.
+按[完整查新](full.md)的“环境能力与降级”提问。每轮可合并 1～3 个独立问题，每题给出 2～3 个来自本案、互不重叠的选项，保留自由填写入口。需要描述结构、填写日期或上传材料时，直接请用户填写或上传。
 
-## Dates and search scope
+补问时记录材料可读性、原文中的技术主题和已明确的手段（缺失项记“尚无”）、每个必答问题及其影响。保留已知内容，收到必要答复后再开展依赖它的工作。检索后出现的证据缺口按 HST-1 处理。
 
-Extract explicitly supplied cutoffs and scope. With no cutoff, leave it unrestricted and state this in the report; do not automatically use today, filing or priority dates. Clarify only conflicting dates.
+### INT-3 自然规律前置检查
 
-“Including [date]” includes that day; “before [date]” ends the preceding day. Verify dates for exact publication versions. A later family grant cannot replace an earlier publication.
+参照《专利审查指南（2023，2025年修订）》第二部分第五章第3.2节，在特征提取和检索前，仅判断用户给出的整体方案在所述条件下是否必然违反已确立的自然规律。核对技术手段、运行边界、能量或物质的输入输出和预期效果。
 
-Distinguish “only” from “prioritize/reference.” Hard domain, IPC, assignee, country or status conditions must enter actual requests. For reference-only conditions retain retrieval unrestricted by that condition. Clarify material ambiguity about original/current ownership or group scope; do not invent standardized names, entity IDs or subsidiaries.
+| 判断 | 依据和处理 |
+|---|---|
+| 通过 | 未发现具体必然冲突，进入 INT-4。工程难度和效果验证情况单独看待 |
+| 需澄清 | 已发现具体疑点，判定取决于尚未说明的输入、边界、步骤或效果含义。按 INT-2 集中询问决定该疑点的条件，列为必答 |
+| 不通过 | 即使补齐普通工程参数，冲突仍必然成立。说明具体关系、适用条件和违反的规律，结束本次评价。收到修订方案后重查 |
 
-For example, “check novelty of an intelligent tray improving sterilization efficiency” still lacks implementation. “To prevent tube movement, the tray has two brackets conforming to the coiled tube profile…” supports structural-relationship retrieval without a fixed scope form.
+仅在通过后启动后续工具和路线图提示。待澄清时保留记录，用户明确无法提供必要条件时说明原因并结束本次，新增材料后再继续。
 
-## Target jurisdiction
+### INT-4 默认检索范围
 
-Inventive step is not a jurisdiction-free score. Record the target office or examination system, such as CN, EP, US, JP, KR or PCT/ISA. For multiple jurisdictions give separate conclusions without substituting one system’s terminology for another’s tests.
+默认检索专利、论文和网页。随范围确认一次询问来源，用户已限定时直接沿用。申请人和 IPC 默认仅限定专利，用户明确指定更广范围时按其要求核验。
 
-- The jurisdiction determines closest-art selection, formulation of the technical problem, combination teaching/motivation, common-knowledge evidence and weighting of advantageous effects.
-- A Y document has an evidence role in a search report, rather than being inherently Y. A document can play different roles for different solutions, combinations or jurisdictions.
-- Without a target jurisdiction, X/Y candidates may be listed, but do not confirm a Y combination or give a definitive inventive-step conclusion.
+交互式完整查新通过前置检查后，用户已给条件、明确不限、要求直接检索或续跑已有确认记录时，按已知范围直接继续。未指定的项目默认不限。
+
+其余情况在首次检索前按[提问方式](full.md#环境能力与降级)询问一次：「本次默认查专利、论文和网页。是否要限定来源、公开日期、技术领域、IPC 或申请人？请填写具体条件，其他项目默认不限。」
+
+- **可用卡片**。选项为「不限，开始检索」和「需要指定范围」。展示后等待选择或明确跳过。选择不限或明确跳过时按不限检索。选择指定范围却未填条件时，先追问具体限制。
+- **仅能聊天**。说明未指定项默认不限。用户要求等待时等答复，否则直接继续。
+
+范围偏好是可选信息。保存实际范围供检索、筛选、对比、报告、申请建议和续跑使用。不限日期时仅在内部范围记录中将截止日记为 `null`，说明不限公开截止日，检索请求省略 `filter.publication_date`。日期边界仅在用户新增要求、条件冲突或含义不明时澄清。
+
+### INT-14 范围怎样应用
+
+将每个条件标为硬限定或优先参考。“仅限”决定候选准入，“优先关注”调整检索顺序，保留一条不加该偏好的路径。按[共享检索策略](retrieval.md#define-the-subject-and-scope)组合各项条件。报告和路线图沿用实际口径及覆盖边界。
+
+- **公开日**。截止日适用于候选实际引用版本，保留用户原始日期和是否含当天。`filter.publication_date` 含当天，严格早于时仅将检索上限提前一天。首次确认范围时可说明本方案申请日、优先权日对选择边界的参考意义。以用户确认的边界为准。逐版核实公开日和实际内容，见[公开版本核验](publication-versions.md)。
+- **技术领域**。用户可以只指定领域。需要时依据检索结果建议 IPC，用户选定为硬限定后再按分类过滤。
+- **申请人**。默认不限。用户关注特定企业时，可建议限定主体，并说明原始或当前申请人的区别。
+
+### INT-5 申请人与 IPC 口径
+
+1. **确认口径**。核实指定主体名称。用户指定集团范围时再逐一核实成员。仅提到公司相关专利时可建议标准化当前申请人（`ANCS`）。原始与当前归属会改变目标时，用业务语言先问清。IPC 记录号码、层级或前缀和用途，歧义影响范围时只澄清该项。
+2. **落实硬限定**。按布尔工具字段说明选择 `AN`、`ANC` 或 `ANCS` 等字段。申请人或 IPC 为硬限定时，将相应条件写入 `query`，核对提交式与回执实际执行式。语义和引证候选用完整公开号及原硬限定做布尔核验，通过后纳入限定结果。主体仍有歧义时查书目。
+3. **零命中**。保留硬限定，先核实主体名称、字段、分类层级和技术词。交付时说明实际主体、归属口径及覆盖范围。
+
+### INT-6 可选路线图
+
+申请人明确且用户尚未表态时，可在正常进度中提及一次路线图，随即继续查新。路线图以申请人为列、技术方向或技术点为行，展示代表专利、方案和附图。
+
+用户明确需要时保存要求、加入计划，按[申请人技术路线图](applicant-roadmap.md)独立交付。复用原范围及已核实材料，查新特征、判断、报告和工具契约保持原样。
+
+### INT-7 判断示例
+
+- 技术手段和定性效果齐全，用户尚未给范围偏好。通过 INT-3 后只问一次范围。
+- 同一部件既要永久固定又要拆卸翻转。先确认两段描述指向同一装置还是两种替代实现，并说明选择对方案组合的影响。
+- 有废热输入的发电方案按实际能量转换判断。已明确无外部输入和可消耗储能却持续净输出电能时，说明能量守恒冲突并停止。
+
+### INT-8 补充与续跑
+
+先读原任务目录中的输入、已答问题和范围。分别保存原文和补充消息，结合历史只核查剩余缺口。新增来源、条件或范围时保存新版本，保留各轮实际条件，更新受影响的检索、筛选、判断和报告。
+
+用户尚未确定必要手段时，说明缺项及其影响。改为调研时按新目标检索。明确要求沿概念方案评价时，按[CON-3、5](comparison.md)说明已有材料支持的评价边界。

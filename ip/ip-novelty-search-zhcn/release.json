@@ -1,6 +1,6 @@
 {
   "schema": "novelty.skill.release.v1",
-  "name": "novelty-search-v2-zhcn",
+  "name": "ip-novelty-search-zhcn",
   "version": "1.8.179",
   "minimum_version": "1.0.0",
   "tool_minimum_versions": {

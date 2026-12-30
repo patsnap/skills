@@ -1,79 +1,170 @@
-# Disclosure judgments and fact verification
+# 方案、事实对比与综合判断
 
-## Comparison entry
+正式逐篇对比（CC）前读 CMP-1～4，核读回执用 CMP-5～7，展示范围和示例见 CMP-8～9。形成结论时读 CON。服务端按统一判准返回逐格事实，Agent 核对证据、判断整体安排并逐方案定稿。
 
-Pass original `disclosure_text`, shared `features` and actual disclosure images to `assess_feature_disclosure`. With existing patent materials, provide `patent_text` and `patent_images`, using the publication number as a label. For identifier-based retrieval choose either a patent ID or a complete publication number.
+### CMP-1 方案范围
 
-Single-patent fields and the `patents` batch field are mutually exclusive. Each batch contains 1–10 documents and may mix identifier retrieval with supplied material. Align by the returned original `index`; do not renumber after dropping failures. Save successes and recover only failed items.
+检索与整理可交错，候选收敛后集中 CC。优先评价用户指定的方案或修订版本。未指定时，从完整交底恢复有原文支持的组合，按技术含义判断必要性，记录纳入和排除的内容及理由。
 
-Use one relationship list throughout. Check statuses, reasons, evidence, `coverage` and document-level `arrangement`; the tool does not redefine scope or decide final conclusions.
+- **指定权项**。锁定公开号和权项号。独立权项用目标版本分节全文和 `claim_number` 提取。从属权项连同完整引用链单独整理。按适用定义逐句核对全部有效限定，包括对象、数量、范围、排除项、顺序及“或”“和/或”。实施例和其他权项仅供解释，清单与目标范围逐项相符后共用。
+- **方案分界**。区分基础方案、可选改进和并列替代实现。按关系判断同段材质、柔性、尺寸等是否必要。选择可选实现具体化时，保留基础方案并说明理由，用户指定后才作为主评。产品和方法分别确定范围、分别评价。
+- **评价次序**。先完成主方案。仅在用户要求、有独立审查价值或会改变关键判断时增加子方案，说明价值。比例、附件和次要变体通常写入深化建议，有直接风险依据时保留独立评价。要求逐权项或全变体时按要求覆盖并说明耗时。
 
-## Supplying and recovering decisive drawings
+### CMP-2 稳定的技术关系
 
-1. Locate the decisive figure numbers in the description. Call `fetch_patent` with `include: ["media"]` to obtain drawings or the publication PDF for that exact version. Verify figure numbers against physical PDF pages. An asset identifier such as `D00004` and a locator such as PDF page 5 each identify something different from a figure number. Record the affected feature numbers and the material source. See [Tool meanings and input/output patterns](tools.md) for the input format.
-2. If you have native image URIs returned by the tool or resource URIs registered by the host, supply the images in `patent_images` with their content references, the full text and exact publication number. If you have only download links, compare by exact publication number first, then inspect the actual receipt. For missing figures, inspect `material.patent_images` and `material.assets` under the failed item's `diagnostics` or the successful item's `result` for native resources from the same publication version. The Patsnap interface supports these recovery paths:
-   - **Published drawings.** If a same-version receipt provides `patent://patent_id/<id>/image_id/<publication_number>-Dxxxxx` and the target image filename from `fetch_patent` confirms the same publication number, publication date and `Dxxxxx` series, retain the receipt's patent ID and publication number. Replace only the `Dxxxxx` suffix with the one verified in the target filename. Compute `image:<SHA-256>` from the downloaded bytes and enter the figure number you actually inspected in `label`. Record the gap if the asset identifier has no traceable source, versions differ or the schema does not accept the path.
-   - **Publication PDF.** If a same-version receipt provides `patent://patent_id/<id>/pdf/<sha>/page/v1/...`, take the PDF URI preceding `/page/v1/`. The SHA-256 of the entire downloaded PDF must match the hash in that URI. For verified physical pages, supply `original_reading.pdf_ref`, `pdf_uri` and `pages` in a single-document request. For multiple reading rounds, resume with the actual receipt's `checkpoint`. If it is invalid and the required pages are known, retain the old receipt and start one fresh formal comparison for those pages. Check pages read and still needed in `reading`. If the selected connection offers host asset registration, you may also use a registered PDF URI that the tool can resolve.
-3. Check `coverage.images_read`, `coverage.limitations`, `material_errors`, per-feature evidence and PDF continuation status. If the service selected other figures or pages, reading is still `pending`, the decisive material was outside the reading scope, or a complete feature still has a `null` judgment, continue recovery for that document alone. Supply the missing material first for `MaterialInsufficient`. For URI-format, permission, expiry or domain errors, switch to a resource the current service can read before retrying. Follow the tool's bounded retry guidance for transient disconnects, 502 responses or rate limits. Keep each original request and response, including receipts for successful documents.
-4. If the connection cannot supply or read decisive material, record the same-version text, figures and pages the Agent actually inspected separately. Identify the formal comparison gap in the partial report. Retain sources, reasoning and individual facts resolved by manual review. Keep affected conclusions open.
+逐条将交底陈述归入必要条件、背景或效果、未单独评价的可选实现、影响边界的歧义。原文允许多种实现时保留其范围，不替用户选定一种，也不要求用户补充未限定的细节。仅向用户澄清影响范围的歧义，其余自行判断并留痕。
 
-## Establish document facts first
+每条特征表达一项完整关系，核对主语、指代、位置、连接端点、配合、作用、条件、顺序和并列选择关系。按原有限定整条判断。仅有独立核对价值时拆检查点，防漏小点只辅助核查。逐项对应后再核对同一安排。
 
-| `judgment` | Meaning |
-| --- | --- |
-| `disclosed` | Explicitly stated or necessarily determined by the same document's context; `disclosure_type` distinguishes explicit, inherent or combined disclosure |
-| `not_disclosed` | An actually different structure, parameter or implementation is used; cite that fact |
-| `not_mentioned` | The relevant material read does not state it; this does not establish actual absence |
-| `null` | Insufficient material; describe the gap rather than relabeling it “not mentioned” |
+检索、CC、结论和完整对照表共用同一清单。仅在理解有误、漏项或范围变化时，先修正清单，再更新受影响的比较与结论。
 
-An absent abstract term, zero text matches, unread text or unseen figures cannot establish nondisclosure. Missing figures do not invalidate facts established by text; limit conclusions only when missing figures affect decisive relationships. When text refers to table/figure parameters, inspect actual PDF pages rather than treating extraction omissions as source omissions.
+### CMP-3 候选收敛与 Top 5
 
-Every limitation in a complete feature must be satisfied. Separate disclosure of components is not disclosure of their combination. Matching numbers/materials cannot conceal unmatched position, connection or sequence.
+按技术关系统一排序专利、论文和网页。论文和网页从题录、摘要和片段初选，按[非专利取文与混合比对](mcp-tool-guide.md#非专利取文与混合比对)向 CC 提交已有材料，按实际返回的文本核读。保留可用的局部证据，写明实际阅读范围。单条复核工具仅用于专利。
 
-## Comparison units and source-relationship aggregation
+1. **统一排序**。按需检索和阅读全部有价值候选，核对原文后按精确公开版本排名。优先最接近主方案的文献、最强反例和独立方法路线。同族或重复安排保留有评价价值的版本。各来源合计取前 5 篇进入正式 CC，不足取实际篇数。引证起点单独选取，仍按统一排名决定是否入选。
+2. **固定名单**。首次 CC 前保存 `candidate-selection.json` 的有序名单、入选理由和收敛依据，简要告知用户。每篇专利只用一个标识，优先 `patent_id`，缺失时用完整公开号。选中材料先按 HST-5 等待有界结果、处理缺口并复用已取图文。
+3. **集中提交**。相同交底和特征的候选优先用 `patents` 一次提交，逐篇接收。每批最多 10 项，超出分批，名单仍按前 5 篇确定。需要用 `original_reading` 定位 PDF 的专利单篇提交。遇到双标识请求时，按服务端解析结果计列，同版合并，解析失败或不一致分别比较，解析后超过 10 项时整批参数无效，核实标识并重新分批。
+4. **后续调整**。CC 后仅为失败恢复、补齐材料或能改变结论的新证据按 HST-1、5 更新相关篇。保留成功项。排名变化时保存旧名单及调整理由，只补新增或受影响的比较。决定性反例纳入最终排序，正式报告展示最终 Top 5。
 
-Preserve original extraction entries as source relationships instead of compressing a whole row into a negative finding because of one local difference. When a source relationship contains independently disclosable limitations, compare traceable units before aggregation:
+仅曝光的文献留线索。单点、背景或组合启示材料保存证据、用途及未入表理由。完整矩阵和整篇公开判断限于实际完成比较的文献。
 
-- A unit status records disclosure of that complete local relationship. Retain disclosed units even when another unit in the group differs.
-- For novelty, aggregate a source relationship as fully disclosed only when one date-eligible document discloses every necessary unit in one technical arrangement. Otherwise show partial disclosure and the actual differences.
-- For inventive step, an auxiliary document’s explicit disclosure of a difference unit is a local technical teaching. Separately audit combination motivation, structural compatibility, reasonable expectation of success and obstacles; local disclosure alone does not establish overall obviousness.
-- Preserve a single-source mapping and original disclosure quotation for every unit. Do not recombine source relationships to increase matching.
+### CMP-4 CC 边界
 
-A genus covers only species it explicitly encompasses; a species cannot supply an unstated specific use or structure for a broader target object. Similar names, a shared industry or possible use do not add specific equipment, workpieces or process limitations to the solution. State the direction of the concept relationship explicitly.
+检索中记录相关性、局部对应、差异及理由和引文。候选收敛后，专利取入选版本说明书，论文和网页按工具指南准备同版材料。保存关系基准后，告知用户进入 CC，由服务端按篇并行核对全部必要条件和检查点。等待期间按 HST-5 跟踪原请求。
 
-## Necessary inherency, use and numbers
+新任务用 `evidence_mode=positions-v1`，保存回执中的位置和对应原件，按位置还原引句、段落或图号。定位错误时修复受影响的依据与判断，保留原证据。基准漏项按 CMP-2 修正。
 
-Inherency requires necessity from conditions disclosed in the same document, without selection, modification or another document. Retain input quotations and explain definitions, units, assumptions, calculations, precision and results. A derivation is not a source quotation.
+### CMP-5 事实状态与记录
 
-A usual configuration, possible adoption or an available choice is not necessary inherency. Necessity is possible only when the expressly disclosed arrangement could not be implemented without the feature; otherwise retain `not_mentioned` or `null`. Do not import FTO function–way–result equivalence to fill novelty limitations, or relabel an obvious substitution as disclosure.
+先核对明示和必要隐含，再确定剩余区别。改造可能性留给 CON。按技术含义核对上位与具体实现、范围与取值的对应方向及数量、位置和作用。
 
-Separate inherent structural capability from actual steps. A product's ability does not automatically disclose a method performed in a particular order. Different use names alone are not differences; verify any structure genuinely required by the use without adding models/dimensions absent from the target limitations.
+| 核读结果 | 事实格与依据 |
+|---|---|
+| 原文明示，或同篇上下文必然确定 | `disclosed`。按 `disclosure_type` 区分明确、隐含和结合。缺少类型时显示「已公开」。按 author-html.md 填写标签 |
+| 候选实际事实与必要限定明确冲突，已查同篇其他相关安排 | `not_disclosed`。指出限定、冲突事实和位置 |
+| 已查相关材料，关系既未记载也无法必然推出 | `not_mentioned`。写明实际核读范围和缺少的关系，结论限于该范围 |
 
-Normalize dimensions, test conditions and endpoints first. A point/narrow range may satisfy a containing broad limitation; assess overlap/shared included endpoints for that limitation. A broad range does not automatically disclose a strictly internal point/subrange. A species may meet its genus; a genus does not automatically disclose a species, nor does one sibling species disclose another. Multiple parameters must belong to an evidenced common arrangement, not an arbitrary combination of alternatives.
+具体材料缺失或事实歧义影响判断时，事实格留空，另记缺页、图号、参数或待解问题。执行错误单列。只读摘要或未取得所需正文时，先按 HST-5 恢复。已有独立证据支持的未公开或未提及判断，在另一条正向推导未证成时仍保留。
 
-## One technical arrangement
+### CMP-6 原文、附图与整体安排
 
-Verify complete interaction even within one embodiment; different embodiments are not automatically incompatible. Use source links between parts and conflicts in structure, parameters, states or step conditions.
+**逐格对齐**。沿权项、说明书和图，逐处指出原文能证明的对象、输入输出、状态、条件和关系，核对例外和反向上下文。定义随术语适用，包括写在别处的定义。术语不同或实现更具体时，以实际关系为准。拟定决定性区别前查同篇其他相关实施方式和最强反证。发现对应时继续核对其与其余限定的共同安排。
 
-- `single_embodiment`: actual interaction within one implementation.
-- `linked_combination`: continuous source quotations linking the parts; possible coexistence does not prove an actual combination.
-- `incompatible_pieces`: at least two source locations and the concrete incompatible conditions, not just different embodiment numbers.
-- Neither a link nor incompatibility established: remain unconfirmed, without asserting impossibility of combination.
+**能力与步骤**。产品固有能力可由结构和机理证明。参数、用途或制备方法限定的产品，核对实际可区分的结构、组成或特性，区分同一性推定与文献明示。方法核对实际步骤和顺序。依赖触发条件的推导，在 CC 和复核的 `trigger_checks` 核对条件、同一安排的实际工况及本格证据序号，确认该证据能证明条件满足。更换触发输入部件后重新核对。
 
-Express a missing feature through its itemwise status, not as incompatibility. Do not combine documents or incompatible arrangements to negate novelty.
+**图文证据**。用智慧芽接口取得同版正文、附图和 PDF，实际核读决定性段落、图表及相关视图。表体或参数缺失时先查已保存的官方 PDF 原页，缺页按 HST-5 补取。图示支持的结论限于图中能确认的关系，精确尺寸和性能须有标注或其他依据。缺图只限制依赖该图的判断。公网线索按 HST-2。
 
-## Agent verification
+**同一安排**。记录已对应内容、实施例、段落、图号、联系或冲突及对整篇公开的影响。
 
-Actually verify decisive cases: a date-eligible document's remaining difference is only “not mentioned,” intended to support novelty; or a document may disclose the whole solution with an inherent derivation intended to negate novelty.
+- 同一实施例也要核实完整配合。跨段、跨图或跨实施例时，引用原文明示逻辑联系的原句，并核实结构、参数、状态和步骤兼容。
+- 认定互斥须列至少两处位置，说明具体冲突及无法同时成立的原因。
+- 联系与互斥均缺依据时记“尚未确认同一方案”。缺少某项必要条件按 CMP-5 记录。仅在没有已对应点时记“不适用”。
 
-The Agent rereads text/figure pages most likely to contain omissions, seeks counterexamples or independently recalculates. Record `method: agent`, the original judgment/disclosure, shared features, the same document material, verification scope, rationale and current outcome. The report-data reference linked from the main Skill defines the format.
+### CMP-7 决定性格的核对与独立复核
 
-Outcomes are upheld, changed or insufficient material; incomplete execution is not upheld. Changed facts/evidence invalidate old checks. Save new facts before updating differences, arrangements and conclusions; do not overwrite raw receipts. Visual evidence must refer to actual original figures read.
+**先核对原件，默认零次独立复核。** 逐方案、逐篇核对日期、全部有效限定与同一安排，包括各格均明确公开的拟用反例。CC 有理由和可定位的引文或图，或已写明核读范围及缺少的关系时，沿用其判断和证据。依据偏薄时按位置回读同版原件并补齐记录。
 
-Use `fetch_patent`, `search_patent` or the existing comparison tool again for specific gaps. Repeated calls are not independent review. Unverified decisive silence cannot support novelty; an unverified derivation cannot negate it. Do not hide potential counterexamples to support a positive conclusion.
+采用决定性区别或认定材料不足前，核对所缺条件在目标原文中的依据。若去掉该条件仍满足目标，撤销这项要求并依原件重判，重新核对受影响的结论。各篇和复核沿用相同的必要条件。
 
-## Routine modification and direct substitution
+- **决定性区别**。若其余限定均可能成立，核对唯一剩余区别的依据、图文冲突和可能改变结论的解释。另有已核实的有效区别时，仅就仍受影响的独立判断核查。
+- **决定性隐含**。拟用日期合格的单篇完整反例时，自行核验定义、输入、单位、前提、必然关系和计算。把前提、推导及支持它的引文或图写入本格。核验未通过时保留潜在反例和疑点，按 CON-6 限定结论。
 
-`routine` explains the document starting point, modification of differences, independent motivation, compatibility and expected effects. It does not change disclosure status or alone decide overall inventive step. Address every remaining difference in that relationship; label counts have no evaluative meaning.
+**仅对成功比对的专利格，在以下两项同时成立时按 HST-1 和[复核取材](mcp-tool-guide.md#复核取材)调用 `review_patent_comparison`。** 论文和网页回读同版证据，仍有决定性疑点时按 CON-6 限定结论。
 
-For conventional direct substitution, identify the original and target means, evidence of conventional alternatives at the assessment date, equivalent function/effect and why other necessary relationships need essentially no change. Preserve actual differences instead of claiming explicit disclosure. New structures, unstated steps and cross-document additions are not substitutions. “Routine,” “easy to modify” or a passed check does not replace reasoning.
+1. 该格改判会翻转某方案或某篇文献的结论。
+2. CC 判断与同版原文有具体冲突或关键歧义，已打开对应段落或图实际核读，疑点仍在。
+
+原件已解疑就结束核查。仅提交触发的格，独立疑点可并行。复核沿用固定限定、原件和 CC 判准，效力限于该格事实。整体安排、常规设计、直接置换及创造性分别核实。
+
+**按结果更新**。保留原 CC 请求、回执和引文，另存复核请求、回执及疑点。核对原判断和 `comparison_sha256`。交底、材料、特征、事实或依据变化时重新核对受影响项，旧复核仅留档。
+
+| 匹配原判断的复核结果 | 生效事实及后续动作 |
+|---|---|
+| `upheld` 或 `overturned` | 取 `reviewed_comparison` 的判断和证据更新该格。改判时重算决定性区别、隐含公开、共同安排和受影响的评述 |
+| `material_insufficient` 或复核未完成 | 保留实际状态，`judgment` 和 `disclosure_type` 置 `null`。按 HST-5 处理缺口或故障。仅在同版原件核读后足以沿用原 CC 时，指向本格证据，按 author-html.md 附 `resolution: {source_id, reason, impact}`。改判须有有效复核 |
+
+无论维持或改判，若 `reason` 或 `coverage.limitations` 提出安排问题，重评相关事实和共同安排，记录缺失的联系或具体冲突。其余已核实的完整反例仍有效。
+
+**人工复核**。实际读过相关权项、段落和决定性图表，核对同一样品与安排，完成已触发的独立复核后，仍无法证成或排除该关系，才标「存疑，需人工复核」。事实格留空，记录公开号、特征、查过的位置、判准、缺失证据和可能翻转的结论。调用失败或可取原页尚未读到时走 HST-5，预算结束后按 CON-6 定稿。
+
+### CMP-8 评价对象的展示
+
+首页说明完整方案、公开日边界、发现和申请方向。各方案可有各自清单和矩阵，同一方案跨篇共用清单。按 RPT-1 写清纳入的可选改进及具体关系，替代实现用「或」并列。按 CMP-2 交代未评组合及歧义，明确删减后未经评价的组合没有独立结论。用提取原句和图片出处校对，自拟特征如实标明来源情况。
+
+### CMP-9 事实判断示例
+
+以下仅示范判准。铝构件可对应金属限定。同一样品 `Mn=3000`、`E_OH=1000`，定义、单位和条件兼容时可推平均羟基官能度 `f=3`，原句写入 `quote`，推导另存。结构允许某操作、已核读但无记载且非必然时，该操作为未提及。
+
+### CON-1 惯用手段直接置换
+
+新颖性定论前，依据生效事实逐项检查有明确替换对象的实际区别。无对应对象的未提及、新增结构或步骤、跨文献补特征留作区别。依次核对以下条件。
+
+1. **先证实替换对**。用已保存、日期合格的现有技术证明，在评价时点本领域已熟知原手段与目标手段可相互置换，说明本用途为何适用。两者各自常见、功能相近或容易想到仍缺互换依据。依据不足时保留区别。
+2. **还原实际配合**。列出相关部件或步骤、原连接与作用、必要调整、对其他组成的影响。产品按实际关系核对定位、承载、密封、传动和装卸，方法核对输入输出、衔接和控制。
+3. **判断改变程度**。按其他必要配合受影响的程度、作用是否相同及预期效果判断。熟知替换对的局部适配可保留原安排，其他组成需较大改变时通常超出直接置换。
+4. **回到整篇**。覆盖该特征的全部区别。多个替换须能共同实施。核实原手段和其他必要关系同属该篇同一安排，并核实置换后的兼容性。
+
+保留 CC 原差异，另记原手段证据、置换分析及影响。成立的置换消除该区别对新颖性的支持，依据不足只保留该区别。拟肯定新颖性时解释最可能替换对为何不成立。分析后核对其他未提及或隐含点是否成为决定性事实，按 CMP-7 处理新触发的复核，再核对受影响的置换与整体安排。
+
+### CON-2 新颖性
+
+按方案逐篇记录公开内容、缺少的必要关系、实际差异和位置。把决定性区别锚定到所评范围的原文，核对同篇最强图文反证。
+
+- **单篇反例**。任一日期合格的同一公开版本，在同一兼容安排中完整对应所有必要关系，即否定新颖性。计入 CON-1 成立的置换并保留原差异。有多个允许分支时，满足一个完整分支即可。其余文献缺口另列影响。
+- **特殊限定**。特殊取值或代数化简须由候选实际配置确定，核实输入、输出及必要操作。腔室和通道按实际边界、作用对应，逐块、每孔等按原粒度核实。制备措辞按 CMP-6 核对可区分的产品特性。
+- **正式支持**。入选比较全部完成，各合格篇经充分核对均有仍然有效的必要区别，潜在完整反例均已排除，无决定性缺口或待核事实。结论限定在本次已核实范围。若唯一决定性区别是参数、材料、用途或步骤，回查交底中它是否必要、可选或属于另一范围。保持有依据的原边界，确有错误按 CMP-2 修正。
+- **部分存疑**。逐篇列出暂未计入的公开号、关系、可能影响，按 CON-6 分别定稿。实际核读并留痕的原件计入核查，Agent 核读记录与单次模型调用的附件覆盖记录分别保存。按各项依据在工作记录和会话中注明阶段性支持、阶段性不支持或待人工复核。阶段性创造性也须按 CON-3～5 独立论证。
+
+每个范围先给结论，再点名决定性文献和关系，说明完整公开成立或受阻的原因。发现错误先修事实再更新结论。底稿只归纳已核实的判断，依据不足的范围记为尚未完成。
+
+### CON-3 创造性评价对象
+
+同一范围新颖性不成立时，创造性也不成立，说明两者关联。已有独立论证时保留并校验证据。其余范围分别评价创造性。
+
+按交底已有关系和粒度，从最接近文献出发，列全剩余必要区别、技术效果、实际问题和取得完整方案的路径。核对共同主体、指代和端点。权项边界取有效限定，说明书用于解释术语和有依据的效果。用区别带来的具体效果、相关对象、触发事件或结构配合描述问题，解法留给路径分析。宽方案已有完整路径时直接评价。
+
+### CON-4 改造与结合路径
+
+1. **起点与动机**。逐项标明决定性前提的来源、证据、推导和成立状态。区分文献教导、可核对的公知常识和工程推断。说明评价时点的适用性，以及独立于目标答案、本领域技术人员为何会从该起点选择该改动。
+2. **可行性与效果**。另述具体改动、可行性、预期效果和结果。常规设计可从已证实的结构作具体工程推断，选择动机须另有依据。按证据识别真实冲突、技术偏见及不可预期效果。
+3. **完整配合**。覆盖全部必要区别，相互作用的区别成组分析共同配合与动机。各组须在同一方案中兼容。即使只有一项改动，也核对原方案依赖的功能，如流动、密封、支承、绝热、装卸、操作顺序或事件与发送对象的绑定。需补偿才能维持功能时，一并核实补偿改动的动机、配合和证据。
+
+CC 的 `routine` 只提供局部理由。成立时用作分析起点，错误时纠正理由，只有公开事实有误才另改事实。整体判断取决于证实的完整路径。
+
+### CON-5 结论与补证
+
+新颖性成立时，核对最强组合及其余可能改变结论的路径。
+
+| 路径核实结果 | 创造性处理 |
+|---|---|
+| `established`，覆盖全部必要区别，组合动机和配合前提均已证实 | `not_supported` |
+| `not_established`，文献有针对关键区别的具体改动和组合动机，配合或效果仍有争议 | `risk_identified`，指出具体风险 |
+| `not_established`，缺乏相应技术启示或有明确障碍 | `supported`，说明已核实范围及依据 |
+| `unresolved`，具体决定性材料或事实尚无法核实 | 先回读原件，按 HST-1 定点补证后用 CON-6、7 定稿 |
+
+合并核查缺失关系、结合动机及尺寸选择。组合资料只留相关证据。量化实验、精确比例先例或附件出处缺失时，继续依据已核实的教导、动机和配合判断。记录实际查过的文献、关系、发现、缺口及影响，引用补查记录，分开写已证实的局部风险与未决的完整关系。
+
+仅当交底确实支持至少两种影响范围或结论的解释时，保存进度，引用原文列明各含义和影响，请用户澄清。结合启示由 Agent 查证。用户明确评概念或不补充时，按已有描述评价。
+
+**评测时**区分裁判路径复现与开放风险分析，另标新起点、新事实和新攻击路径。盲测只读原始事实及证据，合议组论述仅用于训练和复核。
+
+### CON-6 有界定稿
+
+正式 CC 结束态为 `complete` 或 `failed`。保留成功项与失败诊断，先按 HST-5 恢复受影响项。按 HST-1 结束补证后停止查证调用，交付前分别定稿新颖性和创造性，会话与报告沿用同一判断和局限。
+
+1. **证据已确定**。按 CON-2～5 使用 `supported` 或 `not_supported`，创造性另可取 `risk_identified`。同一范围已有核实的单篇完整反例时，两项均为 `not_supported`，列明其余缺口。
+2. **阶段性支持 `provisional_support`**。先列实际核读位置和已验证的支持依据。记录能证明已充分核查、仅个别疑点仍可能翻转结论时，才给阶段性支持。例如部分文献按 CMP-7 待人工复核，其余合格篇均有同版证据确认的有效区别。列明未排除的文献及翻转条件。
+3. **暂无法确认 `inconclusive`**。关键文献无法排除、所有候选均有决定性疑点或缺少可靠依据时使用。决定性复核超时或材料不足，且现有记录无法证明已充分核查时，选此项。成功检索但无合适文献时，只说明本次范围内未发现有效反例及检索覆盖和局限。
+
+待核事实留空，证据不足的风险标为未知。新颖性仍有决定性疑点时，创造性也只给有边界的判断，另列依据。仅创造性路径未决时，限制仅及创造性。
+
+### CON-7 完成与失败
+
+服务故障发生时立即说明暂不可用的能力、受影响文献和下一步。按 HST-5 恢复后只更新受影响的判断和报告，历史错误留审计。检索无法执行时说明未完成及已有证据。
+
+本轮核查结束即交付。先说明能否按现方案推进，再列关键证据、未确认的具体关系、可能影响及下一步建议。未决事实与工作记录一致。
+
+### CON-11 申请建议
+
+用普通中文说明能否推进。依据具体问题和证据，建议保留必要限定、补说明或证据、调整结构或步骤。申请判断以查新依据为准。日期沿用 INT-4、14，已按不限日期开展时直接沿用。仅用户新增日期要求、已有条件冲突或边界不明时说明用途并澄清。内部字段、编号和诊断留在工作记录。
